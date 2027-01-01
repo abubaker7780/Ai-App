@@ -74,7 +74,7 @@
       <!-- Gemini API Key -->
       <div class="space-y-2 rounded-2xl border border-amber-500/30 bg-[#111520] p-4">
         <label for="geminiApiKey" class="block text-xs font-extrabold uppercase tracking-wider text-amber-400">
-          🔑 Gemini API Key (AI Research, Voice &amp; Image)
+          🔑 Gemini API Key (AI Research, Voice &amp; Script)
         </label>
         <input
           id="geminiApiKey"
@@ -84,6 +84,22 @@
         />
         <p class="text-[11px] text-slate-400">
           Free API key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">aistudio.google.com/apikey</a> (Auto-saved in browser)
+        </p>
+      </div>
+
+      <!-- Dedicated Gemini API Key for AI Photos & Image Enhancement -->
+      <div class="space-y-2 rounded-2xl border border-indigo-500/30 bg-[#111520] p-4">
+        <label for="geminiImageApiKey" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-300">
+          🎨 Gemini Image API Key (AI Photos &amp; Enhance)
+        </label>
+        <input
+          id="geminiImageApiKey"
+          type="password"
+          placeholder="AIzaSy... (Separate key for photos — optional)"
+          class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs text-white outline-none focus:border-indigo-400"
+        />
+        <p class="text-[11px] text-slate-400">
+          Alag key dalne se image quota safe rahega. Khali chhodne par main Gemini key use hogi.
         </p>
       </div>
 
@@ -245,6 +261,9 @@
       <!-- Mode Switcher & Settings -->
       <div class="flex items-center gap-2">
         <div class="flex rounded-xl border border-slate-800 bg-[#111625] p-1">
+          <button id="btnModeEasy" type="button" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:text-white">
+            🟢 Easy Mode
+          </button>
           <button id="btnModeAuto" type="button" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:text-white">
             ⚡ Auto AI Mode
           </button>
@@ -266,6 +285,83 @@
   <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 lg:grid-cols-12">
     <!-- LEFT COLUMN: EDITOR CONTROLS (7 cols) -->
     <section class="space-y-5 lg:col-span-7">
+      <!-- EASY MODE PANEL (ONLY 6 CORE FIELDS) -->
+      <div id="easyModePanel" class="hidden space-y-4 rounded-3xl border border-emerald-500/30 bg-[#0e1320] p-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h1 class="text-lg font-black text-emerald-300">🟢 Easy Mode (Quick Reel)</h1>
+            <p class="text-xs text-slate-400">Sirf 6 fields bharein — baaki sab AI &amp; background engine automatically handle karega</p>
+          </div>
+          <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-300">Simple • Fast</span>
+        </div>
+
+        <!-- 1. Image / Video Upload -->
+        <div class="space-y-2">
+          <label for="easyMediaInput" class="block text-xs font-bold text-slate-300">1. Upload Product Photos &amp; Videos</label>
+          <input id="easyMediaInput" type="file" accept="image/*,video/*" multiple class="block w-full cursor-pointer rounded-xl border border-dashed border-emerald-500/40 bg-[#080b13] px-3 py-2.5 text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-500 file:px-3 file:py-1.5 file:text-xs file:font-black file:text-slate-950 hover:border-emerald-400" />
+          <div id="easyMediaPreviewGrid" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 2. Describe Product -->
+        <div>
+          <label for="easyDescribeInput" class="mb-1 block text-xs font-bold text-slate-300">2. Describe Product (AI Research)</label>
+          <textarea id="easyDescribeInput" rows="2" placeholder="Product ke baare mein likhein (e.g., wireless ANC earbuds, 40h battery, deep bass)..." class="w-full rounded-xl border border-slate-700 bg-[#080b13] p-2.5 text-xs text-white outline-none focus:border-emerald-400"></textarea>
+        </div>
+
+        <!-- 3. Product Name (Auto CAPS) -->
+        <div>
+          <label for="easyProductName" class="mb-1 block text-xs font-bold text-slate-300">3. Product Name (Auto CAPS)</label>
+          <input id="easyProductName" type="text" value="AIRBUDZ PRO ANC" placeholder="e.g., AirBudz Pro ANC" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-emerald-400" />
+        </div>
+
+        <!-- 4. MRP, 5. Sale Price, 6. Auto % Off -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div>
+            <label for="easyMrp" class="mb-1 block text-xs font-bold text-slate-300">4. MRP (₹)</label>
+            <input id="easyMrp" type="number" value="2499" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2.5 text-xs font-bold text-white outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label for="easyPrice" class="mb-1 block text-xs font-bold text-slate-300">5. Sale Price (₹)</label>
+            <input id="easyPrice" type="number" value="1299" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2.5 text-xs font-bold text-emerald-400 outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label for="easyDiscountBox" class="mb-1 block text-xs font-bold text-rose-300">6. Auto % Off</label>
+            <input id="easyDiscountBox" type="text" readonly value="48% OFF" class="w-full rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-2.5 text-center text-xs font-black text-rose-300 outline-none" />
+          </div>
+        </div>
+
+        <!-- 7. Manual Video Duration (Seconds — Linked to Script) -->
+        <div class="grid grid-cols-1 gap-3 rounded-2xl border border-amber-500/30 bg-[#111625] p-3 sm:grid-cols-2">
+          <div>
+            <label for="easyManualDuration" class="mb-1 block text-xs font-bold text-amber-300">
+              7. ⏱️ Manual Video Duration (Seconds — Linked to Script)
+            </label>
+            <input
+              id="easyManualDuration"
+              type="number"
+              min="9"
+              max="60"
+              step="1"
+              value="15"
+              class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-extrabold text-amber-300 outline-none focus:border-amber-400"
+            />
+          </div>
+          <div class="flex flex-col justify-center text-[11px] text-slate-300">
+            <span class="font-bold text-white">Script &amp; Scene Sync:</span>
+            <span>30s+ duration dalne par lambi script aur zyada scenes auto-banenge.</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <button id="btnEasyGenerate" type="button" class="flex-1 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 px-5 py-3 text-xs font-black uppercase tracking-wider text-slate-950 shadow-lg transition hover:brightness-110">
+            ✨ AI Research &amp; Create Reel
+          </button>
+          <button id="btnEasyToManual" type="button" class="rounded-2xl border border-slate-700 bg-slate-800/90 px-4 py-3 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+            Open Manual →
+          </button>
+        </div>
+      </div>
+
       <!-- AUTO AI MODE PANEL -->
       <div id="autoModePanel" class="hidden space-y-4 rounded-3xl border border-slate-800/90 bg-[#0e1320] p-5 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -386,16 +482,12 @@
               placeholder="Product ke baare mein likhein (e.g., wireless ANC neckband with 40h battery, deep bass, type-c fast charge)..."
               class="w-full rounded-xl border border-slate-700 bg-[#080b13] p-2.5 text-xs text-white outline-none focus:border-indigo-400"
             ></textarea>
-          </div>
-
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label for="productName" class="mb-1 block text-xs font-bold text-slate-300">Product Name (Auto CAPS)</label>
-              <input id="productName" type="text" value="AIRBUDZ PRO ANC" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-bold text-white outline-none focus:border-rose-500" />
-            </div>
-            <div>
-              <label for="brandName" class="mb-1 block text-xs font-bold text-slate-300">Brand Name (Auto CAPS)</label>
-              <input id="brandName" type="text" value="CHOICE SOUND" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-bold text-white outline-none focus:border-rose-500" />
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <label for="researchMediaInput" class="cursor-pointer rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-[11px] font-bold text-indigo-200 transition hover:bg-indigo-500/25">
+                📤 Upload Product Photos &amp; Videos
+              </label>
+              <input id="researchMediaInput" type="file" accept="image/*,video/*" multiple class="hidden" />
+              <span class="text-[10px] text-slate-400">AI description + media samajh kar scenes &amp; features banayega</span>
             </div>
           </div>
 
@@ -471,9 +563,12 @@
               <label for="mediaInput" class="mb-1 block text-xs font-bold text-slate-300">Upload Product Photos &amp; Videos</label>
               <input id="mediaInput" type="file" accept="image/*,video/*" multiple class="block w-full cursor-pointer rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-700 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white" />
             </div>
-            <div class="flex flex-col justify-end">
-              <button id="btnGenerateAiImage" type="button" class="w-full rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3.5 py-2.5 text-xs font-extrabold text-indigo-200 transition hover:bg-indigo-500/25">
+            <div class="flex flex-col justify-end gap-1.5">
+              <button id="btnGenerateAiImage" type="button" class="w-full rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3.5 py-2 text-xs font-extrabold text-indigo-200 transition hover:bg-indigo-500/25">
                 🎨 Generate AI Product Photo
+              </button>
+              <button id="btnImproveImageAi" type="button" class="w-full rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-extrabold text-emerald-200 transition hover:bg-emerald-500/25">
+                ✨ Examine &amp; Improve Uploaded Photo
               </button>
             </div>
           </div>
@@ -691,7 +786,7 @@
             ⏸ Pause Reel
           </button>
           <button id="btnExportVideo" type="button" class="rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 px-3.5 py-2.5 text-xs font-black text-white shadow-lg shadow-rose-500/20 transition hover:brightness-110">
-            ⬇ Export .webm
+            ⬇ Export Video
           </button>
         </div>
 
@@ -724,11 +819,25 @@
         settingShopName: document.getElementById("settingShopName"),
         settingShopTagline: document.getElementById("settingShopTagline"),
         geminiApiKey: document.getElementById("geminiApiKey"),
+        geminiImageApiKey: document.getElementById("geminiImageApiKey"),
         elevenLabsApiKey: document.getElementById("elevenLabsApiKey"),
         sarvamApiKey: document.getElementById("sarvamApiKey"),
         categoryFieldWrap: document.getElementById("categoryFieldWrap"),
         btnModeAuto: document.getElementById("btnModeAuto"),
         btnModeManual: document.getElementById("btnModeManual"),
+        btnModeEasy: document.getElementById("btnModeEasy"),
+        easyModePanel: document.getElementById("easyModePanel"),
+        easyMediaInput: document.getElementById("easyMediaInput"),
+        easyMediaPreviewGrid: document.getElementById("easyMediaPreviewGrid"),
+        easyDescribeInput: document.getElementById("easyDescribeInput"),
+        easyProductName: document.getElementById("easyProductName"),
+        easyMrp: document.getElementById("easyMrp"),
+        easyPrice: document.getElementById("easyPrice"),
+        easyDiscountBox: document.getElementById("easyDiscountBox"),
+        easyManualDuration: document.getElementById("easyManualDuration"),
+        btnEasyGenerate: document.getElementById("btnEasyGenerate"),
+        btnEasyToManual: document.getElementById("btnEasyToManual"),
+        researchMediaInput: document.getElementById("researchMediaInput"),
         autoModePanel: document.getElementById("autoModePanel"),
         manualModePanel: document.getElementById("manualModePanel"),
         btnAutoToManual: document.getElementById("btnAutoToManual"),
@@ -791,6 +900,7 @@
         btnGenerateScript: document.getElementById("btnGenerateScript"),
         btnShuffleHook: document.getElementById("btnShuffleHook"),
         btnGenerateAiImage: document.getElementById("btnGenerateAiImage"),
+        btnImproveImageAi: document.getElementById("btnImproveImageAi"),
         btnSaveProductDetails: document.getElementById("btnSaveProductDetails"),
         btnAutoMagic: document.getElementById("btnAutoMagic"),
         mediaInput: document.getElementById("mediaInput"),
@@ -820,6 +930,7 @@
       const STORAGE_KEY_PRODUCT = "ce_product_v1";
       const STORAGE_KEY_INVENTORY = "ce_inventory_v1";
       const STORAGE_KEY_API = "ce_gemini_api_key";
+      const STORAGE_KEY_IMAGE_API = "ce_gemini_image_api_key";
       const STORAGE_KEY_ELEVEN = "ce_elevenlabs_api_key";
       const STORAGE_KEY_SARVAM = "ce_sarvam_api_key";
       const STORAGE_KEY_STARRED_VOICES = "ce_starred_voices_v1";
@@ -913,6 +1024,21 @@
           .replace(/\b\w/g, (ch) => ch.toUpperCase());
       }
 
+      function escapeAttr(v) {
+        return String(v || "")
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function updateInventoryBadge() {
+        if (!el.inventoryCountBadge) return;
+        const count = Array.isArray(inventoryItems) ? inventoryItems.length : 0;
+        el.inventoryCountBadge.textContent = `${count} Item${count === 1 ? "" : "s"}`;
+      }
+
       function getToggle(id) {
         const node = document.getElementById(id);
         return node ? Boolean(node.checked) : false;
@@ -922,6 +1048,27 @@
         if (el.categoryFieldWrap) {
           el.categoryFieldWrap.classList.toggle("hidden", !getToggle("togCategoryField"));
         }
+      }
+
+      function attachSceneImages(list) {
+        if (!Array.isArray(list)) return;
+        list.forEach((sc) => {
+          if (sc.mediaType === "video" && sc.videoSrc && !sc.videoObj) {
+            const vid = document.createElement("video");
+            vid.src = sc.videoSrc;
+            vid.muted = true;
+            vid.playsInline = true;
+            vid.loop = true;
+            vid.preload = "auto";
+            sc.videoObj = vid;
+          } else if (sc.imgSrc && !sc.imgObj) {
+            const im = new Image();
+            im.onload = () => {
+              sc.imgObj = im;
+            };
+            im.src = sc.imgSrc;
+          }
+        });
       }
 
       function attachSceneMedia(list) {
@@ -1140,6 +1287,7 @@
         try {
           localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(data));
           if (el.geminiApiKey) localStorage.setItem(STORAGE_KEY_API, el.geminiApiKey.value.trim());
+          if (el.geminiImageApiKey) localStorage.setItem(STORAGE_KEY_IMAGE_API, el.geminiImageApiKey.value.trim());
           if (el.elevenLabsApiKey) localStorage.setItem(STORAGE_KEY_ELEVEN, el.elevenLabsApiKey.value.trim());
           if (el.sarvamApiKey) localStorage.setItem(STORAGE_KEY_SARVAM, el.sarvamApiKey.value.trim());
         } catch (err) {}
@@ -1151,6 +1299,12 @@
           el.geminiApiKey.value = localStorage.getItem(STORAGE_KEY_API) || "";
           el.geminiApiKey.addEventListener("input", () => {
             try { localStorage.setItem(STORAGE_KEY_API, el.geminiApiKey.value.trim()); } catch (err) {}
+          });
+        }
+        if (el.geminiImageApiKey) {
+          el.geminiImageApiKey.value = localStorage.getItem(STORAGE_KEY_IMAGE_API) || "";
+          el.geminiImageApiKey.addEventListener("input", () => {
+            try { localStorage.setItem(STORAGE_KEY_IMAGE_API, el.geminiImageApiKey.value.trim()); } catch (err) {}
           });
         }
         if (el.elevenLabsApiKey) {
@@ -1201,16 +1355,24 @@
       // BOX 07: MODE & TAB SWITCHING
       // ============================================================
       function setMode(mode) {
+        const isEasy = mode === "easy";
         const isAuto = mode === "auto";
-        el.autoModePanel.classList.toggle("hidden", !isAuto);
-        el.manualModePanel.classList.toggle("hidden", isAuto);
+        const isManual = mode === "manual";
+        if (el.easyModePanel) el.easyModePanel.classList.toggle("hidden", !isEasy);
+        if (el.autoModePanel) el.autoModePanel.classList.toggle("hidden", !isAuto);
+        if (el.manualModePanel) el.manualModePanel.classList.toggle("hidden", !isManual);
+        if (el.btnModeEasy) {
+          el.btnModeEasy.className = isEasy
+            ? "rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 shadow transition"
+            : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:text-white";
+        }
         el.btnModeAuto.className = isAuto
           ? "rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-extrabold text-white shadow transition"
           : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:text-white";
-        el.btnModeManual.className = !isAuto
+        el.btnModeManual.className = isManual
           ? "rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-extrabold text-white shadow transition"
           : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:text-white";
-        if (!isAuto) renderUploadedProductThumbnails();
+        if (isEasy || isManual) renderUploadedProductThumbnails();
       }
 
       function switchStudioTab(tabId) {
@@ -1243,7 +1405,27 @@
         if (el.discountOffBox) {
           el.discountOffBox.value = disc > 0 ? `${disc}% OFF` : "0% OFF";
         }
+        if (el.easyDiscountBox) {
+          el.easyDiscountBox.value = disc > 0 ? `${disc}% OFF` : "0% OFF";
+        }
         return disc;
+      }
+
+      function deleteMediaBySrc(targetSrc) {
+        if (!targetSrc) return;
+        scenes.forEach((sc) => {
+          if (sc.videoSrc === targetSrc || sc.imgSrc === targetSrc) {
+            sc.imgSrc = null;
+            sc.videoSrc = null;
+            sc.imgObj = null;
+            sc.videoObj = null;
+            sc.mediaType = "image";
+          }
+        });
+        renderUploadedProductThumbnails();
+        renderScenesEditor();
+        saveProductDetails(false);
+        showToast("Selected media deleted! 🗑️");
       }
 
       function renderUploadedProductThumbnails() {
@@ -1264,33 +1446,50 @@
         if (el.manualUploadedCount) {
           el.manualUploadedCount.textContent = `${uniqueItems.length} File${uniqueItems.length === 1 ? "" : "s"}`;
         }
-        if (!el.manualMediaPreviewGrid) return;
 
-        if (!uniqueItems.length) {
-          el.manualMediaPreviewGrid.innerHTML = `<span class="text-[11px] text-slate-500">Koi photo ya video upload nahi hui — media upload karein ya AI Product Photo generate karein.</span>`;
-          return;
+        const buildGridHtml = () => {
+          if (!uniqueItems.length) {
+            return `<span class="text-[11px] text-slate-500">Koi photo ya video upload nahi hui — media upload karein ya AI Product Photo generate karein.</span>`;
+          }
+          return uniqueItems.map((item, idx) => `
+            <div class="group relative h-16 w-16 overflow-hidden rounded-xl border border-slate-700 bg-black">
+              ${item.isVideo
+                ? `<video src="${item.src}" muted playsinline class="h-full w-full object-cover"></video><span class="absolute left-0.5 top-0.5 rounded bg-rose-600 px-1 text-[8px] font-black text-white">VID</span>`
+                : `<img src="${item.src}" alt="Uploaded ${idx + 1}" class="h-full w-full object-cover" />`
+              }
+              <button type="button" data-del-src="${escapeAttr(item.src)}" title="Delete this media" class="del-media-btn absolute right-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-rose-600 text-[10px] font-black text-white shadow hover:bg-rose-500">×</button>
+              <span class="absolute inset-x-0 bottom-0 bg-black/75 py-0.5 text-center text-[9px] font-extrabold text-white">#${idx + 1}</span>
+            </div>
+          `).join("");
+        };
+
+        if (el.manualMediaPreviewGrid) {
+          el.manualMediaPreviewGrid.innerHTML = buildGridHtml();
         }
+        if (el.easyMediaPreviewGrid) {
+          el.easyMediaPreviewGrid.innerHTML = buildGridHtml();
+        }
+      }
 
-        el.manualMediaPreviewGrid.innerHTML = uniqueItems.map((item, idx) => `
-          <div class="group relative h-16 w-16 overflow-hidden rounded-xl border border-slate-700 bg-black">
-            ${item.isVideo
-              ? `<video src="${item.src}" muted playsinline class="h-full w-full object-cover"></video><span class="absolute left-0.5 top-0.5 rounded bg-rose-600 px-1 text-[8px] font-black text-white">VID</span>`
-              : `<img src="${item.src}" alt="Uploaded ${idx + 1}" class="h-full w-full object-cover" />`
-            }
-            <span class="absolute inset-x-0 bottom-0 bg-black/75 py-0.5 text-center text-[9px] font-extrabold text-white">#${idx + 1}</span>
-          </div>
-        `).join("");
+      function getGeminiImageApiKey() {
+        return (
+          (el.geminiImageApiKey && el.geminiImageApiKey.value) ||
+          localStorage.getItem(STORAGE_KEY_IMAGE_API) ||
+          (el.geminiApiKey && el.geminiApiKey.value) ||
+          localStorage.getItem(STORAGE_KEY_API) ||
+          ""
+        ).trim();
       }
 
       function buildDurationAlignedScenes(prodTitle, featuresArr, targetSec, existingMedia = []) {
         const cleanSec = Math.max(9, Math.min(60, Number(targetSec) || 15));
-        const mediaCount = Array.isArray(existingMedia) ? existingMedia.length : 0;
-        const baseCount = cleanSec >= 28 ? 5 : cleanSec >= 18 ? 4 : 3;
-        const sceneCount = Math.max(baseCount, mediaCount);
+        const sceneCount = cleanSec >= 28 ? 5 : cleanSec >= 18 ? 4 : 3;
         const perSceneDur = Number((cleanSec / sceneCount).toFixed(1));
-        const pill = toTitleCase(el.highlightPill.value || "Best Choice");
-        const cta = toTitleCase(el.ctaText.value || "Order Now");
-        const fList = featuresArr.length ? featuresArr : ["Premium Build", "Top Performance", "Great Value", "Fast Delivery"];
+        const pill = toTitleCase(el.highlightPill?.value || "Special Offer");
+        const cta = toTitleCase(el.ctaText?.value || "Order Now");
+        const fList = Array.isArray(featuresArr) && featuresArr.length
+          ? featuresArr
+          : ["Premium Build", "Top Performance", "Great Value", "Fast Delivery"];
 
         const templates = [
           { title: "Hook & Reveal", text: `${prodTitle} — ${toTitleCase(fList[0])}` },
@@ -1300,11 +1499,16 @@
           { title: "Final Offer & CTA", text: `${pill} — ${cta}` }
         ];
 
-        return Array.from({ length: sceneCount }, (_, idx) => {
-          const tpl = templates[idx % templates.length];
-          const media = mediaCount > 0 ? existingMedia[idx % mediaCount] : null;
+        const chosen = sceneCount === 3
+          ? [templates[0], templates[1], templates[4]]
+          : sceneCount === 4
+          ? [templates[0], templates[1], templates[3], templates[4]]
+          : templates;
+
+        return chosen.map((tpl, idx) => {
+          const media = existingMedia.length ? existingMedia[idx % existingMedia.length] : null;
           return {
-            title: mediaCount > 0 ? `${tpl.title} #${idx + 1}` : tpl.title,
+            title: tpl.title,
             overlayText: tpl.text,
             duration: perSceneDur,
             filter: idx % 2 === 0 ? "vivid" : "warm",
@@ -1318,106 +1522,162 @@
         });
       }
 
-      function createDefaultScenes(prodTitle, featuresArr, imgSrc = null) {
-        const dur = Number(el.manualDuration?.value) || 15;
-        return buildDurationAlignedScenes(prodTitle, featuresArr, dur, imgSrc ? [{ mediaType: "image", imgSrc, videoSrc: null }] : []);
-      }
-
-      function attachSceneImages(list) {
-        if (!Array.isArray(list)) return;
-        list.forEach((sc) => {
-          if (sc.mediaType === "video" && sc.videoSrc && !sc.videoObj) {
-            const vid = document.createElement("video");
-            vid.src = sc.videoSrc;
-            vid.muted = true;
-            vid.playsInline = true;
-            vid.loop = true;
-            vid.preload = "auto";
-            sc.videoObj = vid;
-          } else if (sc.imgSrc && !sc.imgObj) {
-            const im = new Image();
-            im.crossOrigin = "anonymous";
-            im.onload = () => {
-              sc.imgObj = im;
-              renderUploadedProductThumbnails();
-            };
-            im.src = sc.imgSrc;
-          }
-        });
-      }
-
-      function escapeAttr(val = "") {
-        return String(val).replace(/"/g, "&quot;");
-      }
-
       function renderScenesEditor() {
-        el.sceneCountBadge.textContent = String(scenes.length);
-        el.scenesContainer.innerHTML = scenes.map((s, idx) => `
+        if (!el.scenesContainer) return;
+        if (el.sceneCountBadge) el.sceneCountBadge.textContent = String(scenes.length);
+        el.scenesContainer.innerHTML = scenes.map((sc, idx) => `
           <div class="space-y-2 rounded-2xl border border-slate-800 bg-[#111625] p-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-rose-300">
-              <span>Scene ${idx + 1}: ${toTitleCase(s.title)}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-300">
+              <span>Scene ${idx + 1}: ${escapeAttr(sc.title || "Scene")}</span>
               <div class="flex items-center gap-1">
-                <span class="mr-1 text-[11px] text-amber-300">${Number(s.duration || 3).toFixed(1)}s</span>
-                <button type="button" data-scene-act="up" data-idx="${idx}" title="Move Up" class="scene-act-btn rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-200 hover:bg-slate-700">▲</button>
-                <button type="button" data-scene-act="down" data-idx="${idx}" title="Move Down" class="scene-act-btn rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-200 hover:bg-slate-700">▼</button>
-                <button type="button" data-scene-act="del" data-idx="${idx}" title="Delete Scene" class="scene-act-btn rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] text-rose-300 hover:bg-rose-500 hover:text-white">🗑️</button>
+                <button type="button" data-idx="${idx}" data-scene-act="up" class="scene-act-btn rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] hover:bg-slate-700">▲</button>
+                <button type="button" data-idx="${idx}" data-scene-act="down" class="scene-act-btn rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] hover:bg-slate-700">▼</button>
+                <button type="button" data-idx="${idx}" data-scene-act="del" class="scene-act-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-[10px] text-rose-300 hover:bg-rose-500 hover:text-white">🗑️</button>
               </div>
             </div>
-            <input data-field="overlayText" data-idx="${idx}" type="text" value="${escapeAttr(s.overlayText)}" class="scene-input w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-1.5 text-xs text-white outline-none focus:border-rose-500" />
+            <input data-idx="${idx}" data-field="overlayText" type="text" value="${escapeAttr(sc.overlayText || "")}" placeholder="Scene caption text..." class="scene-input w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-1.5 text-xs text-white outline-none focus:border-rose-500" />
             <div class="grid grid-cols-3 gap-2">
-              <input data-field="duration" data-idx="${idx}" type="number" step="0.5" min="1" max="20" value="${s.duration}" class="scene-input rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white" />
-              <select data-field="filter" data-idx="${idx}" class="scene-input rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white">
-                <option value="vivid" ${s.filter === "vivid" ? "selected" : ""}>Vivid</option>
-                <option value="warm" ${s.filter === "warm" ? "selected" : ""}>Warm</option>
-                <option value="none" ${s.filter === "none" ? "selected" : ""}>Original</option>
-              </select>
-              <select data-field="textAnim" data-idx="${idx}" class="scene-input rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white">
-                <option value="pop" ${s.textAnim === "pop" ? "selected" : ""}>Pop Text</option>
-                <option value="slide" ${s.textAnim === "slide" ? "selected" : ""}>Slide Text</option>
-                <option value="pulse" ${s.textAnim === "pulse" ? "selected" : ""}>Pulse Text</option>
-              </select>
+              <label class="text-[10px] font-bold text-slate-400">
+                Sec
+                <input data-idx="${idx}" data-field="duration" type="number" min="1" max="30" step="0.5" value="${Number(sc.duration) || 3}" class="scene-input mt-0.5 w-full rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs font-bold text-amber-300 outline-none focus:border-amber-400" />
+              </label>
+              <label class="text-[10px] font-bold text-slate-400">
+                Filter
+                <select data-idx="${idx}" data-field="filter" class="scene-input mt-0.5 w-full rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white outline-none focus:border-rose-500">
+                  <option value="vivid"${sc.filter === "vivid" ? " selected" : ""}>Vivid</option>
+                  <option value="warm"${sc.filter === "warm" ? " selected" : ""}>Warm</option>
+                  <option value="none"${sc.filter === "none" ? " selected" : ""}>Normal</option>
+                </select>
+              </label>
+              <label class="text-[10px] font-bold text-slate-400">
+                Anim
+                <select data-idx="${idx}" data-field="textAnim" class="scene-input mt-0.5 w-full rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white outline-none focus:border-rose-500">
+                  <option value="pop"${sc.textAnim === "pop" ? " selected" : ""}>Pop</option>
+                  <option value="slide"${sc.textAnim === "slide" ? " selected" : ""}>Slide</option>
+                  <option value="pulse"${sc.textAnim === "pulse" ? " selected" : ""}>Pulse</option>
+                </select>
+              </label>
             </div>
           </div>
         `).join("");
       }
 
-      // ============================================================
-      // OS BOOK INVENTORY CSV IMPORT, STORAGE & BARCODE/NAME SEARCH
-      // ============================================================
-      function parseCsvLine(line, delimiter = ",") {
-        const out = [];
-        let cur = "";
-        let inQuotes = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"' && line[i + 1] === '"') {
-            cur += '"';
-            i++;
-          } else if (ch === '"') {
-            inQuotes = !inQuotes;
-          } else if (ch === delimiter && !inQuotes) {
-            out.push(cur.trim());
-            cur = "";
-          } else {
-            cur += ch;
-          }
+      function enhanceImageLocally(dataUrl) {
+        return new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => {
+            const c = document.createElement("canvas");
+            c.width = im.naturalWidth || im.width || 720;
+            c.height = im.naturalHeight || im.height || 1280;
+            const cctx = c.getContext("2d");
+            cctx.filter = "contrast(1.14) saturate(1.22) brightness(1.06)";
+            cctx.drawImage(im, 0, 0, c.width, c.height);
+            cctx.filter = "none";
+            const g = cctx.createRadialGradient(
+              c.width / 2, c.height / 2, Math.min(c.width, c.height) * 0.25,
+              c.width / 2, c.height / 2, Math.max(c.width, c.height) * 0.72
+            );
+            g.addColorStop(0, "rgba(0,0,0,0)");
+            g.addColorStop(1, "rgba(0,0,0,0.28)");
+            cctx.fillStyle = g;
+            cctx.fillRect(0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", 0.92));
+          };
+          im.onerror = reject;
+          im.src = dataUrl;
+        });
+      }
+
+      async function improveUploadedPhotoWithAi() {
+        const targetScene = scenes.find((s) => s.imgSrc && s.mediaType !== "video");
+        if (!targetScene || !targetScene.imgSrc) {
+          showToast("Pehle koi product photo upload karein!", "📸");
+          return;
         }
-        out.push(cur.trim());
-        return out;
-      }
+        const match = String(targetScene.imgSrc).match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+        if (!match) {
+          showToast("Uploaded image base64 format mein nahi hai!", "⚠️");
+          return;
+        }
+        const apiKey = getGeminiImageApiKey();
+        if (!apiKey) {
+          try {
+            const localUrl = await enhanceImageLocally(targetScene.imgSrc);
+            const im = new Image();
+            im.onload = () => {
+              targetScene.imgSrc = localUrl;
+              targetScene.imgObj = im;
+              renderScenesEditor();
+              renderUploadedProductThumbnails();
+              saveProductDetails(false);
+              showToast("Studio Enhance applied locally! ✨");
+            };
+            im.src = localUrl;
+          } catch (e) {
+            showToast("Settings ⚙️ mein Gemini Image API Key dalein!", "🔑");
+          }
+          return;
+        }
+        const mimeType = match[1];
+        const base64Data = match[2];
+        const prod = toUpperSafe(el.productName.value) || "PRODUCT";
 
-      function mapCategoryName(raw = "") {
-        const c = String(raw || "").toLowerCase();
-        if (c.includes("cloth") || c.includes("fashion") || c.includes("shirt") || c.includes("saree") || c.includes("kurta")) return "fashion";
-        if (c.includes("beauty") || c.includes("skin") || c.includes("makeup") || c.includes("cream") || c.includes("cosmetic")) return "beauty";
-        if (c.includes("home") || c.includes("kitchen") || c.includes("cook") || c.includes("decor")) return "home";
-        if (c.includes("shoe") || c.includes("foot") || c.includes("slipper") || c.includes("sandal")) return "footwear";
-        return "electronics";
-      }
-
-      function updateInventoryBadge() {
-        if (el.inventoryCountBadge) {
-          el.inventoryCountBadge.textContent = `${inventoryItems.length} Item${inventoryItems.length === 1 ? "" : "s"}`;
+        try {
+          showToast("AI examining & enhancing your photo... ✨");
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                role: "user",
+                parts: [
+                  {
+                    text: `Examine this uploaded photo of ${prod} and enhance it into a clean, professional commercial studio e-commerce photograph. Keep the exact same product shape, colors, logo, and details intact, but upgrade lighting, sharpness, background aesthetics, and contrast for a high-converting 9:16 Instagram Reel. No text overlays or watermarks.`
+                  },
+                  { inlineData: { mimeType, data: base64Data } }
+                ]
+              }],
+              generationConfig: {
+                responseModalities: ["IMAGE"],
+                imageConfig: { aspectRatio: "9:16" }
+              }
+            })
+          });
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            const msg = errJson?.error?.message || `HTTP ${res.status}`;
+            if (res.status === 429 || /quota|limit:\s*0/i.test(msg)) {
+              const localUrl = await enhanceImageLocally(targetScene.imgSrc);
+              const im = new Image();
+              im.onload = () => {
+                targetScene.imgSrc = localUrl;
+                targetScene.imgObj = im;
+                renderScenesEditor();
+                renderUploadedProductThumbnails();
+                saveProductDetails(false);
+                showToast("AI Image quota full — Local Studio Enhance applied! ✨");
+              };
+              im.src = localUrl;
+              return;
+            }
+            throw new Error(msg);
+          }
+          const data = await res.json();
+          const part = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+          if (!part) throw new Error("No enhanced image returned");
+          const enhancedUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+          const im = new Image();
+          im.onload = () => {
+            targetScene.imgSrc = enhancedUrl;
+            targetScene.imgObj = im;
+            renderScenesEditor();
+            renderUploadedProductThumbnails();
+            saveProductDetails(false);
+            showToast("Photo examined & improved with AI! ✨");
+          };
+          im.src = enhancedUrl;
+        } catch (err) {
+          showToast("Enhance Error: " + err.message, "⚠️");
         }
       }
 
@@ -1563,15 +1823,15 @@
 
       function generateScriptAndScenes(shuffleHook = false) {
         syncAutoCapsFields();
-        const prod = toUpperSafe(el.productName.value) || "CHOICE PRODUCT";
-        const brand = toUpperSafe(el.brandName.value);
+        const prod = toUpperSafe(el.productName?.value || el.easyProductName?.value || el.autoProductName?.value) || "CHOICE PRODUCT";
+        const brand = toUpperSafe(el.brandName?.value || el.autoBrandName?.value);
         const fullProd = brand ? `${prod} (${brand})` : prod;
-        const mrp = Number(el.mrpPrice.value) || 0;
-        const price = Number(el.sellingPrice.value) || 0;
+        const mrp = Number(el.mrpPrice?.value) || 0;
+        const price = Number(el.sellingPrice?.value) || 0;
         const disc = updateDiscountBox();
         const targetSec = Math.max(9, Math.min(60, Number(el.manualDuration?.value) || 15));
         if (el.manualDuration) el.manualDuration.value = String(targetSec);
-
+        if (el.easyManualDuration) el.easyManualDuration.value = String(targetSec);
         const feats = (el.keyFeatures.value || "best quality, fast delivery, value deal")
           .split(",")
           .map((f) => f.trim())
@@ -1615,7 +1875,7 @@
       }
 
       async function researchAndAutoFillProduct() {
-        const desc = (el.productDescriptionInput?.value || "").trim();
+        const desc = (el.productDescriptionInput?.value || el.easyDescribeInput?.value || "").trim();
         if (!desc) {
           showToast("Pehle Describe Product box mein details likhein!", "📝");
           return;
@@ -1625,10 +1885,11 @@
         if (!apiKey) {
           const words = desc.replace(/[^\w\s]/g, " ").split(/\s+/).filter(Boolean);
           const guessName = toUpperSafe(words.slice(0, 3).join(" ")) || "SMART PRODUCT";
-          el.productName.value = guessName;
+          if (el.productName) el.productName.value = guessName;
+          if (el.easyProductName) el.easyProductName.value = guessName;
           if (el.autoProductName) el.autoProductName.value = guessName;
           const parts = desc.split(/,|•|\n/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
-          if (parts.length) el.keyFeatures.value = parts.join(", ");
+          if (parts.length && el.keyFeatures) el.keyFeatures.value = parts.join(", ");
           updateDiscountBox();
           generateScriptAndScenes(false);
           saveProductDetails(true);
@@ -1657,22 +1918,25 @@
           const info = JSON.parse(rawText);
 
           if (info.productName) {
-            el.productName.value = toUpperSafe(info.productName);
-            if (el.autoProductName) el.autoProductName.value = toUpperSafe(info.productName);
+            const upperName = toUpperSafe(info.productName);
+            if (el.productName) el.productName.value = upperName;
+            if (el.easyProductName) el.easyProductName.value = upperName;
+            if (el.autoProductName) el.autoProductName.value = upperName;
           }
           if (info.brandName) {
-            el.brandName.value = toUpperSafe(info.brandName);
-            if (el.autoBrandName) el.autoBrandName.value = toUpperSafe(info.brandName);
+            const upperBrand = toUpperSafe(info.brandName);
+            if (el.brandName) el.brandName.value = upperBrand;
+            if (el.autoBrandName) el.autoBrandName.value = upperBrand;
           }
           if (info.category && CATEGORY_PALETTES[info.category]) {
-            el.categoryPreset.value = info.category;
+            if (el.categoryPreset) el.categoryPreset.value = info.category;
             if (el.autoCategory) el.autoCategory.value = info.category;
           }
           if (info.hookText && el.hookText) {
             el.hookText.value = toTitleCase(info.hookText);
           }
-          if (info.highlightPill) el.highlightPill.value = toTitleCase(info.highlightPill);
-          if (info.keyFeatures) el.keyFeatures.value = info.keyFeatures;
+          if (info.highlightPill && el.highlightPill) el.highlightPill.value = toTitleCase(info.highlightPill);
+          if (info.keyFeatures && el.keyFeatures) el.keyFeatures.value = info.keyFeatures;
 
           updateDiscountBox();
           generateScriptAndScenes(false);
@@ -1691,20 +1955,20 @@
         syncAutoCapsFields();
         updateDiscountBox();
         const payload = {
-          productName: el.productName.value,
-          brandName: el.brandName.value,
-          categoryPreset: el.categoryPreset.value,
-          mrpPrice: el.mrpPrice.value,
-          sellingPrice: el.sellingPrice.value,
-          manualDuration: el.manualDuration ? el.manualDuration.value : "15",
-          productDescriptionInput: el.productDescriptionInput ? el.productDescriptionInput.value : "",
-          highlightPill: el.highlightPill.value,
-          ctaText: el.ctaText.value,
-          hookText: el.hookText.value,
-          keyFeatures: el.keyFeatures.value,
-          voiceScript: el.voiceScript.value,
-          influencerStyle: el.influencerStyle.value,
-          socialCaption: el.socialCaption.value,
+          productName: el.productName?.value || el.easyProductName?.value || el.autoProductName?.value || "",
+          brandName: el.brandName?.value || el.autoBrandName?.value || "",
+          categoryPreset: el.categoryPreset?.value || el.autoCategory?.value || "electronics",
+          mrpPrice: el.mrpPrice?.value || el.easyMrp?.value || el.autoMrp?.value || "",
+          sellingPrice: el.sellingPrice?.value || el.easyPrice?.value || el.autoPrice?.value || "",
+          manualDuration: el.manualDuration?.value || "15",
+          productDescriptionInput: el.productDescriptionInput?.value || el.easyDescribeInput?.value || "",
+          highlightPill: el.highlightPill?.value || "",
+          ctaText: el.ctaText?.value || "",
+          hookText: el.hookText?.value || "",
+          keyFeatures: el.keyFeatures?.value || "",
+          voiceScript: el.voiceScript?.value || "",
+          influencerStyle: el.influencerStyle?.value || "high_energy",
+          socialCaption: el.socialCaption?.value || "",
           scenes: scenes.map(({ imgObj, videoObj, ...rest }) => rest)
         };
         try {
@@ -1739,6 +2003,7 @@
               el.autoPrice.value = p.sellingPrice;
             }
             if (p.manualDuration && el.manualDuration) el.manualDuration.value = p.manualDuration;
+            if (p.manualDuration && el.easyManualDuration) el.easyManualDuration.value = p.manualDuration;
             if (p.productDescriptionInput && el.productDescriptionInput) el.productDescriptionInput.value = p.productDescriptionInput;
             if (p.highlightPill) el.highlightPill.value = p.highlightPill;
             if (p.ctaText) el.ctaText.value = p.ctaText;
@@ -1772,11 +2037,11 @@
         }
         const newMediaItems = new Array(fileArr.length).fill(null);
         let loadedCount = 0;
-        const feats = (el.keyFeatures.value || "Premium Build, Great Value, Hot Deal")
+        const feats = (el.keyFeatures?.value || "Premium Build, Great Value, Hot Deal")
           .split(",")
           .map((s) => toTitleCase(s.trim()))
           .filter(Boolean);
-        const prod = toUpperSafe(el.productName.value) || "CHOICE PRODUCT";
+        const prod = toUpperSafe(el.productName?.value || el.easyProductName?.value || el.autoProductName?.value) || "CHOICE PRODUCT";
         const targetSec = Math.max(9, Math.min(60, Number(el.manualDuration?.value) || 15));
 
         const finalizeBatch = () => {
@@ -2729,9 +2994,18 @@
       if (el.sellingPrice) el.sellingPrice.addEventListener("input", updateDiscountBox);
       if (el.manualDuration) {
         el.manualDuration.addEventListener("change", () => {
+          if (el.easyManualDuration) el.easyManualDuration.value = el.manualDuration.value;
           generateScriptAndScenes(false);
           saveProductDetails(false);
           showToast(`Duration ${el.manualDuration.value}s ke hisaab se script & scenes sync hue! ⏱️`);
+        });
+      }
+      if (el.easyManualDuration) {
+        el.easyManualDuration.addEventListener("change", () => {
+          if (el.manualDuration) el.manualDuration.value = el.easyManualDuration.value;
+          generateScriptAndScenes(false);
+          saveProductDetails(false);
+          showToast(`Duration ${el.easyManualDuration.value}s ke hisaab se script & scenes sync hue! ⏱️`);
         });
       }
       if (el.btnResearchProduct) el.btnResearchProduct.addEventListener("click", researchAndAutoFillProduct);
@@ -2937,94 +3211,64 @@
 
       if (el.btnModeAuto) el.btnModeAuto.addEventListener("click", () => setMode("auto"));
       if (el.btnModeManual) el.btnModeManual.addEventListener("click", () => setMode("manual"));
+      if (el.btnModeEasy) el.btnModeEasy.addEventListener("click", () => setMode("easy"));
+      if (el.btnEasyToManual) el.btnEasyToManual.addEventListener("click", () => setMode("manual"));
       if (el.btnAutoToManual) el.btnAutoToManual.addEventListener("click", () => setMode("manual"));
       if (el.btnBackToAuto) el.btnBackToAuto.addEventListener("click", () => setMode("auto"));
-      if (el.btnNextToScenes) {
-        el.btnNextToScenes.addEventListener("click", () => {
-          generateScriptAndScenes(false);
-          saveProductDetails(false);
-          switchStudioTab("tabScenes");
-          showToast("Step 2: Scenes ready! 🎬");
+
+      // Easy Mode two-way sync with main (hidden) fields
+      if (el.easyProductName) {
+        el.easyProductName.addEventListener("input", () => {
+          const v = toUpperSafe(el.easyProductName.value);
+          el.easyProductName.value = v;
+          if (el.productName) el.productName.value = v;
+          if (el.autoProductName) el.autoProductName.value = v;
         });
       }
-      if (el.btnNextToAudio) {
-        el.btnNextToAudio.addEventListener("click", () => {
-          saveProductDetails(false);
-          switchStudioTab("tabAudio");
-          showToast("Step 3: Audio & Voice ready! 🎙️");
+      if (el.easyDescribeInput) {
+        el.easyDescribeInput.addEventListener("input", () => {
+          if (el.productDescriptionInput) el.productDescriptionInput.value = el.easyDescribeInput.value;
         });
       }
-      if (el.btnFinalSubmitReel) {
-        el.btnFinalSubmitReel.addEventListener("click", async () => {
+      if (el.easyMrp) {
+        el.easyMrp.addEventListener("input", () => {
+          if (el.mrpPrice) el.mrpPrice.value = el.easyMrp.value;
+          if (el.autoMrp) el.autoMrp.value = el.easyMrp.value;
+          updateDiscountBox();
+        });
+      }
+      if (el.easyPrice) {
+        el.easyPrice.addEventListener("input", () => {
+          if (el.sellingPrice) el.sellingPrice.value = el.easyPrice.value;
+          if (el.autoPrice) el.autoPrice.value = el.easyPrice.value;
+          updateDiscountBox();
+        });
+      }
+      if (el.easyMediaInput) {
+        el.easyMediaInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, false));
+      }
+      if (el.researchMediaInput) {
+        el.researchMediaInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, false));
+      }
+      if (el.btnEasyGenerate) {
+        el.btnEasyGenerate.addEventListener("click", async () => {
+          if (el.easyProductName && el.productName) el.productName.value = toUpperSafe(el.easyProductName.value);
+          if (el.easyDescribeInput && el.productDescriptionInput) el.productDescriptionInput.value = el.easyDescribeInput.value;
+          if (el.easyMrp && el.mrpPrice) el.mrpPrice.value = el.easyMrp.value;
+          if (el.easyPrice && el.sellingPrice) el.sellingPrice.value = el.easyPrice.value;
+          if (el.easyManualDuration && el.manualDuration) el.manualDuration.value = el.easyManualDuration.value;
+          updateDiscountBox();
+          await researchAndAutoFillProduct();
           await triggerFullPreviewWithAudio(false);
-          showToast("Reel finalized & playing in Preview Mode! 🎉");
         });
       }
-      if (el.btnPreviewMode) {
-        el.btnPreviewMode.addEventListener("click", async () => {
-          await triggerFullPreviewWithAudio(false);
-          showToast("Preview Mode active: Video + Voice + Music! 🎬");
-        });
-      }
-
-      if (el.autoMediaInput) el.autoMediaInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, true));
-      if (el.mediaInput) el.mediaInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, false));
-
-      if (el.btnAutoMagic) {
-        el.btnAutoMagic.addEventListener("click", async () => {
-          el.productName.value = toUpperSafe(el.autoProductName.value);
-          el.brandName.value = toUpperSafe(el.autoBrandName.value);
-          el.categoryPreset.value = el.autoCategory.value;
-          el.mrpPrice.value = el.autoMrp.value;
-          el.sellingPrice.value = el.autoPrice.value;
-          generateScriptAndScenes(false);
-          saveProductDetails(false);
-          setPlaybackState(true, true);
-          startBeatLoop();
-          cancelAnimationFrame(rafId);
-          rafId = requestAnimationFrame(renderReelFrame);
-          showToast("Auto Reel Ready with Audio! ✨");
-          await speakVoiceover(true);
-        });
-      }
-
-      if (el.btnGenerateScript) {
-        el.btnGenerateScript.addEventListener("click", () => {
-          generateScriptAndScenes(false);
-          saveProductDetails(false);
-          showToast("Hook, Auto-Scenes & Script generated! 🤖");
-        });
-      }
-
-      if (el.btnShuffleHook) {
-        el.btnShuffleHook.addEventListener("click", () => {
-          generateScriptAndScenes(true);
-          saveProductDetails(false);
-          showToast("New hook style applied! 🔀");
-        });
-      }
-
-      if (el.btnGenerateAiImage) {
-        el.btnGenerateAiImage.addEventListener("click", () => generateAiProductImage());
-      }
-
-      if (el.btnSaveProductDetails) {
-        el.btnSaveProductDetails.addEventListener("click", () => {
-          generateScriptAndScenes(false);
-          saveProductDetails(true);
-        });
-      }
-
-      document.querySelectorAll(".layout-preview-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const toggleId = btn.dataset.layoutPreview;
-          const toggleEl = toggleId ? document.getElementById(toggleId) : null;
-          if (toggleEl && !toggleEl.checked) {
-            toggleEl.checked = true;
-          }
-          closeSettings();
-          await triggerFullPreviewWithAudio(false);
-          showToast("Layout applied & preview playing! ▶");
+      // Selected media delete click handler (works in both Manual & Easy Mode)
+      [el.manualMediaPreviewGrid, el.easyMediaPreviewGrid].forEach((grid) => {
+        if (!grid) return;
+        grid.addEventListener("click", (e) => {
+          const btn = e.target.closest(".del-media-btn");
+          if (!btn) return;
+          deleteMediaBySrc(btn.dataset.delSrc);
         });
       });
 
@@ -3201,10 +3445,19 @@
               tracks.push(...audioDest.stream.getAudioTracks());
             }
             const combinedStream = new MediaStream(tracks);
-            const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
-              ? "video/webm;codecs=vp9,opus"
-              : "video/webm";
-            const recorder = new MediaRecorder(combinedStream, { mimeType });
+
+            // Prefer MP4 for mobile compatibility (iOS Safari / Android), fallback to WebM
+            const preferredFormats = [
+              { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+              { mime: "video/mp4", ext: "mp4" },
+              { mime: "video/webm;codecs=vp9,opus", ext: "webm" },
+              { mime: "video/webm;codecs=vp8,opus", ext: "webm" },
+              { mime: "video/webm", ext: "webm" }
+            ];
+            const chosen = preferredFormats.find((f) => typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(f.mime))
+              || { mime: "video/webm", ext: "webm" };
+
+            const recorder = new MediaRecorder(combinedStream, { mimeType: chosen.mime });
             const chunks = [];
 
             recorder.ondataavailable = (e) => {
@@ -3214,7 +3467,7 @@
             recorder.onstop = () => {
               stopBeatLoop();
               if (currentTtsAudio) currentTtsAudio.pause();
-              const blob = new Blob(chunks, { type: "video/webm" });
+              const blob = new Blob(chunks, { type: chosen.mime.split(";")[0] });
               const url = URL.createObjectURL(blob);
               const a = document.createElement("a");
               a.href = url;
@@ -3222,10 +3475,10 @@
                 .toLowerCase()
                 .replace(/[^a-z0-9]+/g, "-")
                 .replace(/^-|-$/g, "");
-              a.download = `${slug || "choice-editor-reel"}.webm`;
+              a.download = `${slug || "choice-editor-reel"}.${chosen.ext}`;
               a.click();
               setTimeout(() => URL.revokeObjectURL(url), 4000);
-              el.exportStatus.textContent = "Export complete with Voice & Beat Audio! Downloaded .webm ✅";
+              el.exportStatus.textContent = `Export complete! Downloaded .${chosen.ext} with Audio ✅`;
               setTimeout(() => el.exportStatus.classList.add("hidden"), 4500);
             };
 
