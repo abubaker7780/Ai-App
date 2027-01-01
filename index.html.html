@@ -1,0 +1,3282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choice Editor — AI Product Reel Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: #070910;
+      color: #f8fafc;
+    }
+    .reel-aspect {
+      aspect-ratio: 9 / 16;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070910] text-slate-100 antialiased selection:bg-rose-500 selection:text-white">
+  <!-- ============================================================
+       BOX 01: TOAST NOTIFICATION BANNER
+  ============================================================ -->
+  <div id="toastBanner" class="pointer-events-none fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/95 px-4 py-2.5 text-xs font-bold text-white opacity-0 shadow-2xl backdrop-blur-md transition-all duration-300">
+    <span id="toastIcon">✨</span>
+    <span id="toastMessage">Ready</span>
+  </div>
+
+  <!-- ============================================================
+       BOX 02: SETTINGS SLIDE-OVER DRAWER
+  ============================================================ -->
+  <div id="settingsBackdrop" class="fixed inset-0 z-40 hidden bg-black/65 backdrop-blur-sm"></div>
+
+  <aside id="settingsDrawer" class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col border-l border-slate-800 bg-[#0d111d] shadow-2xl transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+      <div>
+        <h2 class="text-base font-extrabold text-white">⚙️ Choice Editor Settings</h2>
+        <p class="text-[11px] text-slate-400">Store details, API keys &amp; layout on/off</p>
+      </div>
+      <button id="btnCloseSettings" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-700">✕</button>
+    </div>
+
+    <div class="flex-1 space-y-4 overflow-y-auto p-5">
+      <!-- Store Details -->
+      <div class="space-y-3 rounded-2xl border border-slate-800 bg-[#111520] p-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-400">🏪 Store Details</h3>
+        <div>
+          <label for="settingShopName" class="mb-1 block text-xs font-semibold text-slate-300">Store / Shop Name</label>
+          <input id="settingShopName" type="text" value="Choice Bazar" placeholder="e.g., Choice Bazar" class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs text-white outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label for="settingShopTagline" class="mb-1 block text-xs font-semibold text-slate-300">Store Address / Phone (Optional)</label>
+          <input id="settingShopTagline" type="text" value="Main Road • WhatsApp: 9876543210" placeholder="Address or Phone number" class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs text-white outline-none focus:border-rose-500" />
+        </div>
+      </div>
+
+      <!-- Gemini API Key -->
+      <div class="space-y-2 rounded-2xl border border-amber-500/30 bg-[#111520] p-4">
+        <label for="geminiApiKey" class="block text-xs font-extrabold uppercase tracking-wider text-amber-400">
+          🔑 Gemini API Key (AI Research, Voice &amp; Image)
+        </label>
+        <input
+          id="geminiApiKey"
+          type="password"
+          placeholder="AIzaSy... (Paste Gemini API Key)"
+          class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs text-white outline-none focus:border-amber-400"
+        />
+        <p class="text-[11px] text-slate-400">
+          Free API key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">aistudio.google.com/apikey</a> (Auto-saved in browser)
+        </p>
+      </div>
+
+      <!-- Optional Pro Voice APIs (ElevenLabs & Sarvam AI) -->
+      <div class="space-y-2.5 rounded-2xl border border-rose-500/25 bg-[#111520] p-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-300">🎙️ Optional Pro Influencer Voice APIs</h3>
+        <div>
+          <label for="elevenLabsApiKey" class="mb-1 block text-[11px] font-bold text-slate-300">ElevenLabs API Key (10k Free Chars/Mo)</label>
+          <input id="elevenLabsApiKey" type="password" placeholder="sk_..." class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs text-white outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label for="sarvamApiKey" class="mb-1 block text-[11px] font-bold text-slate-300">Sarvam AI API Key (Hindi / Hinglish)</label>
+          <input id="sarvamApiKey" type="password" placeholder="sarvam_..." class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs text-white outline-none focus:border-sky-400" />
+        </div>
+      </div>
+
+      <!-- Layout Visibility Toggles -->
+      <div class="space-y-2">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">🎛️ Reel Layout On / Off &amp; Live Preview</h3>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">🏪 Shop Name Header Pill</span>
+            <input id="togShopHeader" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togShopHeader" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">📍 Store Address / Phone in Reel</span>
+            <input id="togStoreAddress" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togStoreAddress" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">🗂️ Show Category Preset in Editor</span>
+            <input id="togCategoryField" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togCategoryField" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">🎀 Discount / Savings Ribbon Badge</span>
+            <input id="togDiscountRibbon" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togDiscountRibbon" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">🏷️ Show MRP (Strikethrough)</span>
+            <input id="togMrp" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togMrp" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">💰 Show Selling Price</span>
+            <input id="togSellingPrice" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togSellingPrice" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">✨ Highlight Pill Badge</span>
+            <input id="togHighlightPill" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togHighlightPill" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">💬 Top AI Hook Headline</span>
+            <input id="togHookOverlay" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togHookOverlay" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">📲 Bottom CTA Banner</span>
+            <input id="togCtaBanner" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togCtaBanner" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">🎉 Sparkle Particles</span>
+            <input id="togParticles" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togParticles" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">🔊 Beat Pulse Ring FX</span>
+            <input id="togBeatRing" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togBeatRing" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">💬 Live Popping Subtitles (CapCut Style)</span>
+            <input id="togSubtitles" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togSubtitles" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">📝 Scene Overlay Caption Bar</span>
+            <input id="togSceneOverlay" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togSceneOverlay" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-slate-200">📐 Instagram Safe Zone Guide</span>
+            <input id="togSafeZone" type="checkbox" class="h-4 w-4 accent-rose-500" />
+          </label>
+          <button type="button" data-layout-preview="togSafeZone" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-slate-800 px-5 py-3">
+      <button id="btnSettingsReset" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700">Reset Defaults</button>
+      <button id="btnSettingsDone" type="button" class="rounded-xl bg-rose-500 px-4 py-2 text-xs font-extrabold text-white hover:bg-rose-400">Done</button>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       BOX 03: TOP NAVIGATION HEADER WITH CUSTOM CB CLAPPER LOGO
+  ============================================================ -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0a0d16]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <!-- Brand Identity: Clapperboard Logo with "CB" in black part -->
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-700/80 bg-gradient-to-br from-slate-800 to-slate-950 shadow-lg">
+          <svg viewBox="0 0 64 64" class="h-9 w-9" aria-label="Choice Editor CB Logo">
+            <g transform="rotate(-11 32 18)">
+              <rect x="8" y="8" width="48" height="12" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
+              <polygon points="16,8 23,8 19,20 12,20" fill="#f8fafc" />
+              <polygon points="28,8 35,8 31,20 24,20" fill="#f8fafc" />
+              <polygon points="40,8 47,8 43,20 36,20" fill="#f8fafc" />
+            </g>
+            <rect x="8" y="21" width="48" height="9" rx="2" fill="#111827" stroke="#64748b" stroke-width="1.2" />
+            <polygon points="15,21 21,21 18,30 12,30" fill="#f8fafc" />
+            <polygon points="27,21 33,21 30,30 24,30" fill="#f8fafc" />
+            <polygon points="39,21 45,21 42,30 36,30" fill="#f8fafc" />
+            <rect x="8" y="30" width="48" height="26" rx="5" fill="#090b10" stroke="#475569" stroke-width="1.5" />
+            <text x="32" y="48" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="1.5">CB</text>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-base font-black tracking-tight text-white">Choice Editor</span>
+            <span class="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-rose-400">AI Reels</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Auto Hook • Smart Scenes • Influencer Voice + Audio Export</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Settings -->
+      <div class="flex items-center gap-2">
+        <div class="flex rounded-xl border border-slate-800 bg-[#111625] p-1">
+          <button id="btnModeAuto" type="button" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:text-white">
+            ⚡ Auto AI Mode
+          </button>
+          <button id="btnModeManual" type="button" class="rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-extrabold text-white shadow transition">
+            🎛️ Manual Studio
+          </button>
+        </div>
+        <button id="btnOpenSettings" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#111625] px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-rose-500/60 hover:bg-slate-800">
+          <span>⚙️</span>
+          <span class="hidden sm:inline">Settings</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       BOX 04: MAIN WORKSPACE GRID
+  ============================================================ -->
+  <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 lg:grid-cols-12">
+    <!-- LEFT COLUMN: EDITOR CONTROLS (7 cols) -->
+    <section class="space-y-5 lg:col-span-7">
+      <!-- AUTO AI MODE PANEL -->
+      <div id="autoModePanel" class="hidden space-y-4 rounded-3xl border border-slate-800/90 bg-[#0e1320] p-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="text-lg font-black text-white">⚡ 1-Click AI Reel Maker</h1>
+            <p class="text-xs text-slate-400">Product photos/videos daalein, hook/script banayein, aur audio ke saath reel taiyar karein</p>
+          </div>
+          <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-300">9:16 Vertical Ready</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="autoProductName" class="mb-1 block text-xs font-bold text-slate-300">Product Name (Auto CAPS)</label>
+            <input id="autoProductName" type="text" value="AIRBUDZ PRO ANC" placeholder="e.g., AirBudz Pro ANC" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-rose-500" />
+          </div>
+          <div>
+            <label for="autoBrandName" class="mb-1 block text-xs font-bold text-slate-300">Brand Name (Auto CAPS)</label>
+            <input id="autoBrandName" type="text" value="CHOICE SOUND" placeholder="e.g., Choice Sound" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-rose-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div>
+            <label for="autoCategory" class="mb-1 block text-xs font-bold text-slate-300">Category</label>
+            <select id="autoCategory" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2.5 text-xs font-semibold text-white outline-none focus:border-rose-500">
+              <option value="electronics">🎧 Electronics &amp; Gadgets</option>
+              <option value="fashion">👗 Fashion &amp; Apparels</option>
+              <option value="beauty">✨ Beauty &amp; Skincare</option>
+              <option value="home">🏠 Home &amp; Kitchen</option>
+              <option value="footwear">👟 Footwear &amp; Lifestyle</option>
+            </select>
+          </div>
+          <div>
+            <label for="autoMrp" class="mb-1 block text-xs font-bold text-slate-300">MRP (₹)</label>
+            <input id="autoMrp" type="number" value="2499" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2.5 text-xs font-bold text-white outline-none focus:border-rose-500" />
+          </div>
+          <div>
+            <label for="autoPrice" class="mb-1 block text-xs font-bold text-slate-300">Offer Price (₹)</label>
+            <input id="autoPrice" type="number" value="1299" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2.5 text-xs font-bold text-emerald-400 outline-none focus:border-rose-500" />
+          </div>
+        </div>
+
+        <!-- Multi Photo / Video Upload for Auto Mode -->
+        <div>
+          <label for="autoMediaInput" class="mb-1.5 block text-xs font-bold text-slate-300">📸 Product Photos &amp; Videos (Multiple files se auto scenes banenge)</label>
+          <input id="autoMediaInput" type="file" accept="image/*,video/*" multiple class="block w-full cursor-pointer rounded-xl border border-dashed border-slate-700 bg-[#080b13] px-3 py-2.5 text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-rose-500 file:px-3 file:py-1.5 file:text-xs file:font-extrabold file:text-white hover:border-rose-500/60" />
+          <div id="autoMediaPreviewGrid" class="mt-2.5 flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button id="btnAutoMagic" type="button" class="flex-1 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 px-5 py-3 text-xs font-black uppercase tracking-wider text-white shadow-lg shadow-rose-500/20 transition hover:brightness-110">
+            ✨ Auto-Edit Reel with AI
+          </button>
+          <button id="btnAutoToManual" type="button" class="rounded-2xl border border-slate-700 bg-slate-800/90 px-4 py-3 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+            Fine-Tune in Manual →
+          </button>
+        </div>
+      </div>
+
+      <!-- MANUAL STUDIO PANEL -->
+      <div id="manualModePanel" class="space-y-4 rounded-3xl border border-slate-800/90 bg-[#0e1320] p-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button data-tab="tabProduct" type="button" class="studio-tab rounded-xl bg-rose-500 px-3.5 py-2 text-xs font-extrabold text-white">1. Product &amp; AI</button>
+            <button data-tab="tabScenes" type="button" class="studio-tab rounded-xl bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700">2. Scenes</button>
+            <button data-tab="tabAudio" type="button" class="studio-tab rounded-xl bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700">3. Audio &amp; Voice</button>
+          </div>
+          <button id="btnBackToAuto" type="button" class="rounded-xl border border-slate-700 bg-[#111625] px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-slate-800">
+            ⚡ Back to Auto
+          </button>
+        </div>
+
+        <!-- TAB 1: PRODUCT & AI -->
+        <div id="tabProduct" class="tab-panel space-y-4">
+          <!-- OS Book / Billing Inventory Excel & Multi-Format Import & Barcode/Name Search -->
+          <div class="space-y-2.5 rounded-2xl border border-emerald-500/35 bg-[#111625] p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">📦 OS Book Inventory Search</span>
+                <span id="inventoryCountBadge" class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">0 Items</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <label for="inventoryFileInput" class="cursor-pointer rounded-xl bg-emerald-500 px-2.5 py-1 text-[11px] font-black text-slate-950 transition hover:bg-emerald-400">
+                  ⬆ Import Excel / File
+                </label>
+                <input id="inventoryFileInput" type="file" accept=".xlsx,.xls,.json,.xml,.tsv,.txt,.csv" class="hidden" />
+                <button id="btnLoadSampleInventory" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-700">
+                  Sample Data
+                </button>
+              </div>
+            </div>
+            <p class="text-[10px] text-slate-400">Supported: <span class="font-bold text-emerald-300">Excel (.xlsx, .xls)</span> • JSON • XML • TSV • TXT • CSV</p>
+            <div class="relative flex gap-2">
+              <input
+                id="inventorySearchInput"
+                type="text"
+                placeholder="🔍 Product Name ya Barcode type/scan karein (auto-fill ke liye)..."
+                autocomplete="off"
+                class="flex-1 rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-semibold text-white outline-none focus:border-emerald-400"
+              />
+              <button id="btnInventoryClear" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700">✕</button>
+            </div>
+            <div id="inventorySuggestions" class="hidden max-h-44 space-y-1 overflow-y-auto rounded-xl border border-slate-700 bg-[#080b13] p-1.5"></div>
+          </div>
+
+          <div class="space-y-2.5 rounded-2xl border border-indigo-500/30 bg-[#111625] p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="productDescriptionInput" class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">
+                📝 Describe Product (AI Research Auto-Fill)
+              </label>
+              <button id="btnResearchProduct" type="button" class="rounded-xl bg-indigo-500 px-3 py-1.5 text-[11px] font-black text-white shadow transition hover:bg-indigo-400">
+                🔎 AI Research &amp; Auto-Fill
+              </button>
+            </div>
+            <textarea
+              id="productDescriptionInput"
+              rows="2"
+              placeholder="Product ke baare mein likhein (e.g., wireless ANC neckband with 40h battery, deep bass, type-c fast charge)..."
+              class="w-full rounded-xl border border-slate-700 bg-[#080b13] p-2.5 text-xs text-white outline-none focus:border-indigo-400"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label for="productName" class="mb-1 block text-xs font-bold text-slate-300">Product Name (Auto CAPS)</label>
+              <input id="productName" type="text" value="AIRBUDZ PRO ANC" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-bold text-white outline-none focus:border-rose-500" />
+            </div>
+            <div>
+              <label for="brandName" class="mb-1 block text-xs font-bold text-slate-300">Brand Name (Auto CAPS)</label>
+              <input id="brandName" type="text" value="CHOICE SOUND" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-bold text-white outline-none focus:border-rose-500" />
+            </div>
+          </div>
+
+          <div id="categoryFieldWrap" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            <div>
+              <label for="categoryPreset" class="mb-1 block text-xs font-bold text-slate-300">Category Preset</label>
+              <select id="categoryPreset" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-rose-500">
+                <option value="electronics">🎧 Electronics</option>
+                <option value="fashion">👗 Fashion</option>
+                <option value="beauty">✨ Beauty</option>
+                <option value="home">🏠 Home &amp; Kitchen</option>
+                <option value="footwear">👟 Footwear</option>
+              </select>
+            </div>
+            <div>
+              <label for="mrpPrice" class="mb-1 block text-xs font-bold text-slate-300">MRP (₹)</label>
+              <input id="mrpPrice" type="number" value="2499" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-bold text-white outline-none focus:border-rose-500" />
+            </div>
+            <div>
+              <label for="sellingPrice" class="mb-1 block text-xs font-bold text-slate-300">Sale Price (₹)</label>
+              <input id="sellingPrice" type="number" value="1299" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-bold text-emerald-400 outline-none focus:border-rose-500" />
+            </div>
+            <div>
+              <label for="discountOffBox" class="mb-1 block text-xs font-bold text-rose-300">Auto % Off</label>
+              <input id="discountOffBox" type="text" readonly value="48% OFF" class="w-full rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-center text-xs font-black text-rose-300 outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 rounded-2xl border border-amber-500/30 bg-[#111625] p-3 sm:grid-cols-2">
+            <div>
+              <label for="manualDuration" class="mb-1 block text-xs font-bold text-amber-300">
+                ⏱️ Manual Video Duration (Seconds — Linked to Script)
+              </label>
+              <input
+                id="manualDuration"
+                type="number"
+                min="9"
+                max="60"
+                step="1"
+                value="15"
+                class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-extrabold text-amber-300 outline-none focus:border-amber-400"
+              />
+            </div>
+            <div class="flex flex-col justify-center text-[11px] text-slate-300">
+              <span class="font-bold text-white">Script &amp; Scene Sync:</span>
+              <span>30s+ duration dalne par lambi, detailed influencer script aur zyada scenes auto-banenge.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label for="highlightPill" class="mb-1 block text-xs font-bold text-slate-300">Highlight Pill (Title Case)</label>
+              <input id="highlightPill" type="text" value="40h battery backup" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs text-white outline-none focus:border-rose-500" />
+            </div>
+            <div>
+              <label for="ctaText" class="mb-1 block text-xs font-bold text-slate-300">Call to Action (e.g. order now → Order Now)</label>
+              <input id="ctaText" type="text" value="order now" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs text-white outline-none focus:border-rose-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="hookText" class="mb-1 block text-xs font-bold text-slate-300">Top Hook Headline</label>
+            <input id="hookText" type="text" value="Stop Overpaying! Bass & ANC at Half Price" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-semibold text-amber-300 outline-none focus:border-rose-500" />
+          </div>
+
+          <div>
+            <label for="keyFeatures" class="mb-1 block text-xs font-bold text-slate-300">Key Features (Comma separated)</label>
+            <input id="keyFeatures" type="text" value="deep bass, active noise cancel, fast type-c charge" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs text-white outline-none focus:border-rose-500" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label for="mediaInput" class="mb-1 block text-xs font-bold text-slate-300">Upload Product Photos &amp; Videos</label>
+              <input id="mediaInput" type="file" accept="image/*,video/*" multiple class="block w-full cursor-pointer rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-700 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white" />
+            </div>
+            <div class="flex flex-col justify-end">
+              <button id="btnGenerateAiImage" type="button" class="w-full rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3.5 py-2.5 text-xs font-extrabold text-indigo-200 transition hover:bg-indigo-500/25">
+                🎨 Generate AI Product Photo
+              </button>
+            </div>
+          </div>
+
+          <div id="manualUploadedWrap" class="space-y-1.5 rounded-2xl border border-slate-800 bg-[#111625] p-3">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-300">
+              <span>🖼️ Uploaded Media in Reel (Multiple Add Allowed)</span>
+              <div class="flex items-center gap-2">
+                <button id="btnClearAllMedia" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-rose-300 hover:bg-rose-500 hover:text-white">Clear All</button>
+                <span id="manualUploadedCount" class="text-rose-400">0 Files</span>
+              </div>
+            </div>
+            <div id="manualMediaPreviewGrid" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btnGenerateScript" type="button" class="flex-1 rounded-xl bg-rose-500 px-4 py-2.5 text-xs font-black text-white transition hover:bg-rose-400">
+              🤖 Generate AI Hook, Auto-Scenes &amp; Script
+            </button>
+            <button id="btnShuffleHook" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-xs font-bold text-slate-200 hover:bg-slate-700">
+              🔀 Next Hook Style
+            </button>
+          </div>
+
+          <div class="border-t border-slate-800 pt-3">
+            <div class="flex flex-wrap gap-2.5">
+              <button id="btnSaveProductDetails" type="button" class="flex-1 rounded-2xl bg-emerald-500 px-4 py-3 text-xs font-black uppercase tracking-wider text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400">
+                ✓ OK / Save Product Details
+              </button>
+              <button id="btnNextToScenes" type="button" class="rounded-2xl bg-gradient-to-r from-indigo-500 to-rose-500 px-5 py-3 text-xs font-black uppercase tracking-wider text-white shadow-lg transition hover:brightness-110">
+                Next: Scenes →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SCENES -->
+        <div id="tabScenes" class="tab-panel hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-300">Scenes Timeline (<span id="sceneCountBadge">3</span>)</span>
+              <button id="btnAddScene" type="button" class="rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-2 py-1 text-[11px] font-extrabold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950">+ Add Scene</button>
+              <button id="btnAutoSyncScenesToVoice" type="button" class="rounded-lg bg-gradient-to-r from-indigo-500 to-rose-500 px-2.5 py-1 text-[11px] font-black text-white shadow hover:brightness-110">🎙️ Auto-Sync to Voiceover</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-400">Pace:</span>
+              <button type="button" data-pace="2.0" class="pace-btn rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-700">Fast 2s</button>
+              <button type="button" data-pace="3.0" class="pace-btn rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-700">Normal 3s</button>
+              <button type="button" data-pace="4.0" class="pace-btn rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-700">Slow 4s</button>
+            </div>
+          </div>
+          <div id="scenesContainer" class="max-h-[430px] space-y-3 overflow-y-auto pr-1"></div>
+          <div class="flex justify-end border-t border-slate-800 pt-3">
+            <button id="btnNextToAudio" type="button" class="rounded-2xl bg-gradient-to-r from-indigo-500 to-rose-500 px-5 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-lg transition hover:brightness-110">
+              Next: Audio &amp; Voice →
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: AUDIO & VOICE -->
+        <div id="tabAudio" class="tab-panel hidden space-y-4">
+          <div>
+            <label for="voiceScript" class="mb-1 block text-xs font-bold text-slate-300">🎙️ Influencer Voiceover Script</label>
+            <textarea id="voiceScript" rows="4" class="w-full rounded-xl border border-slate-700 bg-[#080b13] p-3 text-xs leading-relaxed text-white outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label for="voiceProvider" class="mb-1 block text-xs font-bold text-slate-300">Voice Engine Provider</label>
+              <select id="voiceProvider" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-amber-400">
+                <option value="gemini">✨ Gemini AI TTS</option>
+                <option value="elevenlabs">🔥 ElevenLabs (Real Influencer)</option>
+                <option value="sarvam">🇮🇳 Sarvam AI (Hindi/Hinglish)</option>
+              </select>
+            </div>
+            <div>
+              <label for="aiVoiceGender" class="mb-1 block text-xs font-bold text-slate-300">AI Influencer Voice (6 Male / 6 Female)</label>
+              <select id="aiVoiceGender" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-amber-400">
+                <optgroup label="👨 Male Influencer Voices">
+                  <option value="Puck">Puck (Male • Energetic)</option>
+                  <option value="Fenrir">Fenrir (Male • Bold &amp; Punchy)</option>
+                  <option value="Charon">Charon (Male • Smooth Deep)</option>
+                  <option value="Orus">Orus (Male • Confident Host)</option>
+                  <option value="Iapetus">Iapetus (Male • Crisp Clear)</option>
+                  <option value="Schedar">Schedar (Male • Warm Storyteller)</option>
+                </optgroup>
+                <optgroup label="👩 Female Influencer Voices">
+                  <option value="Kore" selected>Kore (Female • Bright Creator)</option>
+                  <option value="Aoede">Aoede (Female • Warm &amp; Expressive)</option>
+                  <option value="Zephyr">Zephyr (Female • Upbeat &amp; Modern)</option>
+                  <option value="Leda">Leda (Female • Chic &amp; Smooth)</option>
+                  <option value="Callirrhoe">Callirrhoe (Female • Lively Reel)</option>
+                  <option value="Autonoe">Autonoe (Female • Friendly Guide)</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label for="influencerStyle" class="mb-1 block text-xs font-bold text-slate-300">AI Influencer Tone</label>
+              <select id="influencerStyle" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-amber-400">
+                <option value="high_energy">🔥 High-Energy Reel Creator</option>
+                <option value="festive">🎉 Festive Sale Hype</option>
+                <option value="luxury">✨ Luxury Brand Host</option>
+                <option value="friendly">😊 Friendly Store Owner</option>
+              </select>
+            </div>
+            <div>
+              <label for="voiceSelect" class="mb-1 block text-xs font-bold text-slate-300">Backup Browser Voice</label>
+              <div class="space-y-2">
+                <div class="flex items-center gap-1.5">
+                  <input id="voiceSearch" type="text" placeholder="🔍 Search voice (e.g. Hindi, English)..." class="flex-1 rounded-xl border border-slate-700 bg-[#080b13] px-3 py-1.5 text-xs text-white outline-none focus:border-amber-400" />
+                  <button id="btnStarVoice" type="button" title="Star / Favorite Selected Voice" class="rounded-xl border border-slate-700 bg-[#080b13] px-2.5 py-1.5 text-sm font-black text-amber-400 hover:bg-slate-800">☆</button>
+                  <button id="btnFilterStarredVoices" type="button" title="Show Only Starred Voices" class="rounded-xl border border-slate-700 bg-[#080b13] px-2.5 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-800">★ Only</button>
+                </div>
+                <select id="voiceSelect" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-amber-400"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="btnPreviewVoice" type="button" class="flex-1 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-black text-slate-950 transition hover:bg-amber-400">
+              ▶ Preview AI Influencer Voiceover
+            </button>
+            <button id="btnPreviewMode" type="button" class="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-2.5 text-xs font-black text-slate-950 transition hover:brightness-110">
+              🎬 Preview Mode
+            </button>
+            <button id="btnDownloadVoice" type="button" class="rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-2.5 text-xs font-extrabold text-sky-300 hover:bg-sky-500/25">
+              ⬇ Audio
+            </button>
+            <button id="btnStopVoice" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-200 hover:bg-slate-700">
+              ⏹ Stop
+            </button>
+          </div>
+
+          <!-- Custom Background Music Upload (.mp3/.wav) + Auto Ducking -->
+          <div class="space-y-2.5 rounded-2xl border border-fuchsia-500/25 bg-[#111625] p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="bgMusicInput" class="text-xs font-extrabold text-fuchsia-300">🎵 Custom Music (.mp3 / .wav)</label>
+              <button id="btnClearBgMusic" type="button" class="hidden rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300 hover:bg-slate-700">Remove</button>
+            </div>
+            <input id="bgMusicInput" type="file" accept="audio/*" class="block w-full cursor-pointer rounded-xl border border-slate-700 bg-[#080b13] px-3 py-1.5 text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-fuchsia-600 file:px-2.5 file:py-1 file:text-[11px] file:font-bold file:text-white" />
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span id="bgMusicName" class="truncate text-slate-400">Built-in synth beat active</span>
+              <label class="flex cursor-pointer items-center gap-1.5 font-bold text-emerald-300">
+                <input id="togAutoDuck" type="checkbox" checked class="h-3.5 w-3.5 accent-emerald-400" />
+                <span>Auto-Ducking</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Voiceover & Background Music Volume Controls -->
+          <div class="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800 bg-[#111625] p-3.5 sm:grid-cols-2">
+            <div>
+              <label for="voiceVolume" class="mb-1 flex justify-between text-[11px] font-bold text-amber-300">
+                <span>🎙️ Voiceover Volume</span>
+                <span id="voiceVolVal">90%</span>
+              </label>
+              <input id="voiceVolume" type="range" min="0" max="100" value="90" class="w-full accent-amber-400" />
+            </div>
+            <div>
+              <label for="beatVolume" class="mb-1 flex justify-between text-[11px] font-semibold text-slate-300">
+                <span>🔊 Background Music Volume</span>
+                <span id="beatVolVal">25%</span>
+              </label>
+              <input id="beatVolume" type="range" min="0" max="100" value="25" class="w-full accent-rose-500" />
+            </div>
+          </div>
+
+          <!-- Background Music Beat Controls -->
+          <div class="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800 bg-[#111625] p-3.5 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">🎵 Background Music Beat</span>
+              <input id="togBgBeat" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+            </label>
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Sync Status</span>
+              <span class="font-bold text-emerald-400">Voice + Beat Ready</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="socialCaption" class="mb-1 block text-xs font-bold text-slate-300">📱 Instagram / WhatsApp Caption</label>
+            <textarea id="socialCaption" rows="3" class="w-full rounded-xl border border-slate-700 bg-[#080b13] p-3 text-xs text-slate-200 outline-none focus:border-rose-500"></textarea>
+            <button id="btnCopyCaption" type="button" class="mt-2 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-700">
+              📋 Copy Caption
+            </button>
+          </div>
+
+          <!-- Final Submit / Finish Button on Step 3 -->
+          <div class="border-t border-slate-800 pt-3">
+            <button id="btnFinalSubmitReel" type="button" class="w-full rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 px-5 py-3.5 text-xs font-black uppercase tracking-wider text-white shadow-xl shadow-rose-500/25 transition hover:brightness-110">
+              ✓ Finalize &amp; Preview Reel
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: LIVE 9:16 REEL PREVIEW & EXPORT (5 cols) -->
+    <aside class="flex flex-col items-center lg:col-span-5">
+      <div class="w-full max-w-[360px] space-y-3.5 rounded-3xl border border-slate-800/90 bg-[#0e1320] p-4 shadow-2xl">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">📱 Live 9:16 Preview</span>
+          <span id="activeSceneBadge" class="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-rose-400">Scene 1</span>
+        </div>
+
+        <div class="reel-aspect relative w-full overflow-hidden rounded-2xl border border-slate-800 bg-black shadow-inner">
+          <canvas id="reelCanvas" width="720" height="1280" class="h-full w-full object-cover"></canvas>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnPlayPause" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-xs font-extrabold text-white transition hover:bg-slate-700">
+            ⏸ Pause Reel
+          </button>
+          <button id="btnExportVideo" type="button" class="rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 px-3.5 py-2.5 text-xs font-black text-white shadow-lg shadow-rose-500/20 transition hover:brightness-110">
+            ⬇ Export .webm
+          </button>
+        </div>
+
+        <p id="exportStatus" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-center text-xs font-bold text-emerald-300"></p>
+        <div id="exportProgressWrap" class="hidden space-y-1">
+          <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="exportProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 transition-all duration-200"></div>
+          </div>
+          <div id="exportProgressLabel" class="text-center text-[10px] font-bold text-slate-400">0s / 15s</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (() => {
+      // ============================================================
+      // BOX 05: DOM ELEMENT REFERENCES & STORAGE CONSTANTS
+      // ============================================================
+      const el = {
+        toastBanner: document.getElementById("toastBanner"),
+        toastIcon: document.getElementById("toastIcon"),
+        toastMessage: document.getElementById("toastMessage"),
+        settingsBackdrop: document.getElementById("settingsBackdrop"),
+        settingsDrawer: document.getElementById("settingsDrawer"),
+        btnOpenSettings: document.getElementById("btnOpenSettings"),
+        btnCloseSettings: document.getElementById("btnCloseSettings"),
+        btnSettingsDone: document.getElementById("btnSettingsDone"),
+        btnSettingsReset: document.getElementById("btnSettingsReset"),
+        settingShopName: document.getElementById("settingShopName"),
+        settingShopTagline: document.getElementById("settingShopTagline"),
+        geminiApiKey: document.getElementById("geminiApiKey"),
+        elevenLabsApiKey: document.getElementById("elevenLabsApiKey"),
+        sarvamApiKey: document.getElementById("sarvamApiKey"),
+        categoryFieldWrap: document.getElementById("categoryFieldWrap"),
+        btnModeAuto: document.getElementById("btnModeAuto"),
+        btnModeManual: document.getElementById("btnModeManual"),
+        autoModePanel: document.getElementById("autoModePanel"),
+        manualModePanel: document.getElementById("manualModePanel"),
+        btnAutoToManual: document.getElementById("btnAutoToManual"),
+        btnBackToAuto: document.getElementById("btnBackToAuto"),
+        btnNextToScenes: document.getElementById("btnNextToScenes"),
+        btnNextToAudio: document.getElementById("btnNextToAudio"),
+        btnFinalSubmitReel: document.getElementById("btnFinalSubmitReel"),
+        btnPreviewMode: document.getElementById("btnPreviewMode"),
+        autoProductName: document.getElementById("autoProductName"),
+        autoBrandName: document.getElementById("autoBrandName"),
+        autoCategory: document.getElementById("autoCategory"),
+        autoMrp: document.getElementById("autoMrp"),
+        autoPrice: document.getElementById("autoPrice"),
+        productName: document.getElementById("productName"),
+        brandName: document.getElementById("brandName"),
+        categoryPreset: document.getElementById("categoryPreset"),
+        mrpPrice: document.getElementById("mrpPrice"),
+        sellingPrice: document.getElementById("sellingPrice"),
+        discountOffBox: document.getElementById("discountOffBox"),
+        manualDuration: document.getElementById("manualDuration"),
+        productDescriptionInput: document.getElementById("productDescriptionInput"),
+        btnResearchProduct: document.getElementById("btnResearchProduct"),
+        inventoryFileInput: document.getElementById("inventoryFileInput"),
+        btnLoadSampleInventory: document.getElementById("btnLoadSampleInventory"),
+        inventoryCountBadge: document.getElementById("inventoryCountBadge"),
+        inventorySearchInput: document.getElementById("inventorySearchInput"),
+        btnInventoryClear: document.getElementById("btnInventoryClear"),
+        inventorySuggestions: document.getElementById("inventorySuggestions"),
+        manualMediaPreviewGrid: document.getElementById("manualMediaPreviewGrid"),
+        manualUploadedCount: document.getElementById("manualUploadedCount"),
+        btnClearAllMedia: document.getElementById("btnClearAllMedia"),
+        highlightPill: document.getElementById("highlightPill"),
+        ctaText: document.getElementById("ctaText"),
+        hookText: document.getElementById("hookText"),
+        keyFeatures: document.getElementById("keyFeatures"),
+        voiceScript: document.getElementById("voiceScript"),
+        voiceProvider: document.getElementById("voiceProvider"),
+        aiVoiceGender: document.getElementById("aiVoiceGender"),
+        influencerStyle: document.getElementById("influencerStyle"),
+        voiceSearch: document.getElementById("voiceSearch"),
+        btnStarVoice: document.getElementById("btnStarVoice"),
+        btnFilterStarredVoices: document.getElementById("btnFilterStarredVoices"),
+        voiceSelect: document.getElementById("voiceSelect"),
+        socialCaption: document.getElementById("socialCaption"),
+        btnPreviewVoice: document.getElementById("btnPreviewVoice"),
+        btnDownloadVoice: document.getElementById("btnDownloadVoice"),
+        btnStopVoice: document.getElementById("btnStopVoice"),
+        bgMusicInput: document.getElementById("bgMusicInput"),
+        btnClearBgMusic: document.getElementById("btnClearBgMusic"),
+        bgMusicName: document.getElementById("bgMusicName"),
+        togAutoDuck: document.getElementById("togAutoDuck"),
+        togBgBeat: document.getElementById("togBgBeat"),
+        voiceVolume: document.getElementById("voiceVolume"),
+        voiceVolVal: document.getElementById("voiceVolVal"),
+        beatVolume: document.getElementById("beatVolume"),
+        beatVolVal: document.getElementById("beatVolVal"),
+        btnAddScene: document.getElementById("btnAddScene"),
+        btnAutoSyncScenesToVoice: document.getElementById("btnAutoSyncScenesToVoice"),
+        btnCopyCaption: document.getElementById("btnCopyCaption"),
+        btnGenerateScript: document.getElementById("btnGenerateScript"),
+        btnShuffleHook: document.getElementById("btnShuffleHook"),
+        btnGenerateAiImage: document.getElementById("btnGenerateAiImage"),
+        btnSaveProductDetails: document.getElementById("btnSaveProductDetails"),
+        btnAutoMagic: document.getElementById("btnAutoMagic"),
+        mediaInput: document.getElementById("mediaInput"),
+        autoMediaInput: document.getElementById("autoMediaInput"),
+        autoMediaPreviewGrid: document.getElementById("autoMediaPreviewGrid"),
+        scenesContainer: document.getElementById("scenesContainer"),
+        sceneCountBadge: document.getElementById("sceneCountBadge"),
+        activeSceneBadge: document.getElementById("activeSceneBadge"),
+        canvas: document.getElementById("reelCanvas"),
+        btnPlayPause: document.getElementById("btnPlayPause"),
+        btnExportVideo: document.getElementById("btnExportVideo"),
+        exportStatus: document.getElementById("exportStatus"),
+        exportProgressWrap: document.getElementById("exportProgressWrap"),
+        exportProgressBar: document.getElementById("exportProgressBar"),
+        exportProgressLabel: document.getElementById("exportProgressLabel"),
+      };
+
+      const TOGGLE_IDS = [
+        "togShopHeader", "togStoreAddress", "togCategoryField",
+        "togDiscountRibbon", "togMrp", "togSellingPrice",
+        "togHighlightPill", "togHookOverlay", "togCtaBanner", "togParticles", "togBeatRing",
+        "togSubtitles", "togSceneOverlay", "togSafeZone"
+      ];
+
+      // Storage Keys
+      const STORAGE_KEY_SETTINGS = "ce_settings_v1";
+      const STORAGE_KEY_PRODUCT = "ce_product_v1";
+      const STORAGE_KEY_INVENTORY = "ce_inventory_v1";
+      const STORAGE_KEY_API = "ce_gemini_api_key";
+      const STORAGE_KEY_ELEVEN = "ce_elevenlabs_api_key";
+      const STORAGE_KEY_SARVAM = "ce_sarvam_api_key";
+      const STORAGE_KEY_STARRED_VOICES = "ce_starred_voices_v1";
+
+      // Constants & Palettes
+      const CATEGORY_PALETTES = {
+        electronics: ["#090d1a", "#1d1b4b", "#38bdf8"],
+        fashion: ["#1a0b16", "#4c1d95", "#f472b6"],
+        beauty: ["#1c0f18", "#831843", "#fda4af"],
+        home: ["#0b1714", "#134e4a", "#34d399"],
+        footwear: ["#181008", "#7c2d12", "#fbbf24"]
+      };
+
+      const HOOK_STYLES = [
+        "Stop Overpaying! Bass & ANC at Half Price",
+        "Ruk jao! Yeh deal miss mat karna",
+        "Aaj ka sabse viral product dekho!",
+        "5000+ buyers ka trust — ab aapki baari",
+        "Budget mein best upgrade alert!"
+      ];
+
+      const FEMALE_VOICES = new Set(["Kore", "Aoede", "Zephyr", "Leda", "Callirrhoe", "Autonoe"]);
+      const ELEVENLABS_VOICE_MAP = {
+        Kore: "21m00Tcm4TlvDq8ikWAM",
+        Aoede: "EXAVITQu4vr4xnSDxMaL",
+        Zephyr: "MF3mGyEYCl7XYWbV9V6O",
+        Leda: "ThT5KcBeYPX3keUQqHPh",
+        Callirrhoe: "AZnzlk1XvdvUeBnXmlld",
+        Autonoe: "jBpfuIE2acCO8z3wKNLl",
+        Puck: "TX3LPaxmHKxFdv7VOQHJ",
+        Fenrir: "VR6AewLTigWG4xSOukaG",
+        Charon: "onwK4e9ZLuTAKqWW03F9",
+        Orus: "pNInz6obpgDQGcFmaJgB",
+        Iapetus: "yoZ06aMxZJJ28mfd3POQ",
+        Schedar: "N2lVS1w4EtoT3dr4eOWO"
+      };
+
+      // App State
+      const ctx = el.canvas ? el.canvas.getContext("2d") : null;
+      let scenes = [];
+      let inventoryItems = [];
+      let currentHookIdx = 0;
+      let isPlaying = true;
+      let startTime = performance.now();
+      let pausedElapsedSec = 0;
+      let rafId = 0;
+      let currentTtsAudio = null;
+      let lastTtsCacheKey = "";
+      let lastGeneratedWavUrl = "";
+      let customBgAudio = null;
+      let customBgUrl = "";
+      let beatTimer = null;
+      let audioCtx = null;
+      let audioDest = null;
+      let isVoiceSpeakingNow = false;
+      let starredVoices = [];
+      let showOnlyStarredVoices = false;
+      let aiImageHistory = [];
+      const mediaSourceMap = new WeakMap();
+
+      const particles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * 720,
+        y: Math.random() * 1280,
+        r: 1.5 + Math.random() * 2.5,
+        speed: 0.4 + Math.random() * 0.9,
+        alpha: 0.15 + Math.random() * 0.45
+      }));
+
+      // Utility Helpers
+      function showToast(msg, icon = "✨") {
+        if (!el.toastBanner || !el.toastMessage || !el.toastIcon) return;
+        el.toastIcon.textContent = icon;
+        el.toastMessage.textContent = msg;
+        el.toastBanner.classList.remove("opacity-0");
+        el.toastBanner.classList.add("opacity-100");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.toastBanner.classList.remove("opacity-100");
+          el.toastBanner.classList.add("opacity-0");
+        }, 3000);
+      }
+
+      function toUpperSafe(v) {
+        return String(v || "").trim().toUpperCase();
+      }
+
+      function toTitleCase(v) {
+        return String(v || "")
+          .trim()
+          .toLowerCase()
+          .replace(/\b\w/g, (ch) => ch.toUpperCase());
+      }
+
+      function getToggle(id) {
+        const node = document.getElementById(id);
+        return node ? Boolean(node.checked) : false;
+      }
+
+      function applyLayoutToggles() {
+        if (el.categoryFieldWrap) {
+          el.categoryFieldWrap.classList.toggle("hidden", !getToggle("togCategoryField"));
+        }
+      }
+
+      function attachSceneMedia(list) {
+        attachSceneImages(list);
+      }
+
+      function ensureAudioMixer() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) {
+            audioCtx = new Ctx();
+            audioDest = audioCtx.createMediaStreamDestination();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function attachAudioToMixer(audioEl) {
+        if (!audioEl) return;
+        const mixer = ensureAudioMixer();
+        if (!mixer || mediaSourceMap.has(audioEl)) return;
+        try {
+          const src = mixer.createMediaElementSource(audioEl);
+          src.connect(mixer.destination);
+          if (audioDest) src.connect(audioDest);
+          mediaSourceMap.set(audioEl, src);
+        } catch (err) {}
+      }
+
+      function mapRowsToInventory(rows) {
+        const parsed = [];
+        rows.forEach((row) => {
+          if (!row || typeof row !== "object") return;
+          const entries = Object.entries(row);
+          const pick = (aliases) => {
+            const hit = entries.find(([k]) => {
+              const nk = String(k || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+              return aliases.some((a) => nk.includes(a));
+            });
+            return hit ? String(hit[1] ?? "").trim() : "";
+          };
+          const name = pick(["product", "name", "item", "title", "description"]);
+          if (!name) return;
+          const mrpVal = parseFloat(pick(["mrp", "listprice", "retail"]).replace(/[^0-9.]/g, "")) || 0;
+          const saleVal = parseFloat(pick(["sale", "price", "rate", "offer", "selling", "sp"]).replace(/[^0-9.]/g, "")) || mrpVal;
+          parsed.push({
+            barcode: pick(["barcode", "sku", "code", "ean", "itemcode"]),
+            name,
+            brand: pick(["brand", "company", "maker"]),
+            category: mapCategoryName(pick(["category", "group", "dept", "type"]) || name),
+            mrp: mrpVal,
+            salePrice: saleVal,
+            features: pick(["feature", "spec", "detail", "note"])
+          });
+        });
+        return parsed;
+      }
+
+      function importInventoryCsvText(text) {
+        const lines = String(text || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 2) {
+          showToast("File mein kam se kam header + 1 product row honi chahiye!", "⚠️");
+          return;
+        }
+        const delimiter = lines[0].includes("\t") ? "\t" : ",";
+        const headers = parseCsvLine(lines[0], delimiter).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+        const findCol = (aliases) => headers.findIndex((h) => aliases.some((a) => h.includes(a)));
+
+        const iBarcode = findCol(["barcode", "sku", "code", "ean", "itemcode"]);
+        const iName = findCol(["product", "name", "item", "title", "description"]);
+        const iBrand = findCol(["brand", "company", "maker"]);
+        const iCat = findCol(["category", "group", "dept", "type"]);
+        const iMrp = findCol(["mrp", "listprice", "retail"]);
+        const iSale = findCol(["sale", "price", "rate", "offer", "selling", "sp"]);
+        const iFeat = findCol(["feature", "spec", "detail", "note"]);
+
+        const parsed = [];
+        for (let r = 1; r < lines.length; r++) {
+          const cols = parseCsvLine(lines[r], delimiter);
+          const name = (iName >= 0 ? cols[iName] : cols[1] || cols[0] || "").trim();
+          if (!name) continue;
+          const mrpVal = parseFloat(String(iMrp >= 0 ? cols[iMrp] : "").replace(/[^0-9.]/g, "")) || 0;
+          const saleVal = parseFloat(String(iSale >= 0 ? cols[iSale] : "").replace(/[^0-9.]/g, "")) || mrpVal;
+          parsed.push({
+            barcode: (iBarcode >= 0 ? cols[iBarcode] : "").trim(),
+            name,
+            brand: (iBrand >= 0 ? cols[iBrand] : "").trim(),
+            category: mapCategoryName(iCat >= 0 ? cols[iCat] : name),
+            mrp: mrpVal,
+            salePrice: saleVal,
+            features: (iFeat >= 0 ? cols[iFeat] : "").trim()
+          });
+        }
+
+        if (!parsed.length) {
+          showToast("File se koi valid product nahi mila!", "⚠️");
+          return;
+        }
+        inventoryItems = parsed;
+        saveInventory();
+        showToast(`${parsed.length} products OS Book inventory se load ho gaye! 📦`, "✅");
+      }
+
+      function importInventoryFile(file) {
+        if (!file) return;
+        const ext = (file.name.split(".").pop() || "").toLowerCase();
+        if (ext === "xlsx" || ext === "xls") {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              if (typeof XLSX === "undefined") {
+                showToast("Excel library load nahi hui, internet check karein!", "⚠️");
+                return;
+              }
+              const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+              const firstSheet = wb.SheetNames[0];
+              const rows = XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { defval: "" });
+              const parsed = mapRowsToInventory(rows);
+              if (!parsed.length) {
+                showToast("Excel sheet se koi valid product nahi mila!", "⚠️");
+                return;
+              }
+              inventoryItems = parsed;
+              saveInventory();
+              showToast(`${parsed.length} products Excel (.${ext}) se load ho gaye! 📊`, "✅");
+            } catch (err) {
+              showToast("Excel read error: " + err.message, "⚠️");
+            }
+          };
+          reader.readAsArrayBuffer(file);
+        } else if (ext === "json") {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const raw = JSON.parse(String(ev.target.result || "[]"));
+              const rows = Array.isArray(raw) ? raw : (raw.items || raw.products || raw.data || []);
+              const parsed = mapRowsToInventory(rows);
+              if (!parsed.length) {
+                showToast("JSON file se koi valid product nahi mila!", "⚠️");
+                return;
+              }
+              inventoryItems = parsed;
+              saveInventory();
+              showToast(`${parsed.length} products JSON se load ho gaye! 📦`, "✅");
+            } catch (err) {
+              showToast("JSON error: " + err.message, "⚠️");
+            }
+          };
+          reader.readAsText(file);
+        } else if (ext === "xml") {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const xml = new DOMParser().parseFromString(String(ev.target.result || ""), "application/xml");
+              const nodes = Array.from(xml.querySelectorAll("item, product, row, record"));
+              const rows = nodes.map((node) => {
+                const obj = {};
+                Array.from(node.children).forEach((ch) => { obj[ch.tagName] = ch.textContent || ""; });
+                return obj;
+              });
+              const parsed = mapRowsToInventory(rows);
+              if (!parsed.length) {
+                showToast("XML file se koi valid product nahi mila!", "⚠️");
+                return;
+              }
+              inventoryItems = parsed;
+              saveInventory();
+              showToast(`${parsed.length} products XML se load ho gaye! 📦`, "✅");
+            } catch (err) {
+              showToast("XML error: " + err.message, "⚠️");
+            }
+          };
+          reader.readAsText(file);
+        } else {
+          const reader = new FileReader();
+          reader.onload = (ev) => importInventoryCsvText(ev.target.result);
+          reader.readAsText(file);
+        }
+      }
+
+      function getCurrentElapsedSec(now = performance.now()) {
+        return isPlaying ? pausedElapsedSec + (now - startTime) / 1000 : pausedElapsedSec;
+      }
+
+      function setPlaybackState(playing, resetClock = false) {
+        const now = performance.now();
+        if (resetClock) {
+          pausedElapsedSec = 0;
+          startTime = now;
+        } else if (isPlaying && !playing) {
+          pausedElapsedSec += (now - startTime) / 1000;
+        } else if (!isPlaying && playing) {
+          startTime = now;
+        }
+        isPlaying = playing;
+        if (el.btnPlayPause) {
+          el.btnPlayPause.textContent = isPlaying ? "⏸ Pause Reel" : "▶ Play Reel";
+        }
+      }
+
+      function saveSettings() {
+        const data = {
+          shopName: el.settingShopName ? el.settingShopName.value : "Choice Bazar",
+          shopTagline: el.settingShopTagline ? el.settingShopTagline.value : "",
+          toggles: {}
+        };
+        TOGGLE_IDS.forEach((id) => {
+          data.toggles[id] = getToggle(id);
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(data));
+          if (el.geminiApiKey) localStorage.setItem(STORAGE_KEY_API, el.geminiApiKey.value.trim());
+          if (el.elevenLabsApiKey) localStorage.setItem(STORAGE_KEY_ELEVEN, el.elevenLabsApiKey.value.trim());
+          if (el.sarvamApiKey) localStorage.setItem(STORAGE_KEY_SARVAM, el.sarvamApiKey.value.trim());
+        } catch (err) {}
+        applyLayoutToggles();
+      }
+
+      function loadSettings() {
+        if (el.geminiApiKey) {
+          el.geminiApiKey.value = localStorage.getItem(STORAGE_KEY_API) || "";
+          el.geminiApiKey.addEventListener("input", () => {
+            try { localStorage.setItem(STORAGE_KEY_API, el.geminiApiKey.value.trim()); } catch (err) {}
+          });
+        }
+        if (el.elevenLabsApiKey) {
+          el.elevenLabsApiKey.value = localStorage.getItem(STORAGE_KEY_ELEVEN) || "";
+          el.elevenLabsApiKey.addEventListener("input", () => {
+            try { localStorage.setItem(STORAGE_KEY_ELEVEN, el.elevenLabsApiKey.value.trim()); } catch (err) {}
+          });
+        }
+        if (el.sarvamApiKey) {
+          el.sarvamApiKey.value = localStorage.getItem(STORAGE_KEY_SARVAM) || "";
+          el.sarvamApiKey.addEventListener("input", () => {
+            try { localStorage.setItem(STORAGE_KEY_SARVAM, el.sarvamApiKey.value.trim()); } catch (err) {}
+          });
+        }
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+          if (!raw) {
+            applyLayoutToggles();
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (parsed.shopName && el.settingShopName) el.settingShopName.value = parsed.shopName;
+          if (typeof parsed.shopTagline === "string" && el.settingShopTagline) el.settingShopTagline.value = parsed.shopTagline;
+          if (parsed.toggles) {
+            TOGGLE_IDS.forEach((id) => {
+              const node = document.getElementById(id);
+              if (node && typeof parsed.toggles[id] === "boolean") {
+                node.checked = parsed.toggles[id];
+              }
+            });
+          }
+        } catch (err) {}
+        applyLayoutToggles();
+      }
+
+      function openSettings() {
+        el.settingsBackdrop.classList.remove("hidden");
+        el.settingsDrawer.classList.remove("translate-x-full");
+      }
+
+      function closeSettings() {
+        saveSettings();
+        el.settingsDrawer.classList.add("translate-x-full");
+        setTimeout(() => el.settingsBackdrop.classList.add("hidden"), 250);
+      }
+
+      // ============================================================
+      // BOX 07: MODE & TAB SWITCHING
+      // ============================================================
+      function setMode(mode) {
+        const isAuto = mode === "auto";
+        el.autoModePanel.classList.toggle("hidden", !isAuto);
+        el.manualModePanel.classList.toggle("hidden", isAuto);
+        el.btnModeAuto.className = isAuto
+          ? "rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-extrabold text-white shadow transition"
+          : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:text-white";
+        el.btnModeManual.className = !isAuto
+          ? "rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-extrabold text-white shadow transition"
+          : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:text-white";
+        if (!isAuto) renderUploadedProductThumbnails();
+      }
+
+      function switchStudioTab(tabId) {
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+        const target = document.getElementById(tabId);
+        if (target) target.classList.remove("hidden");
+        document.querySelectorAll(".studio-tab").forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.className = active
+            ? "studio-tab rounded-xl bg-rose-500 px-3.5 py-2 text-xs font-extrabold text-white"
+            : "studio-tab rounded-xl bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700";
+        });
+        if (tabId === "tabProduct") renderUploadedProductThumbnails();
+      }
+
+      // ============================================================
+      // BOX 08: PRODUCT DETAILS, % OFF, DURATION, AI RESEARCH & SCENES
+      // ============================================================
+      function computeDiscountPercent(mrp, price) {
+        const m = Number(mrp) || 0;
+        const p = Number(price) || 0;
+        if (m > p && m > 0) return Math.round(((m - p) / m) * 100);
+        return 0;
+      }
+
+      function updateDiscountBox() {
+        const mrp = Number(el.mrpPrice?.value) || 0;
+        const price = Number(el.sellingPrice?.value) || 0;
+        const disc = computeDiscountPercent(mrp, price);
+        if (el.discountOffBox) {
+          el.discountOffBox.value = disc > 0 ? `${disc}% OFF` : "0% OFF";
+        }
+        return disc;
+      }
+
+      function renderUploadedProductThumbnails() {
+        const uniqueItems = [];
+        const seen = new Set();
+        scenes.forEach((sc) => {
+          const key = sc.videoSrc || sc.imgSrc;
+          if (key && !seen.has(key)) {
+            seen.add(key);
+            uniqueItems.push({
+              src: sc.videoSrc || sc.imgSrc,
+              isVideo: sc.mediaType === "video" || Boolean(sc.videoSrc),
+              title: sc.title || "Media"
+            });
+          }
+        });
+
+        if (el.manualUploadedCount) {
+          el.manualUploadedCount.textContent = `${uniqueItems.length} File${uniqueItems.length === 1 ? "" : "s"}`;
+        }
+        if (!el.manualMediaPreviewGrid) return;
+
+        if (!uniqueItems.length) {
+          el.manualMediaPreviewGrid.innerHTML = `<span class="text-[11px] text-slate-500">Koi photo ya video upload nahi hui — media upload karein ya AI Product Photo generate karein.</span>`;
+          return;
+        }
+
+        el.manualMediaPreviewGrid.innerHTML = uniqueItems.map((item, idx) => `
+          <div class="group relative h-16 w-16 overflow-hidden rounded-xl border border-slate-700 bg-black">
+            ${item.isVideo
+              ? `<video src="${item.src}" muted playsinline class="h-full w-full object-cover"></video><span class="absolute left-0.5 top-0.5 rounded bg-rose-600 px-1 text-[8px] font-black text-white">VID</span>`
+              : `<img src="${item.src}" alt="Uploaded ${idx + 1}" class="h-full w-full object-cover" />`
+            }
+            <span class="absolute inset-x-0 bottom-0 bg-black/75 py-0.5 text-center text-[9px] font-extrabold text-white">#${idx + 1}</span>
+          </div>
+        `).join("");
+      }
+
+      function buildDurationAlignedScenes(prodTitle, featuresArr, targetSec, existingMedia = []) {
+        const cleanSec = Math.max(9, Math.min(60, Number(targetSec) || 15));
+        const mediaCount = Array.isArray(existingMedia) ? existingMedia.length : 0;
+        const baseCount = cleanSec >= 28 ? 5 : cleanSec >= 18 ? 4 : 3;
+        const sceneCount = Math.max(baseCount, mediaCount);
+        const perSceneDur = Number((cleanSec / sceneCount).toFixed(1));
+        const pill = toTitleCase(el.highlightPill.value || "Best Choice");
+        const cta = toTitleCase(el.ctaText.value || "Order Now");
+        const fList = featuresArr.length ? featuresArr : ["Premium Build", "Top Performance", "Great Value", "Fast Delivery"];
+
+        const templates = [
+          { title: "Hook & Reveal", text: `${prodTitle} — ${toTitleCase(fList[0])}` },
+          { title: "Core Feature", text: `${toTitleCase(fList[1 % fList.length])} • ${pill}` },
+          { title: "Daily Benefit", text: `${toTitleCase(fList[2 % fList.length])} • Built For Everyday` },
+          { title: "Extra Value", text: `${toTitleCase(fList[3 % fList.length])} • ${prodTitle}` },
+          { title: "Final Offer & CTA", text: `${pill} — ${cta}` }
+        ];
+
+        return Array.from({ length: sceneCount }, (_, idx) => {
+          const tpl = templates[idx % templates.length];
+          const media = mediaCount > 0 ? existingMedia[idx % mediaCount] : null;
+          return {
+            title: mediaCount > 0 ? `${tpl.title} #${idx + 1}` : tpl.title,
+            overlayText: tpl.text,
+            duration: perSceneDur,
+            filter: idx % 2 === 0 ? "vivid" : "warm",
+            textAnim: idx % 3 === 0 ? "pop" : idx % 3 === 1 ? "slide" : "pulse",
+            mediaType: media?.mediaType || (media?.videoSrc ? "video" : "image"),
+            imgSrc: media?.imgSrc || null,
+            videoSrc: media?.videoSrc || null,
+            imgObj: null,
+            videoObj: null
+          };
+        });
+      }
+
+      function createDefaultScenes(prodTitle, featuresArr, imgSrc = null) {
+        const dur = Number(el.manualDuration?.value) || 15;
+        return buildDurationAlignedScenes(prodTitle, featuresArr, dur, imgSrc ? [{ mediaType: "image", imgSrc, videoSrc: null }] : []);
+      }
+
+      function attachSceneImages(list) {
+        if (!Array.isArray(list)) return;
+        list.forEach((sc) => {
+          if (sc.mediaType === "video" && sc.videoSrc && !sc.videoObj) {
+            const vid = document.createElement("video");
+            vid.src = sc.videoSrc;
+            vid.muted = true;
+            vid.playsInline = true;
+            vid.loop = true;
+            vid.preload = "auto";
+            sc.videoObj = vid;
+          } else if (sc.imgSrc && !sc.imgObj) {
+            const im = new Image();
+            im.crossOrigin = "anonymous";
+            im.onload = () => {
+              sc.imgObj = im;
+              renderUploadedProductThumbnails();
+            };
+            im.src = sc.imgSrc;
+          }
+        });
+      }
+
+      function escapeAttr(val = "") {
+        return String(val).replace(/"/g, "&quot;");
+      }
+
+      function renderScenesEditor() {
+        el.sceneCountBadge.textContent = String(scenes.length);
+        el.scenesContainer.innerHTML = scenes.map((s, idx) => `
+          <div class="space-y-2 rounded-2xl border border-slate-800 bg-[#111625] p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-rose-300">
+              <span>Scene ${idx + 1}: ${toTitleCase(s.title)}</span>
+              <div class="flex items-center gap-1">
+                <span class="mr-1 text-[11px] text-amber-300">${Number(s.duration || 3).toFixed(1)}s</span>
+                <button type="button" data-scene-act="up" data-idx="${idx}" title="Move Up" class="scene-act-btn rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-200 hover:bg-slate-700">▲</button>
+                <button type="button" data-scene-act="down" data-idx="${idx}" title="Move Down" class="scene-act-btn rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-200 hover:bg-slate-700">▼</button>
+                <button type="button" data-scene-act="del" data-idx="${idx}" title="Delete Scene" class="scene-act-btn rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] text-rose-300 hover:bg-rose-500 hover:text-white">🗑️</button>
+              </div>
+            </div>
+            <input data-field="overlayText" data-idx="${idx}" type="text" value="${escapeAttr(s.overlayText)}" class="scene-input w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-1.5 text-xs text-white outline-none focus:border-rose-500" />
+            <div class="grid grid-cols-3 gap-2">
+              <input data-field="duration" data-idx="${idx}" type="number" step="0.5" min="1" max="20" value="${s.duration}" class="scene-input rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white" />
+              <select data-field="filter" data-idx="${idx}" class="scene-input rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white">
+                <option value="vivid" ${s.filter === "vivid" ? "selected" : ""}>Vivid</option>
+                <option value="warm" ${s.filter === "warm" ? "selected" : ""}>Warm</option>
+                <option value="none" ${s.filter === "none" ? "selected" : ""}>Original</option>
+              </select>
+              <select data-field="textAnim" data-idx="${idx}" class="scene-input rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white">
+                <option value="pop" ${s.textAnim === "pop" ? "selected" : ""}>Pop Text</option>
+                <option value="slide" ${s.textAnim === "slide" ? "selected" : ""}>Slide Text</option>
+                <option value="pulse" ${s.textAnim === "pulse" ? "selected" : ""}>Pulse Text</option>
+              </select>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // ============================================================
+      // OS BOOK INVENTORY CSV IMPORT, STORAGE & BARCODE/NAME SEARCH
+      // ============================================================
+      function parseCsvLine(line, delimiter = ",") {
+        const out = [];
+        let cur = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"' && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === delimiter && !inQuotes) {
+            out.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function mapCategoryName(raw = "") {
+        const c = String(raw || "").toLowerCase();
+        if (c.includes("cloth") || c.includes("fashion") || c.includes("shirt") || c.includes("saree") || c.includes("kurta")) return "fashion";
+        if (c.includes("beauty") || c.includes("skin") || c.includes("makeup") || c.includes("cream") || c.includes("cosmetic")) return "beauty";
+        if (c.includes("home") || c.includes("kitchen") || c.includes("cook") || c.includes("decor")) return "home";
+        if (c.includes("shoe") || c.includes("foot") || c.includes("slipper") || c.includes("sandal")) return "footwear";
+        return "electronics";
+      }
+
+      function updateInventoryBadge() {
+        if (el.inventoryCountBadge) {
+          el.inventoryCountBadge.textContent = `${inventoryItems.length} Item${inventoryItems.length === 1 ? "" : "s"}`;
+        }
+      }
+
+      function saveInventory() {
+        try {
+          localStorage.setItem(STORAGE_KEY_INVENTORY, JSON.stringify(inventoryItems));
+        } catch (err) {}
+        updateInventoryBadge();
+      }
+
+      function loadInventory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_INVENTORY);
+          inventoryItems = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(inventoryItems)) inventoryItems = [];
+        } catch (err) {
+          inventoryItems = [];
+        }
+        updateInventoryBadge();
+      }
+
+      function applyInventoryItem(item) {
+        if (!item) return;
+        const pName = toUpperSafe(item.name);
+        const bName = toUpperSafe(item.brand || "");
+        if (el.productName) el.productName.value = pName;
+        if (el.autoProductName) el.autoProductName.value = pName;
+        if (el.brandName) el.brandName.value = bName;
+        if (el.autoBrandName) el.autoBrandName.value = bName;
+        if (item.category && CATEGORY_PALETTES[item.category]) {
+          if (el.categoryPreset) el.categoryPreset.value = item.category;
+          if (el.autoCategory) el.autoCategory.value = item.category;
+        }
+        if (item.mrp > 0) {
+          if (el.mrpPrice) el.mrpPrice.value = String(Math.round(item.mrp));
+          if (el.autoMrp) el.autoMrp.value = String(Math.round(item.mrp));
+        }
+        if (item.salePrice > 0) {
+          if (el.sellingPrice) el.sellingPrice.value = String(Math.round(item.salePrice));
+          if (el.autoPrice) el.autoPrice.value = String(Math.round(item.salePrice));
+        }
+        if (item.features && el.keyFeatures) {
+          el.keyFeatures.value = item.features;
+        }
+        if (el.productDescriptionInput) {
+          el.productDescriptionInput.value = `${item.name}${item.brand ? " by " + item.brand : ""}${item.features ? " - " + item.features : ""}`;
+        }
+        if (el.inventorySuggestions) el.inventorySuggestions.classList.add("hidden");
+        if (el.inventorySearchInput) el.inventorySearchInput.value = `${item.barcode ? item.barcode + " — " : ""}${item.name}`;
+        updateDiscountBox();
+        generateScriptAndScenes(false);
+        saveProductDetails(false);
+        showToast(`${pName} auto-filled from inventory! ⚡`, "✅");
+      }
+
+      // Fuzzy similarity helper so minor spelling/sequence mismatches still match
+      function scoreInventoryMatch(item, rawQuery) {
+        const q = String(rawQuery || "").trim().toLowerCase();
+        if (!q) return 0;
+        const name = (item.name || "").toLowerCase();
+        const barcode = (item.barcode || "").toLowerCase();
+        const brand = (item.brand || "").toLowerCase();
+        const combined = `${barcode} ${name} ${brand}`.trim();
+
+        if (barcode && barcode === q) return 1000;
+        if (name === q) return 900;
+        if (barcode && barcode.includes(q)) return 800;
+        if (name.includes(q)) return 700;
+
+        const tokens = q.split(/\s+/).filter(Boolean);
+        let score = 0;
+        tokens.forEach((tok) => {
+          if (combined.includes(tok)) {
+            score += 120;
+            return;
+          }
+          // Subsequence / typo tolerance against words in combined text
+          const words = combined.split(/[^a-z0-9]+/).filter(Boolean);
+          let bestWordScore = 0;
+          words.forEach((w) => {
+            if (Math.abs(w.length - tok.length) > 3 && !w.startsWith(tok.slice(0, 2))) return;
+            let matches = 0;
+            let wi = 0;
+            for (let ti = 0; ti < tok.length && wi < w.length; ti++) {
+              const found = w.indexOf(tok[ti], wi);
+              if (found !== -1) {
+                matches++;
+                wi = found + 1;
+              }
+            }
+            const ratio = matches / Math.max(tok.length, w.length, 1);
+            if (ratio >= 0.55) {
+              bestWordScore = Math.max(bestWordScore, Math.round(ratio * 85));
+            }
+          });
+          score += bestWordScore;
+        });
+        return score;
+      }
+
+      function renderInventorySuggestions(query) {
+        if (!el.inventorySuggestions) return;
+        const q = String(query || "").trim().toLowerCase();
+        if (!q || !inventoryItems.length) {
+          el.inventorySuggestions.classList.add("hidden");
+          el.inventorySuggestions.innerHTML = "";
+          return;
+        }
+        const scored = inventoryItems
+          .map((it) => ({ it, score: scoreInventoryMatch(it, q) }))
+          .filter((x) => x.score >= 45)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 10)
+          .map((x) => x.it);
+
+        if (!scored.length) {
+          el.inventorySuggestions.innerHTML = `<div class="px-2.5 py-2 text-[11px] text-slate-400">Koi matching product/barcode nahi mila.</div>`;
+          el.inventorySuggestions.classList.remove("hidden");
+          return;
+        }
+
+        el.inventorySuggestions.innerHTML = scored.map((it) => `
+          <button type="button" data-inv-idx="${inventoryItems.indexOf(it)}" class="inv-pick-btn flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition hover:bg-emerald-500/15">
+            <div class="min-w-0 pr-2">
+              <div class="truncate font-bold text-white">${toUpperSafe(it.name)}</div>
+              <div class="text-[10px] text-slate-400">${it.barcode ? `Barcode: ${it.barcode}` : ""}${it.brand ? ` • ${it.brand}` : ""}</div>
+            </div>
+            <div class="shrink-0 text-right">
+              <div class="font-extrabold text-emerald-400">₹${it.salePrice || it.mrp || 0}</div>
+              ${it.mrp > it.salePrice ? `<div class="text-[10px] text-slate-500 line-through">₹${it.mrp}</div>` : ""}
+            </div>
+          </button>
+        `).join("");
+        el.inventorySuggestions.classList.remove("hidden");
+      }
+
+      function syncAutoCapsFields() {
+        if (el.productName) el.productName.value = toUpperSafe(el.productName.value);
+        if (el.brandName) el.brandName.value = toUpperSafe(el.brandName.value);
+        if (el.autoProductName) el.autoProductName.value = toUpperSafe(el.autoProductName.value);
+        if (el.autoBrandName) el.autoBrandName.value = toUpperSafe(el.autoBrandName.value);
+      }
+
+      function generateScriptAndScenes(shuffleHook = false) {
+        syncAutoCapsFields();
+        const prod = toUpperSafe(el.productName.value) || "CHOICE PRODUCT";
+        const brand = toUpperSafe(el.brandName.value);
+        const fullProd = brand ? `${prod} (${brand})` : prod;
+        const mrp = Number(el.mrpPrice.value) || 0;
+        const price = Number(el.sellingPrice.value) || 0;
+        const disc = updateDiscountBox();
+        const targetSec = Math.max(9, Math.min(60, Number(el.manualDuration?.value) || 15));
+        if (el.manualDuration) el.manualDuration.value = String(targetSec);
+
+        const feats = (el.keyFeatures.value || "best quality, fast delivery, value deal")
+          .split(",")
+          .map((f) => f.trim())
+          .filter(Boolean);
+        const pill = toTitleCase(el.highlightPill.value || "Special Offer");
+        const cta = toTitleCase(el.ctaText.value || "Order Now");
+        const shop = el.settingShopName?.value || "Choice Bazar";
+
+        if (shuffleHook) {
+          currentHookIdx = (currentHookIdx + 1) % HOOK_STYLES.length;
+          el.hookText.value = HOOK_STYLES[currentHookIdx];
+        }
+
+        const existingMedia = scenes
+          .map((s) => ({
+            mediaType: s.mediaType || (s.videoSrc ? "video" : "image"),
+            imgSrc: s.imgSrc || null,
+            videoSrc: s.videoSrc || null
+          }))
+          .filter((m) => m.imgSrc || m.videoSrc);
+
+        scenes = buildDurationAlignedScenes(fullProd, feats, targetSec, existingMedia);
+        attachSceneImages(scenes);
+        renderScenesEditor();
+        renderUploadedProductThumbnails();
+
+        const f1 = toTitleCase(feats[0] || "premium build");
+        const f2 = toTitleCase(feats[1] || "smooth performance");
+        const f3 = toTitleCase(feats[2] || "long-lasting value");
+        const offerLine = price > 0 ? `Sirf ₹${price} mein${disc > 0 ? ` (${disc}% off!)` : ""}` : "Aaj hi special offer chal raha hai!";
+
+        if (targetSec >= 25) {
+          el.voiceScript.value = `${el.hookText.value}! Aaj main aapko dikha raha hoon ${fullProd} — jo ${targetSec} seconds mein aapki soch badal dega. Sabse pehle iska ${f1} aur ${pill} dekhne layak hai. Rozmarra ke use mein iska ${f2} aur ${f3} kaam ko super easy bana deta hai. ${offerLine} — itni badi bachat roz-roz nahi milti! Der mat kijiye, abhi ${cta} ${shop} se aur apna order pakka kijiye!`;
+        } else if (targetSec >= 15) {
+          el.voiceScript.value = `${el.hookText.value}! ${fullProd} mein aapko milta hai ${f1}, ${f2}, aur ${pill}. ${offerLine} Abhi ${cta} ${shop} se!`;
+        } else {
+          el.voiceScript.value = `${el.hookText.value}! ${fullProd} — ${f1} aur ${pill}. ${offerLine} ${cta} ${shop} se!`;
+        }
+
+        el.socialCaption.value = `🔥 ${fullProd} — ${el.hookText.value}\n✅ Highlights: ${feats.map(toTitleCase).join(" • ")}\n💰 Price: ₹${price}${mrp > price ? ` (MRP ₹${mrp} • ${disc}% OFF)` : ""}\n⏱️ Reel Length: ${targetSec}s\n👉 ${cta} at ${shop}!\n#ChoiceEditor #ReelDeal #TrendingOffers`;
+      }
+
+      async function researchAndAutoFillProduct() {
+        const desc = (el.productDescriptionInput?.value || "").trim();
+        if (!desc) {
+          showToast("Pehle Describe Product box mein details likhein!", "📝");
+          return;
+        }
+        const apiKey = ((el.geminiApiKey && el.geminiApiKey.value) || localStorage.getItem(STORAGE_KEY_API) || "").trim();
+
+        if (!apiKey) {
+          const words = desc.replace(/[^\w\s]/g, " ").split(/\s+/).filter(Boolean);
+          const guessName = toUpperSafe(words.slice(0, 3).join(" ")) || "SMART PRODUCT";
+          el.productName.value = guessName;
+          if (el.autoProductName) el.autoProductName.value = guessName;
+          const parts = desc.split(/,|•|\n/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
+          if (parts.length) el.keyFeatures.value = parts.join(", ");
+          updateDiscountBox();
+          generateScriptAndScenes(false);
+          saveProductDetails(true);
+          showToast("Basic auto-fill complete! (Full AI research ke liye API key add karein)", "🔎");
+          return;
+        }
+
+        try {
+          showToast("AI researching product & auto-filling fields... 🔎");
+          const prompt = `Analyze this product description: "${desc}". Return ONLY valid JSON (no markdown) with keys: "productName" (short 2-4 words), "brandName" (brand if mentioned or empty string), "category" (one of: electronics, fashion, beauty, home, footwear), "hookText" (catchy scroll-stopping reel hook headline under 8 words), "highlightPill" (short 2-4 word badge), "keyFeatures" (comma-separated 3-4 short highlights), "imagePrompt" (studio product shot description).`;
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            throw new Error(errJson?.error?.message || `HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const info = JSON.parse(rawText);
+
+          if (info.productName) {
+            el.productName.value = toUpperSafe(info.productName);
+            if (el.autoProductName) el.autoProductName.value = toUpperSafe(info.productName);
+          }
+          if (info.brandName) {
+            el.brandName.value = toUpperSafe(info.brandName);
+            if (el.autoBrandName) el.autoBrandName.value = toUpperSafe(info.brandName);
+          }
+          if (info.category && CATEGORY_PALETTES[info.category]) {
+            el.categoryPreset.value = info.category;
+            if (el.autoCategory) el.autoCategory.value = info.category;
+          }
+          if (info.hookText && el.hookText) {
+            el.hookText.value = toTitleCase(info.hookText);
+          }
+          if (info.highlightPill) el.highlightPill.value = toTitleCase(info.highlightPill);
+          if (info.keyFeatures) el.keyFeatures.value = info.keyFeatures;
+
+          updateDiscountBox();
+          generateScriptAndScenes(false);
+          saveProductDetails(false);
+
+          if (info.imagePrompt) {
+            await generateAiProductImage(info.imagePrompt);
+          }
+          showToast("AI Research & Auto-Fill complete! ✅");
+        } catch (err) {
+          showToast("Research Error: " + err.message, "⚠️");
+        }
+      }
+
+      function saveProductDetails(showMsg = true) {
+        syncAutoCapsFields();
+        updateDiscountBox();
+        const payload = {
+          productName: el.productName.value,
+          brandName: el.brandName.value,
+          categoryPreset: el.categoryPreset.value,
+          mrpPrice: el.mrpPrice.value,
+          sellingPrice: el.sellingPrice.value,
+          manualDuration: el.manualDuration ? el.manualDuration.value : "15",
+          productDescriptionInput: el.productDescriptionInput ? el.productDescriptionInput.value : "",
+          highlightPill: el.highlightPill.value,
+          ctaText: el.ctaText.value,
+          hookText: el.hookText.value,
+          keyFeatures: el.keyFeatures.value,
+          voiceScript: el.voiceScript.value,
+          influencerStyle: el.influencerStyle.value,
+          socialCaption: el.socialCaption.value,
+          scenes: scenes.map(({ imgObj, videoObj, ...rest }) => rest)
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY_PRODUCT, JSON.stringify(payload));
+        } catch (err) {}
+        if (showMsg) showToast("Product details saved! ✓", "✅");
+      }
+
+      function loadProductDetails() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_PRODUCT);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p.productName) {
+              el.productName.value = toUpperSafe(p.productName);
+              el.autoProductName.value = toUpperSafe(p.productName);
+            }
+            if (p.brandName) {
+              el.brandName.value = toUpperSafe(p.brandName);
+              el.autoBrandName.value = toUpperSafe(p.brandName);
+            }
+            if (p.categoryPreset) {
+              el.categoryPreset.value = p.categoryPreset;
+              el.autoCategory.value = p.categoryPreset;
+            }
+            if (p.mrpPrice) {
+              el.mrpPrice.value = p.mrpPrice;
+              el.autoMrp.value = p.mrpPrice;
+            }
+            if (p.sellingPrice) {
+              el.sellingPrice.value = p.sellingPrice;
+              el.autoPrice.value = p.sellingPrice;
+            }
+            if (p.manualDuration && el.manualDuration) el.manualDuration.value = p.manualDuration;
+            if (p.productDescriptionInput && el.productDescriptionInput) el.productDescriptionInput.value = p.productDescriptionInput;
+            if (p.highlightPill) el.highlightPill.value = p.highlightPill;
+            if (p.ctaText) el.ctaText.value = p.ctaText;
+            if (p.hookText) el.hookText.value = p.hookText;
+            if (p.keyFeatures) el.keyFeatures.value = p.keyFeatures;
+            if (p.voiceScript) el.voiceScript.value = p.voiceScript;
+            if (p.influencerStyle) el.influencerStyle.value = p.influencerStyle;
+            if (p.socialCaption) el.socialCaption.value = p.socialCaption;
+            updateDiscountBox();
+            if (Array.isArray(p.scenes) && p.scenes.length) {
+              scenes = p.scenes;
+              attachSceneImages(scenes);
+              renderScenesEditor();
+              renderUploadedProductThumbnails();
+              return;
+            }
+          }
+        } catch (err) {}
+        updateDiscountBox();
+        generateScriptAndScenes(false);
+      }
+
+      // ============================================================
+      // BOX 09: MEDIA UPLOAD & AI PRODUCT IMAGE GENERATION
+      // ============================================================
+      function handleFilesToScenes(files, renderAutoGrid = false) {
+        if (!files || !files.length) return;
+        const fileArr = Array.from(files);
+        if (renderAutoGrid && el.autoMediaPreviewGrid) {
+          el.autoMediaPreviewGrid.innerHTML = "";
+        }
+        const newMediaItems = new Array(fileArr.length).fill(null);
+        let loadedCount = 0;
+        const feats = (el.keyFeatures.value || "Premium Build, Great Value, Hot Deal")
+          .split(",")
+          .map((s) => toTitleCase(s.trim()))
+          .filter(Boolean);
+        const prod = toUpperSafe(el.productName.value) || "CHOICE PRODUCT";
+        const targetSec = Math.max(9, Math.min(60, Number(el.manualDuration?.value) || 15));
+
+        const finalizeBatch = () => {
+          loadedCount += 1;
+          if (loadedCount < fileArr.length) return;
+          const validNewMedia = newMediaItems.filter(Boolean);
+
+          // In Manual Studio, APPEND newly uploaded files so user can add unlimited images/videos
+          const existingMedia = renderAutoGrid
+            ? []
+            : scenes
+                .map((s) => ({
+                  isVideo: s.mediaType === "video" || Boolean(s.videoSrc),
+                  mediaType: s.mediaType || (s.videoSrc ? "video" : "image"),
+                  imgSrc: s.imgSrc || null,
+                  videoSrc: s.videoSrc || null
+                }))
+                .filter((m) => m.imgSrc || m.videoSrc);
+
+          const combinedMedia = [...existingMedia, ...validNewMedia];
+          scenes = buildDurationAlignedScenes(prod, feats, targetSec, combinedMedia);
+          attachSceneMedia(scenes);
+          scenes.forEach((sc, i) => {
+            const m = combinedMedia[i % combinedMedia.length];
+            if (m && m.isVideo) {
+              sc.title = `Clip ${i + 1}`;
+              sc.overlayText = `${prod} — ${feats[i % feats.length] || toTitleCase(el.ctaText.value)}`;
+            } else {
+              sc.title = `Shot ${i + 1}`;
+            }
+          });
+          renderScenesEditor();
+          renderUploadedProductThumbnails();
+          saveProductDetails(false);
+          if (el.mediaInput) el.mediaInput.value = "";
+          showToast(`${validNewMedia.length} new added! Total ${combinedMedia.length} media across ${scenes.length} scenes 🎬`);
+        };
+
+        fileArr.forEach((file, idx) => {
+          const isVideo = file.type.startsWith("video/");
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const dataUrl = ev.target.result;
+            if (renderAutoGrid && el.autoMediaPreviewGrid) {
+              if (isVideo) {
+                const vThumb = document.createElement("video");
+                vThumb.src = dataUrl;
+                vThumb.muted = true;
+                vThumb.playsInline = true;
+                vThumb.className = "h-14 w-14 rounded-xl border border-rose-500/40 object-cover";
+                el.autoMediaPreviewGrid.appendChild(vThumb);
+              } else {
+                const thumb = document.createElement("img");
+                thumb.src = dataUrl;
+                thumb.alt = `Photo ${idx + 1}`;
+                thumb.className = "h-14 w-14 rounded-xl border border-slate-700 object-cover";
+                el.autoMediaPreviewGrid.appendChild(thumb);
+              }
+            }
+
+            if (isVideo) {
+              const vid = document.createElement("video");
+              vid.muted = true;
+              vid.playsInline = true;
+              vid.loop = true;
+              vid.preload = "auto";
+              let committed = false;
+              const finishVideo = () => {
+                if (committed) return;
+                committed = true;
+                newMediaItems[idx] = {
+                  isVideo: true,
+                  mediaType: "video",
+                  videoSrc: dataUrl,
+                  imgSrc: null
+                };
+                finalizeBatch();
+              };
+              vid.onloadedmetadata = finishVideo;
+              vid.onerror = finishVideo;
+              vid.src = dataUrl;
+              if (vid.readyState >= 1) finishVideo();
+            } else {
+              const im = new Image();
+              im.onload = () => {
+                newMediaItems[idx] = {
+                  isVideo: false,
+                  mediaType: "image",
+                  imgSrc: dataUrl,
+                  videoSrc: null
+                };
+                finalizeBatch();
+              };
+              im.onerror = () => {
+                newMediaItems[idx] = {
+                  isVideo: false,
+                  mediaType: "image",
+                  imgSrc: dataUrl,
+                  videoSrc: null
+                };
+                finalizeBatch();
+              };
+              im.src = dataUrl;
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function generateAiProductImage(customPrompt = "") {
+        const apiKey = (el.geminiApiKey.value || localStorage.getItem(STORAGE_KEY_API) || "").trim();
+        if (!apiKey) {
+          showToast("Settings ⚙️ mein Gemini API Key dalein!", "🔑");
+          return;
+        }
+        const prod = toUpperSafe(el.productName.value) || "MODERN GADGET";
+        const brand = toUpperSafe(el.brandName.value);
+        const promptText = customPrompt || `Commercial studio product photography of ${prod}${brand ? " by " + brand : ""}, dramatic rim lighting, dark moody studio backdrop, ultra crisp e-commerce hero shot, no watermarks.`;
+
+        try {
+          showToast("Generating studio product photo... 🎨");
+          const contentsPayload = aiImageHistory.length
+            ? [...aiImageHistory, { role: "user", parts: [{ text: promptText }] }]
+            : [{ role: "user", parts: [{ text: promptText }] }];
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: contentsPayload,
+              generationConfig: {
+                responseModalities: ["IMAGE"],
+                imageConfig: { aspectRatio: "9:16" }
+              }
+            })
+          });
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            throw new Error(errJson?.error?.message || `HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          const candidateContent = data?.candidates?.[0]?.content;
+          const part = candidateContent?.parts?.find((p) => p.inlineData);
+          if (!part) throw new Error("No image returned");
+          if (candidateContent) {
+            aiImageHistory = [...contentsPayload, candidateContent].slice(-6);
+          }
+          const dataUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+          const im = new Image();
+          im.onload = () => {
+            if (!scenes.length) scenes = createDefaultScenes(prod, ["Studio Finish", "Top Pick", "Best Price"], dataUrl);
+            scenes[0].mediaType = "image";
+            scenes[0].imgSrc = dataUrl;
+            scenes[0].imgObj = im;
+            scenes[0].videoSrc = null;
+            scenes[0].videoObj = null;
+            renderScenesEditor();
+            renderUploadedProductThumbnails();
+            saveProductDetails(false);
+            showToast("AI Product Photo added! ✨");
+          };
+          im.src = dataUrl;
+        } catch (err) {
+          showToast("Image AI Error: " + err.message, "⚠️");
+        }
+      }
+
+      // ============================================================
+      // BOX 10: WEB AUDIO MIXER, BEAT SYNTH & AI VOICEOVER (TTS)
+      function getEffectiveBeatVolume() {
+        const base = el.beatVolume ? Number(el.beatVolume.value) / 100 : 0.25;
+        if (el.togAutoDuck && el.togAutoDuck.checked && isVoiceSpeakingNow) {
+          return Math.max(0.03, base * 0.35);
+        }
+        return base;
+      }
+
+      function updateCustomBgVolume() {
+        if (!customBgAudio) return;
+        customBgAudio.volume = Math.max(0, Math.min(1, getEffectiveBeatVolume()));
+      }
+
+      function triggerBeatPulse() {
+        if (!el.togBgBeat || !el.togBgBeat.checked) return;
+        if (customBgAudio && customBgAudio.src) {
+          updateCustomBgVolume();
+          if (isPlaying && customBgAudio.paused) customBgAudio.play().catch(() => {});
+          return;
+        }
+        const mixer = ensureAudioMixer();
+        if (!mixer) return;
+        const vol = getEffectiveBeatVolume();
+        if (vol <= 0) return;
+
+        try {
+          const now = mixer.currentTime;
+          const osc = mixer.createOscillator();
+          const gain = mixer.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(128, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+
+          const peak = Math.min(0.45, vol * 0.45);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.16);
+
+          osc.connect(gain);
+          gain.connect(mixer.destination);
+          if (audioDest) gain.connect(audioDest);
+
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } catch (err) {}
+      }
+
+      function startBeatLoop() {
+        stopBeatLoop();
+        if (!el.togBgBeat || !el.togBgBeat.checked) return;
+        if (customBgAudio && customBgAudio.src) {
+          attachAudioToMixer(customBgAudio);
+          updateCustomBgVolume();
+          if (isPlaying) customBgAudio.play().catch(() => {});
+        } else {
+          triggerBeatPulse();
+        }
+        beatTimer = setInterval(() => {
+          if (isPlaying) triggerBeatPulse();
+        }, 500);
+      }
+
+      function stopBeatLoop() {
+        if (beatTimer) {
+          clearInterval(beatTimer);
+          beatTimer = null;
+        }
+        if (customBgAudio) {
+          customBgAudio.pause();
+        }
+      }
+
+      function loadStarredVoices() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_STARRED_VOICES);
+          starredVoices = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(starredVoices)) starredVoices = [];
+        } catch (err) {
+          starredVoices = [];
+        }
+      }
+
+      function saveStarredVoices() {
+        try {
+          localStorage.setItem(STORAGE_KEY_STARRED_VOICES, JSON.stringify(starredVoices));
+        } catch (err) {}
+      }
+
+      function updateStarButtonState() {
+        if (!el.btnStarVoice || !el.voiceSelect) return;
+        const selectedVoiceName = el.voiceSelect.value;
+        const isStarred = Boolean(selectedVoiceName && starredVoices.includes(selectedVoiceName));
+        el.btnStarVoice.textContent = isStarred ? "★" : "☆";
+        el.btnStarVoice.classList.toggle("bg-amber-500/20", isStarred);
+        el.btnStarVoice.classList.toggle("border-amber-400", isStarred);
+      }
+
+      function loadVoices() {
+        if (!("speechSynthesis" in window) || !el.voiceSelect) return;
+        const voices = window.speechSynthesis.getVoices();
+        const query = (el.voiceSearch ? el.voiceSearch.value : "").trim().toLowerCase();
+        const prevSelected = el.voiceSelect.value;
+
+        const filtered = voices.filter((v) => {
+          const label = `${v.name} ${v.lang}`.toLowerCase();
+          const matchesSearch = !query || label.includes(query);
+          const matchesStar = !showOnlyStarredVoices || starredVoices.includes(v.name);
+          return matchesSearch && matchesStar;
+        });
+
+        el.voiceSelect.innerHTML = filtered.length
+          ? filtered.map((v) => {
+              const star = starredVoices.includes(v.name) ? "★ " : "";
+              return `<option value="${escapeAttr(v.name)}">${star}${v.name} (${v.lang})</option>`;
+            }).join("")
+          : `<option value="">No matching voice found</option>`;
+
+        if (prevSelected && filtered.some((v) => v.name === prevSelected)) {
+          el.voiceSelect.value = prevSelected;
+        }
+        updateStarButtonState();
+      }
+      loadStarredVoices();
+      loadVoices();
+      if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = loadVoices;
+
+      function pcmToWavBlob(base64Pcm, sampleRate = 24000) {
+        const binary = atob(base64Pcm);
+        const pcmBytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) pcmBytes[i] = binary.charCodeAt(i);
+        const buffer = new ArrayBuffer(44 + pcmBytes.length);
+        const view = new DataView(buffer);
+        const writeStr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + pcmBytes.length, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, pcmBytes.length, true);
+        new Uint8Array(buffer, 44).set(pcmBytes);
+        return new Blob([buffer], { type: "audio/wav" });
+      }
+
+      function fallbackBrowserVoice(text, preferFemale = false) {
+        if (!("speechSynthesis" in window)) {
+          showToast("Browser voice not supported", "⚠️");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const genderMatches = voices.filter((v) => {
+          const n = v.name.toLowerCase();
+          return preferFemale
+            ? n.includes("female") || n.includes("zira") || n.includes("aria") || n.includes("heera") || n.includes("priya")
+            : n.includes("male") || n.includes("david") || n.includes("ravi") || n.includes("mark");
+        });
+        const chosenName = el.voiceSelect ? el.voiceSelect.value : "";
+        utter.voice =
+          genderMatches[0] ||
+          voices.find((v) => v.name === chosenName) ||
+          voices.find((v) => v.lang.includes("IN")) ||
+          voices[0];
+        utter.rate = 1.06;
+        utter.pitch = preferFemale ? 1.15 : 0.96;
+        utter.onstart = () => {
+          isVoiceSpeakingNow = true;
+          updateCustomBgVolume();
+        };
+        utter.onend = () => {
+          isVoiceSpeakingNow = false;
+          updateCustomBgVolume();
+        };
+        utter.onerror = () => {
+          isVoiceSpeakingNow = false;
+          updateCustomBgVolume();
+        };
+        window.speechSynthesis.speak(utter);
+        showToast("Playing backup browser voice 🔊");
+      }
+
+      function applyVoiceVolume(audioEl) {
+        if (!audioEl) return;
+        const vPct = el.voiceVolume ? Number(el.voiceVolume.value) : 90;
+        audioEl.volume = Math.max(0, Math.min(1, vPct / 100));
+        if (!audioEl._duckBound) {
+          audioEl._duckBound = true;
+          audioEl.addEventListener("play", () => {
+            isVoiceSpeakingNow = true;
+            updateCustomBgVolume();
+          });
+          audioEl.addEventListener("pause", () => {
+            isVoiceSpeakingNow = false;
+            updateCustomBgVolume();
+          });
+          audioEl.addEventListener("ended", () => {
+            isVoiceSpeakingNow = false;
+            updateCustomBgVolume();
+          });
+        }
+      }
+
+      async function speakVoiceover(playNow = true, forceRegenerate = false) {
+        const text = ((el.voiceScript && el.voiceScript.value) || (el.hookText && el.hookText.value) || "").trim();
+        if (!text) {
+          showToast("Pehle script likhein ya generate karein!", "📝");
+          return null;
+        }
+
+        const voiceName = el.aiVoiceGender?.value || "Kore";
+        const isFemale = FEMALE_VOICES.has(voiceName);
+        const provider = el.voiceProvider?.value || "gemini";
+        const styleVal = el.influencerStyle?.value || "high_energy";
+        const cacheKey = `${provider}|${voiceName}|${styleVal}|${text}`;
+
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+        // Reuse cached audio if script/voice/provider haven't changed
+        if (!forceRegenerate && lastTtsCacheKey === cacheKey && lastGeneratedWavUrl) {
+          if (currentTtsAudio) {
+            currentTtsAudio.pause();
+            currentTtsAudio.currentTime = 0;
+          }
+          currentTtsAudio = new Audio(lastGeneratedWavUrl);
+          currentTtsAudio.crossOrigin = "anonymous";
+          attachAudioToMixer(currentTtsAudio);
+          applyVoiceVolume(currentTtsAudio);
+          if (playNow) {
+            await currentTtsAudio.play().catch(() => {});
+            showToast(`Playing cached ${voiceName} AI voice! 🎙️`);
+          }
+          return currentTtsAudio;
+        }
+
+        if (currentTtsAudio) {
+          currentTtsAudio.pause();
+          currentTtsAudio.currentTime = 0;
+        }
+
+        const geminiKey = ((el.geminiApiKey && el.geminiApiKey.value) || localStorage.getItem(STORAGE_KEY_API) || "").trim();
+        const elevenKey = ((el.elevenLabsApiKey && el.elevenLabsApiKey.value) || localStorage.getItem(STORAGE_KEY_ELEVEN) || "").trim();
+        const sarvamKey = ((el.sarvamApiKey && el.sarvamApiKey.value) || localStorage.getItem(STORAGE_KEY_SARVAM) || "").trim();
+
+        try {
+          if (provider === "elevenlabs" && elevenKey) {
+            showToast(`Generating ElevenLabs ${voiceName} voice... 🔥`);
+            const vId = ELEVENLABS_VOICE_MAP[voiceName] || ELEVENLABS_VOICE_MAP.Kore;
+            const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${vId}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "xi-api-key": elevenKey },
+              body: JSON.stringify({
+                text,
+                model_id: "eleven_multilingual_v2",
+                voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.35 }
+              })
+            });
+            if (!res.ok) throw new Error(`ElevenLabs HTTP ${res.status}`);
+            const blob = await res.blob();
+            if (lastGeneratedWavUrl) URL.revokeObjectURL(lastGeneratedWavUrl);
+            lastGeneratedWavUrl = URL.createObjectURL(blob);
+            lastTtsCacheKey = cacheKey;
+            currentTtsAudio = new Audio(lastGeneratedWavUrl);
+            currentTtsAudio.crossOrigin = "anonymous";
+            attachAudioToMixer(currentTtsAudio);
+            applyVoiceVolume(currentTtsAudio);
+            if (playNow) {
+              await currentTtsAudio.play().catch(() => {});
+              showToast(`Playing ElevenLabs ${voiceName} voice! 🔥`);
+            }
+            return currentTtsAudio;
+          }
+
+          if (provider === "sarvam" && sarvamKey) {
+            showToast("Generating Sarvam AI Indian voice... 🇮🇳");
+            const res = await fetch("https://api.sarvam.ai/text-to-speech", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "api-subscription-key": sarvamKey },
+              body: JSON.stringify({
+                inputs: [text],
+                target_language_code: "hi-IN",
+                speaker: isFemale ? "meera" : "arvind",
+                model: "bulbul:v1"
+              })
+            });
+            if (!res.ok) throw new Error(`Sarvam HTTP ${res.status}`);
+            const data = await res.json();
+            const b64 = data?.audios?.[0];
+            if (!b64) throw new Error("No Sarvam audio returned");
+            const bin = atob(b64);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            const blob = new Blob([arr], { type: "audio/wav" });
+            if (lastGeneratedWavUrl) URL.revokeObjectURL(lastGeneratedWavUrl);
+            lastGeneratedWavUrl = URL.createObjectURL(blob);
+            lastTtsCacheKey = cacheKey;
+            currentTtsAudio = new Audio(lastGeneratedWavUrl);
+            currentTtsAudio.crossOrigin = "anonymous";
+            attachAudioToMixer(currentTtsAudio);
+            applyVoiceVolume(currentTtsAudio);
+            if (playNow) {
+              await currentTtsAudio.play().catch(() => {});
+              showToast("Playing Sarvam AI voice! 🇮🇳");
+            }
+            return currentTtsAudio;
+          }
+
+          if (geminiKey) {
+            showToast(`Generating Gemini ${voiceName} voice... 🎙️`);
+            const genderLabel = isFemale ? "FEMALE" : "MALE";
+            const stylePrompts = {
+              high_energy: `Speak as an excited, high-energy Indian ${genderLabel} Instagram reel influencer: `,
+              festive: `Speak with festive hype and excitement like an Indian ${genderLabel} big sale announcement: `,
+              luxury: `Speak smoothly and confidently like an Indian ${genderLabel} luxury brand commercial: `,
+              friendly: `Speak in a warm, friendly Indian ${genderLabel} local retail store host tone: `
+            };
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                model: "gemini-2.5-flash-preview-tts",
+                contents: [{ parts: [{ text: (stylePrompts[styleVal] || stylePrompts.high_energy) + text }] }],
+                generationConfig: {
+                  responseModalities: ["AUDIO"],
+                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+                }
+              })
+            });
+            if (!res.ok) {
+              const errJson = await res.json().catch(() => ({}));
+              throw new Error(errJson?.error?.message || `HTTP ${res.status}`);
+            }
+            const data = await res.json();
+            const part = data?.candidates?.[0]?.content?.parts?.[0];
+            const audioData = part?.inlineData?.data;
+            if (!audioData) throw new Error("No audio data returned");
+
+            const rateMatch = (part?.inlineData?.mimeType || "").match(/rate=(\d+)/);
+            const wavBlob = pcmToWavBlob(audioData, rateMatch ? parseInt(rateMatch[1], 10) : 24000);
+            if (lastGeneratedWavUrl) URL.revokeObjectURL(lastGeneratedWavUrl);
+            lastGeneratedWavUrl = URL.createObjectURL(wavBlob);
+            lastTtsCacheKey = cacheKey;
+
+            currentTtsAudio = new Audio(lastGeneratedWavUrl);
+            currentTtsAudio.crossOrigin = "anonymous";
+            attachAudioToMixer(currentTtsAudio);
+            applyVoiceVolume(currentTtsAudio);
+
+            if (playNow) {
+              await currentTtsAudio.play().catch(() => {});
+              showToast(`Playing ${voiceName} AI voice! 🔥`);
+            }
+            return currentTtsAudio;
+          }
+
+          if (playNow) fallbackBrowserVoice(text, isFemale);
+          return null;
+        } catch (err) {
+          showToast("TTS Error: " + err.message, "⚠️");
+          if (playNow) fallbackBrowserVoice(text, isFemale);
+          return null;
+        }
+      }
+
+      async function triggerFullPreviewWithAudio(forceRegenerateVoice = false) {
+        saveSettings();
+        saveProductDetails(false);
+        setPlaybackState(true, true);
+        ensureAudioMixer();
+        startBeatLoop();
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(renderReelFrame);
+        await speakVoiceover(true, forceRegenerateVoice);
+      }
+
+      // ============================================================
+      // BOX 11: 9:16 CANVAS REEL RENDERER
+      // ============================================================
+      function getTotalDuration() {
+        if (!scenes.length) return Number(el.manualDuration?.value) || 9;
+        return scenes.reduce((acc, s) => acc + (Number(s.duration) || 3), 0);
+      }
+
+      function getActiveSceneAt(t) {
+        if (!scenes.length) return { idx: 0, scene: null, localT: 0 };
+        const total = getTotalDuration();
+        let modT = t % total;
+        for (let i = 0; i < scenes.length; i++) {
+          const dur = Number(scenes[i].duration) || 3;
+          if (modT <= dur || i === scenes.length - 1) {
+            return { idx: i, scene: scenes[i], localT: modT };
+          }
+          modT -= dur;
+        }
+        return { idx: 0, scene: scenes[0], localT: 0 };
+      }
+
+      function wrapText(text, maxWidth, font) {
+        if (!ctx) return [];
+        ctx.font = font;
+        const words = String(text || "").split(" ");
+        const lines = [];
+        let line = "";
+        for (const w of words) {
+          const test = line ? `${line} ${w}` : w;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawRoundedRect(x, y, w, h, r) {
+        if (!ctx) return;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+      }
+
+      function renderReelFrame(now) {
+        if (!ctx) return;
+        const elapsed = getCurrentElapsedSec(now);
+        const cat = el.categoryPreset?.value || "electronics";
+        const [bg1, bg2, accent] = CATEGORY_PALETTES[cat] || CATEGORY_PALETTES.electronics;
+        const { idx, scene, localT } = getActiveSceneAt(elapsed);
+
+        if (el.activeSceneBadge) {
+          el.activeSceneBadge.textContent = `Scene ${idx + 1}/${Math.max(1, scenes.length)}`;
+        }
+
+        // Background Gradient
+        const grad = ctx.createLinearGradient(0, 0, 720, 1280);
+        grad.addColorStop(0, bg1);
+        grad.addColorStop(1, bg2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 720, 1280);
+
+        // Scene Media (Video or Image) with Ken Burns Zoom
+        const zoom = 1.02 + 0.06 * Math.min(1, localT / Math.max(1, scene?.duration || 3));
+        if (scene && scene.mediaType === "video" && scene.videoSrc) {
+          if (!scene.videoObj) attachSceneImages([scene]);
+          const vid = scene.videoObj;
+          if (vid && vid.readyState >= 2) {
+            if (isPlaying && vid.paused) vid.play().catch(() => {});
+            else if (!isPlaying && !vid.paused) vid.pause();
+            ctx.save();
+            if (scene.filter === "vivid") ctx.filter = "contrast(1.12) saturate(1.22)";
+            else if (scene.filter === "warm") ctx.filter = "sepia(0.18) saturate(1.25)";
+            const vw = vid.videoWidth || 720;
+            const vh = vid.videoHeight || 1280;
+            const scale = Math.max(620 / vw, 560 / vh) * zoom;
+            const dw = vw * scale;
+            const dh = vh * scale;
+            ctx.drawImage(vid, 360 - dw / 2, 620 - dh / 2, dw, dh);
+            ctx.restore();
+          }
+        } else if (scene && scene.imgObj) {
+          ctx.save();
+          if (scene.filter === "vivid") ctx.filter = "contrast(1.12) saturate(1.22)";
+          else if (scene.filter === "warm") ctx.filter = "sepia(0.18) saturate(1.25)";
+          const iw = scene.imgObj.width || 720;
+          const ih = scene.imgObj.height || 1280;
+          const scale = Math.max(620 / iw, 560 / ih) * zoom;
+          const dw = iw * scale;
+          const dh = ih * scale;
+          ctx.drawImage(scene.imgObj, 360 - dw / 2, 620 - dh / 2, dw, dh);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.fillStyle = "rgba(255,255,255,0.04)";
+          drawRoundedRect(90, 340, 540, 520, 36);
+          ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.22)";
+          ctx.font = "800 32px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("UPLOAD OR AI PHOTO", 360, 610);
+          ctx.restore();
+        }
+
+        // Top & Bottom Dark Vignette
+        const topGrad = ctx.createLinearGradient(0, 0, 0, 360);
+        topGrad.addColorStop(0, "rgba(0,0,0,0.78)");
+        topGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, 720, 360);
+
+        const botGrad = ctx.createLinearGradient(0, 820, 0, 1280);
+        botGrad.addColorStop(0, "rgba(0,0,0,0)");
+        botGrad.addColorStop(1, "rgba(0,0,0,0.88)");
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, 820, 720, 460);
+
+        if (getToggle("togParticles")) {
+          particles.forEach((p) => {
+            p.y = (p.y - p.speed + 1280) % 1280;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+            ctx.fill();
+          });
+        }
+
+        // Store Name + Address Header Card (Premium Styled Single Location)
+        if (getToggle("togShopHeader")) {
+          const shop = toUpperSafe(el.settingShopName?.value || "Choice Bazar");
+          const addrLine = getToggle("togStoreAddress") ? (el.settingShopTagline?.value || "").trim() : "";
+          ctx.save();
+          ctx.font = "900 28px Inter, sans-serif";
+          const shopW = ctx.measureText(shop).width;
+          ctx.font = "600 18px Inter, sans-serif";
+          const addrW = addrLine ? ctx.measureText(addrLine).width : 0;
+          const tw = Math.min(650, Math.max(290, Math.max(shopW, addrW) + 84));
+          const cardH = addrLine ? 84 : 56;
+          const cardX = 360 - tw / 2;
+          const cardY = 40;
+
+          // Soft shadow & dark glass pill
+          ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+          ctx.shadowBlur = 18;
+          ctx.shadowOffsetY = 6;
+          const pillGrad = ctx.createLinearGradient(cardX, cardY, cardX + tw, cardY + cardH);
+          pillGrad.addColorStop(0, "rgba(15, 23, 42, 0.94)");
+          pillGrad.addColorStop(1, "rgba(30, 41, 59, 0.92)");
+          ctx.fillStyle = pillGrad;
+          drawRoundedRect(cardX, cardY, tw, cardH, 28);
+          ctx.fill();
+
+          ctx.shadowColor = "transparent";
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.textAlign = "center";
+          ctx.font = "900 28px Inter, sans-serif";
+          ctx.fillStyle = "#fde047";
+          ctx.fillText(`★ ${shop} ★`, 360, addrLine ? 76 : 77);
+          if (addrLine) {
+            ctx.font = "600 18px Inter, sans-serif";
+            ctx.fillStyle = "#e2e8f0";
+            ctx.fillText(addrLine, 360, 108);
+          }
+          ctx.restore();
+        }
+
+        // Top Hook Headline
+        if (getToggle("togHookOverlay")) {
+          const hook = toTitleCase(el.hookText?.value || "");
+          const lines = wrapText(hook, 620, "900 36px Inter, sans-serif");
+          ctx.save();
+          ctx.font = "900 36px Inter, sans-serif";
+          ctx.textAlign = "center";
+          const hookStartY = getToggle("togShopHeader") ? 172 : 138;
+          lines.slice(0, 2).forEach((ln, i) => {
+            const y = hookStartY + i * 44;
+            ctx.fillStyle = "rgba(0,0,0,0.65)";
+            ctx.fillText(ln, 362, y + 2);
+            ctx.fillStyle = "#fde047";
+            ctx.fillText(ln, 360, y);
+          });
+          ctx.restore();
+        }
+
+        // Animated Bouncing Discount Ribbon Badge
+        const mrp = Number(el.mrpPrice?.value) || 0;
+        const price = Number(el.sellingPrice?.value) || 0;
+        const disc = computeDiscountPercent(mrp, price);
+        if (getToggle("togDiscountRibbon") && disc > 0) {
+          const bounceY = Math.abs(Math.sin(elapsed * 4.5)) * 12;
+          const badgeScale = 0.96 + 0.06 * Math.abs(Math.sin(elapsed * 4.5));
+          ctx.save();
+          ctx.translate(568, 282 - bounceY);
+          ctx.scale(badgeScale, badgeScale);
+          ctx.fillStyle = "#f43f5e";
+          drawRoundedRect(-102, -30, 204, 60, 20);
+          ctx.fill();
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 25px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`🔥 ${disc}% OFF`, 0, 9);
+          ctx.restore();
+        }
+
+        // Scene Overlay Caption with Animation
+        if (getToggle("togSceneOverlay") && scene && scene.overlayText) {
+          ctx.save();
+          const anim = scene.textAnim || "pop";
+          let offsetY = 0;
+          let scaleX = 1;
+          if (anim === "slide") offsetY = (1 - Math.min(1, localT * 3)) * 30;
+          else if (anim === "pop") scaleX = 0.92 + 0.08 * Math.min(1, localT * 4);
+          else if (anim === "pulse") scaleX = 1 + 0.03 * Math.sin(elapsed * Math.PI * 3);
+
+          ctx.translate(360, 895 + offsetY);
+          ctx.scale(scaleX, scaleX);
+          const lines = wrapText(toTitleCase(scene.overlayText), 600, "800 30px Inter, sans-serif");
+          const boxH = lines.length * 38 + 26;
+          ctx.fillStyle = "rgba(10, 15, 28, 0.82)";
+          drawRoundedRect(-320, -boxH / 2, 640, boxH, 20);
+          ctx.fill();
+          ctx.font = "800 30px Inter, sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          lines.slice(0, 2).forEach((ln, i) => {
+            ctx.fillText(ln, 0, -boxH / 2 + 34 + i * 38);
+          });
+          ctx.restore();
+        }
+
+        // Product Name (AUTO CAPS) & Brand Name (AUTO CAPS)
+        const prodCaps = toUpperSafe(el.productName?.value || "CHOICE PRODUCT");
+        const brandCaps = toUpperSafe(el.brandName?.value || "");
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.font = "900 42px Inter, sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(prodCaps, 360, 995);
+        if (brandCaps) {
+          ctx.font = "800 22px Inter, sans-serif";
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillText(`(${brandCaps})`, 360, 1028);
+        }
+        ctx.restore();
+
+        // Pricing Row (MRP with Strikethrough Cut Mark & Large Bold Sale Price)
+        ctx.save();
+        ctx.textAlign = "center";
+        const showMrp = getToggle("togMrp") && mrp > 0;
+        const showSale = getToggle("togSellingPrice") && price > 0;
+        if (showMrp && showSale) {
+          const mrpStr = `MRP ₹${mrp}`;
+          const saleStr = `₹${price}`;
+          ctx.font = "700 25px Inter, sans-serif";
+          const mrpWidth = ctx.measureText(mrpStr).width;
+          ctx.font = "900 44px Inter, sans-serif";
+          const saleWidth = ctx.measureText(saleStr).width;
+          const gap = 22;
+          const totalW = mrpWidth + gap + saleWidth;
+          const startX = 360 - totalW / 2;
+
+          ctx.font = "700 25px Inter, sans-serif";
+          ctx.fillStyle = "#94a3b8";
+          ctx.textAlign = "left";
+          ctx.fillText(mrpStr, startX, 1074);
+          ctx.strokeStyle = "#fb7185";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(startX - 3, 1066);
+          ctx.lineTo(startX + mrpWidth + 3, 1066);
+          ctx.stroke();
+
+          ctx.font = "900 44px Inter, sans-serif";
+          ctx.fillStyle = "#34d399";
+          ctx.fillText(saleStr, startX + mrpWidth + gap, 1078);
+        } else if (showSale) {
+          ctx.font = "900 44px Inter, sans-serif";
+          ctx.fillStyle = "#34d399";
+          ctx.fillText(`₹${price}`, 360, 1078);
+        } else if (showMrp) {
+          ctx.font = "800 28px Inter, sans-serif";
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillText(`MRP ₹${mrp}`, 360, 1074);
+        }
+        ctx.restore();
+
+        // CapCut-style Live Popping Subtitles
+        if (getToggle("togSubtitles")) {
+          const fullScript = (el.voiceScript?.value || "").trim();
+          if (fullScript) {
+            const words = fullScript.split(/\s+/);
+            const totalDur = Math.max(1, getTotalDuration());
+            const progress = (elapsed % totalDur) / totalDur;
+            const chunkSize = 3;
+            const chunkCount = Math.max(1, Math.ceil(words.length / chunkSize));
+            const activeChunk = Math.min(chunkCount - 1, Math.floor(progress * chunkCount));
+            const chunkText = words.slice(activeChunk * chunkSize, activeChunk * chunkSize + chunkSize).join(" ").toUpperCase();
+            if (chunkText) {
+              ctx.save();
+              ctx.font = "900 28px Inter, sans-serif";
+              const cw = Math.min(620, ctx.measureText(chunkText).width + 38);
+              ctx.fillStyle = "rgba(0,0,0,0.72)";
+              drawRoundedRect(360 - cw / 2, 785, cw, 48, 14);
+              ctx.fill();
+              ctx.fillStyle = "#fde047";
+              ctx.textAlign = "center";
+              ctx.fillText(chunkText, 360, 819);
+              ctx.restore();
+            }
+          }
+        }
+
+        // Instagram Reels Safe Zone Guide Overlay (when toggled ON)
+        if (getToggle("togSafeZone")) {
+          ctx.save();
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.7)";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 6]);
+          ctx.strokeRect(24, 100, 560, 960);
+          ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+          ctx.fillRect(600, 520, 110, 520);
+          ctx.fillStyle = "rgba(56, 189, 248, 0.9)";
+          ctx.font = "700 16px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("IG UI", 655, 780);
+          ctx.restore();
+        }
+
+        // Highlight Pill Badge
+        if (getToggle("togHighlightPill")) {
+          const pill = toTitleCase(el.highlightPill?.value || "");
+          if (pill) {
+            ctx.save();
+            ctx.font = "800 22px Inter, sans-serif";
+            const pw = Math.min(540, ctx.measureText(pill).width + 44);
+            ctx.fillStyle = "rgba(255,255,255,0.14)";
+            drawRoundedRect(360 - pw / 2, 1094, pw, 40, 20);
+            ctx.fill();
+            ctx.fillStyle = "#f8fafc";
+            ctx.textAlign = "center";
+            ctx.fillText(pill, 360, 1121);
+            ctx.restore();
+          }
+        }
+
+        // Bottom CTA Banner
+        if (getToggle("togCtaBanner")) {
+          const cta = toTitleCase(el.ctaText?.value || "Order Now");
+          ctx.save();
+          ctx.fillStyle = accent;
+          drawRoundedRect(90, 1158, 540, 66, 22);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 28px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(cta, 360, 1200);
+          ctx.restore();
+        }
+
+        if (isPlaying) {
+          rafId = requestAnimationFrame(renderReelFrame);
+        }
+      }
+
+      // ============================================================
+      // BOX 12: EVENT LISTENERS (SETTINGS, AUTO, MANUAL & AUDIO)
+      // ============================================================
+      if (el.btnOpenSettings) el.btnOpenSettings.addEventListener("click", openSettings);
+      if (el.btnCloseSettings) el.btnCloseSettings.addEventListener("click", closeSettings);
+      if (el.settingsBackdrop) el.settingsBackdrop.addEventListener("click", closeSettings);
+      if (el.btnSettingsDone) el.btnSettingsDone.addEventListener("click", closeSettings);
+      if (el.btnSettingsReset) {
+        el.btnSettingsReset.addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_KEY_SETTINGS);
+          TOGGLE_IDS.forEach((id) => {
+            const node = document.getElementById(id);
+            if (node) node.checked = true;
+          });
+          if (el.settingShopName) el.settingShopName.value = "Choice Bazar";
+          if (el.settingShopTagline) el.settingShopTagline.value = "Main Road • WhatsApp: 9876543210";
+          applyLayoutToggles();
+          showToast("Settings reset to default!");
+        });
+      }
+
+      document.querySelectorAll(".studio-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchStudioTab(btn.dataset.tab));
+      });
+
+      if (el.mrpPrice) el.mrpPrice.addEventListener("input", updateDiscountBox);
+      if (el.sellingPrice) el.sellingPrice.addEventListener("input", updateDiscountBox);
+      if (el.manualDuration) {
+        el.manualDuration.addEventListener("change", () => {
+          generateScriptAndScenes(false);
+          saveProductDetails(false);
+          showToast(`Duration ${el.manualDuration.value}s ke hisaab se script & scenes sync hue! ⏱️`);
+        });
+      }
+      if (el.btnResearchProduct) el.btnResearchProduct.addEventListener("click", researchAndAutoFillProduct);
+
+      // Live-save & live-preview whenever any layout toggle changes
+      TOGGLE_IDS.forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) node.addEventListener("change", saveSettings);
+      });
+
+      // Pro keyboard shortcuts: Space = Play/Pause, Ctrl/Cmd+S = Save
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+          e.preventDefault();
+          saveSettings();
+          saveProductDetails(true);
+        } else if (e.code === "Space" && !isTyping && el.btnPlayPause) {
+          e.preventDefault();
+          el.btnPlayPause.click();
+        }
+      });
+
+      if (el.inventoryFileInput) {
+        el.inventoryFileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) importInventoryFile(file);
+        });
+      }
+      if (el.btnLoadSampleInventory) {
+        el.btnLoadSampleInventory.addEventListener("click", () => {
+          const sampleCsv = [
+            "Barcode,Product Name,Brand,Category,MRP,Sale Price,Features",
+            "8901234567890,Wireless ANC Earbuds Pro,Choice Sound,Electronics,2999,1299,50H Battery, Deep Bass, Type-C Fast Charge",
+            "8901234567891,Cotton Printed Kurti Set,Choice Ethnic,Fashion,1899,899,Pure Cotton, Festive Print, Soft Fit",
+            "8901234567892,Vitamin C Glow Serum,Choice Care,Beauty,799,399,Brightening Formula, All Skin Types, Paraben Free",
+            "8901234567893,Running Sports Shoes,Choice Active,Footwear,2499,1199,Memory Foam Sole, Breathable Mesh, Lightweight"
+          ].join("\n");
+          importInventoryCsvText(sampleCsv);
+        });
+      }
+      if (el.inventorySearchInput) {
+        el.inventorySearchInput.addEventListener("input", (e) => renderInventorySuggestions(e.target.value));
+        el.inventorySearchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            const q = el.inventorySearchInput.value.trim().toLowerCase();
+            if (!q) return;
+            const best = inventoryItems
+              .map((it) => ({ it, score: scoreInventoryMatch(it, q) }))
+              .filter((x) => x.score >= 45)
+              .sort((a, b) => b.score - a.score)[0];
+            if (best && best.it) {
+              e.preventDefault();
+              applyInventoryItem(best.it);
+            }
+          }
+        });
+      }
+      if (el.btnInventoryClear) {
+        el.btnInventoryClear.addEventListener("click", () => {
+          if (el.inventorySearchInput) el.inventorySearchInput.value = "";
+          if (el.inventorySuggestions) el.inventorySuggestions.classList.add("hidden");
+        });
+      }
+      if (el.inventorySuggestions) {
+        el.inventorySuggestions.addEventListener("click", (e) => {
+          const btn = e.target.closest(".inv-pick-btn");
+          if (!btn) return;
+          const idx = Number(btn.dataset.invIdx);
+          if (inventoryItems[idx]) applyInventoryItem(inventoryItems[idx]);
+        });
+      }
+
+      if (el.btnAddScene) {
+        el.btnAddScene.addEventListener("click", () => {
+          const prod = toUpperSafe(el.productName?.value) || "CHOICE PRODUCT";
+          const lastMedia = scenes.find((s) => s.imgSrc || s.videoSrc);
+          scenes.push({
+            title: `Scene ${scenes.length + 1}`,
+            overlayText: `${prod} — Highlight`,
+            duration: 3,
+            filter: "vivid",
+            textAnim: "pop",
+            mediaType: lastMedia?.mediaType || "image",
+            imgSrc: lastMedia?.imgSrc || null,
+            videoSrc: lastMedia?.videoSrc || null,
+            imgObj: lastMedia?.imgObj || null,
+            videoObj: lastMedia?.videoObj || null
+          });
+          renderScenesEditor();
+          saveProductDetails(false);
+          showToast("New scene added! +");
+        });
+      }
+
+      if (el.btnClearAllMedia) {
+        el.btnClearAllMedia.addEventListener("click", () => {
+          scenes.forEach((sc) => {
+            sc.imgSrc = null;
+            sc.videoSrc = null;
+            sc.imgObj = null;
+            sc.videoObj = null;
+            sc.mediaType = "image";
+          });
+          renderUploadedProductThumbnails();
+          renderScenesEditor();
+          saveProductDetails(false);
+          showToast("Saari uploaded media clear ho gayi! 🧹");
+        });
+      }
+
+      if (el.btnAutoSyncScenesToVoice) {
+        el.btnAutoSyncScenesToVoice.addEventListener("click", () => {
+          const script = (el.voiceScript?.value || "").trim();
+          if (!script) {
+            showToast("Pehle Audio tab mein Voiceover Script likhein ya generate karein!", "🎙️");
+            return;
+          }
+
+          // Split script into natural voiceover sentences/clauses
+          const parts = script
+            .split(/(?<=[.!?।])\s+|\s*[—–]\s*/)
+            .map((p) => p.trim())
+            .filter((p) => p.length > 2);
+
+          if (!parts.length) {
+            showToast("Script se scenes nahi ban paaye!", "⚠️");
+            return;
+          }
+
+          const existingMedia = scenes
+            .map((s) => ({
+              mediaType: s.mediaType || (s.videoSrc ? "video" : "image"),
+              imgSrc: s.imgSrc || null,
+              videoSrc: s.videoSrc || null
+            }))
+            .filter((m) => m.imgSrc || m.videoSrc);
+
+          const totalWords = parts.reduce((sum, p) => sum + p.split(/\s+/).filter(Boolean).length, 0) || 1;
+          const targetTotalSec = Math.max(9, Math.min(60, Number(el.manualDuration?.value) || Math.round(totalWords / 2.6)));
+
+          scenes = parts.map((chunk, idx) => {
+            const wordsInChunk = chunk.split(/\s+/).filter(Boolean).length || 1;
+            const estDur = Math.max(1.8, Number(((wordsInChunk / totalWords) * targetTotalSec).toFixed(1)));
+            const media = existingMedia.length ? existingMedia[idx % existingMedia.length] : null;
+            const shortCaption = chunk.split(/\s+/).slice(0, 7).join(" ");
+            return {
+              title: `VO Scene ${idx + 1}`,
+              overlayText: shortCaption,
+              duration: estDur,
+              filter: idx % 2 === 0 ? "vivid" : "warm",
+              textAnim: idx % 3 === 0 ? "pop" : idx % 3 === 1 ? "slide" : "pulse",
+              mediaType: media?.mediaType || "image",
+              imgSrc: media?.imgSrc || null,
+              videoSrc: media?.videoSrc || null,
+              imgObj: null,
+              videoObj: null
+            };
+          });
+
+          attachSceneMedia(scenes);
+          renderScenesEditor();
+          renderUploadedProductThumbnails();
+          saveProductDetails(false);
+          setPlaybackState(true, true);
+          showToast(`${scenes.length} scenes voiceover script ke hisaab se auto-sync ho gaye! 🎙️✨`);
+        });
+      }
+
+      if (el.bgMusicInput) {
+        el.bgMusicInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (customBgUrl) URL.revokeObjectURL(customBgUrl);
+          customBgUrl = URL.createObjectURL(file);
+          customBgAudio = new Audio(customBgUrl);
+          customBgAudio.loop = true;
+          attachAudioToMixer(customBgAudio);
+          updateCustomBgVolume();
+          if (el.bgMusicName) el.bgMusicName.textContent = `Custom: ${file.name}`;
+          if (el.btnClearBgMusic) el.btnClearBgMusic.classList.remove("hidden");
+          if (isPlaying && el.togBgBeat?.checked) customBgAudio.play().catch(() => {});
+          showToast("Custom background music loaded! 🎵");
+        });
+      }
+      if (el.btnClearBgMusic) {
+        el.btnClearBgMusic.addEventListener("click", () => {
+          if (customBgAudio) {
+            customBgAudio.pause();
+            customBgAudio = null;
+          }
+          if (customBgUrl) {
+            URL.revokeObjectURL(customBgUrl);
+            customBgUrl = "";
+          }
+          if (el.bgMusicInput) el.bgMusicInput.value = "";
+          if (el.bgMusicName) el.bgMusicName.textContent = "Built-in synth beat active";
+          el.btnClearBgMusic.classList.add("hidden");
+          showToast("Reverted to built-in beat");
+        });
+      }
+
+      if (el.btnModeAuto) el.btnModeAuto.addEventListener("click", () => setMode("auto"));
+      if (el.btnModeManual) el.btnModeManual.addEventListener("click", () => setMode("manual"));
+      if (el.btnAutoToManual) el.btnAutoToManual.addEventListener("click", () => setMode("manual"));
+      if (el.btnBackToAuto) el.btnBackToAuto.addEventListener("click", () => setMode("auto"));
+      if (el.btnNextToScenes) {
+        el.btnNextToScenes.addEventListener("click", () => {
+          generateScriptAndScenes(false);
+          saveProductDetails(false);
+          switchStudioTab("tabScenes");
+          showToast("Step 2: Scenes ready! 🎬");
+        });
+      }
+      if (el.btnNextToAudio) {
+        el.btnNextToAudio.addEventListener("click", () => {
+          saveProductDetails(false);
+          switchStudioTab("tabAudio");
+          showToast("Step 3: Audio & Voice ready! 🎙️");
+        });
+      }
+      if (el.btnFinalSubmitReel) {
+        el.btnFinalSubmitReel.addEventListener("click", async () => {
+          await triggerFullPreviewWithAudio(false);
+          showToast("Reel finalized & playing in Preview Mode! 🎉");
+        });
+      }
+      if (el.btnPreviewMode) {
+        el.btnPreviewMode.addEventListener("click", async () => {
+          await triggerFullPreviewWithAudio(false);
+          showToast("Preview Mode active: Video + Voice + Music! 🎬");
+        });
+      }
+
+      if (el.autoMediaInput) el.autoMediaInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, true));
+      if (el.mediaInput) el.mediaInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, false));
+
+      if (el.btnAutoMagic) {
+        el.btnAutoMagic.addEventListener("click", async () => {
+          el.productName.value = toUpperSafe(el.autoProductName.value);
+          el.brandName.value = toUpperSafe(el.autoBrandName.value);
+          el.categoryPreset.value = el.autoCategory.value;
+          el.mrpPrice.value = el.autoMrp.value;
+          el.sellingPrice.value = el.autoPrice.value;
+          generateScriptAndScenes(false);
+          saveProductDetails(false);
+          setPlaybackState(true, true);
+          startBeatLoop();
+          cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(renderReelFrame);
+          showToast("Auto Reel Ready with Audio! ✨");
+          await speakVoiceover(true);
+        });
+      }
+
+      if (el.btnGenerateScript) {
+        el.btnGenerateScript.addEventListener("click", () => {
+          generateScriptAndScenes(false);
+          saveProductDetails(false);
+          showToast("Hook, Auto-Scenes & Script generated! 🤖");
+        });
+      }
+
+      if (el.btnShuffleHook) {
+        el.btnShuffleHook.addEventListener("click", () => {
+          generateScriptAndScenes(true);
+          saveProductDetails(false);
+          showToast("New hook style applied! 🔀");
+        });
+      }
+
+      if (el.btnGenerateAiImage) {
+        el.btnGenerateAiImage.addEventListener("click", () => generateAiProductImage());
+      }
+
+      if (el.btnSaveProductDetails) {
+        el.btnSaveProductDetails.addEventListener("click", () => {
+          generateScriptAndScenes(false);
+          saveProductDetails(true);
+        });
+      }
+
+      document.querySelectorAll(".layout-preview-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const toggleId = btn.dataset.layoutPreview;
+          const toggleEl = toggleId ? document.getElementById(toggleId) : null;
+          if (toggleEl && !toggleEl.checked) {
+            toggleEl.checked = true;
+          }
+          closeSettings();
+          await triggerFullPreviewWithAudio(false);
+          showToast("Layout applied & preview playing! ▶");
+        });
+      });
+
+      if (el.voiceSearch) el.voiceSearch.addEventListener("input", loadVoices);
+      if (el.voiceSelect) el.voiceSelect.addEventListener("change", updateStarButtonState);
+
+      if (el.btnStarVoice) {
+        el.btnStarVoice.addEventListener("click", () => {
+          const name = el.voiceSelect ? el.voiceSelect.value : "";
+          if (!name) return;
+          if (starredVoices.includes(name)) {
+            starredVoices = starredVoices.filter((v) => v !== name);
+            showToast("Removed star from voice ☆");
+          } else {
+            starredVoices.push(name);
+            showToast("Starred favorite voice ★");
+          }
+          saveStarredVoices();
+          loadVoices();
+        });
+      }
+
+      if (el.btnFilterStarredVoices) {
+        el.btnFilterStarredVoices.addEventListener("click", () => {
+          showOnlyStarredVoices = !showOnlyStarredVoices;
+          el.btnFilterStarredVoices.classList.toggle("border-amber-400", showOnlyStarredVoices);
+          el.btnFilterStarredVoices.classList.toggle("bg-amber-500/20", showOnlyStarredVoices);
+          el.btnFilterStarredVoices.classList.toggle("text-amber-300", showOnlyStarredVoices);
+          loadVoices();
+        });
+      }
+
+      if (el.scenesContainer) {
+        el.scenesContainer.addEventListener("click", (e) => {
+          const btn = e.target.closest(".scene-act-btn");
+          if (!btn) return;
+          const idx = Number(btn.dataset.idx);
+          const act = btn.dataset.sceneAct;
+          if (!scenes[idx]) return;
+          if (act === "up" && idx > 0) {
+            [scenes[idx - 1], scenes[idx]] = [scenes[idx], scenes[idx - 1]];
+          } else if (act === "down" && idx < scenes.length - 1) {
+            [scenes[idx + 1], scenes[idx]] = [scenes[idx], scenes[idx + 1]];
+          } else if (act === "del" && scenes.length > 1) {
+            scenes.splice(idx, 1);
+          } else if (act === "del") {
+            showToast("Kam se kam 1 scene rehna zaroori hai!", "⚠️");
+            return;
+          }
+          renderScenesEditor();
+          saveProductDetails(false);
+        });
+
+        el.scenesContainer.addEventListener("input", (e) => {
+          const target = e.target;
+          if (!target.classList.contains("scene-input")) return;
+          const idx = Number(target.dataset.idx);
+          const field = target.dataset.field;
+          if (!scenes[idx] || !field) return;
+          if (field === "duration") scenes[idx].duration = Math.max(1, Number(target.value) || 3);
+          else scenes[idx][field] = target.value;
+        });
+
+        el.scenesContainer.addEventListener("change", (e) => {
+          const target = e.target;
+          if (!target.classList.contains("scene-input")) return;
+          const idx = Number(target.dataset.idx);
+          const field = target.dataset.field;
+          if (!scenes[idx] || !field) return;
+          if (field === "duration") {
+            scenes[idx].duration = Math.max(1, Number(target.value) || 3);
+            renderScenesEditor();
+          } else {
+            scenes[idx][field] = target.value;
+          }
+          saveProductDetails(false);
+        });
+      }
+
+      if (el.btnPreviewVoice) {
+        el.btnPreviewVoice.addEventListener("click", async () => {
+          setPlaybackState(true, false);
+          ensureAudioMixer();
+          startBeatLoop();
+          cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(renderReelFrame);
+          await speakVoiceover(true, true);
+        });
+      }
+
+      if (el.btnStopVoice) {
+        el.btnStopVoice.addEventListener("click", () => {
+          stopBeatLoop();
+          if (currentTtsAudio) {
+            currentTtsAudio.pause();
+            currentTtsAudio.currentTime = 0;
+          }
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          showToast("Audio stopped ⏹");
+        });
+      }
+
+      if (el.voiceVolume) {
+        el.voiceVolume.addEventListener("input", () => {
+          if (el.voiceVolVal) el.voiceVolVal.textContent = `${el.voiceVolume.value}%`;
+          applyVoiceVolume(currentTtsAudio);
+        });
+      }
+
+      if (el.beatVolume) {
+        el.beatVolume.addEventListener("input", () => {
+          if (el.beatVolVal) el.beatVolVal.textContent = `${el.beatVolume.value}%`;
+          updateCustomBgVolume();
+        });
+      }
+
+      if (el.togBgBeat) {
+        el.togBgBeat.addEventListener("change", () => {
+          if (el.togBgBeat.checked && isPlaying) startBeatLoop();
+          else stopBeatLoop();
+        });
+      }
+
+      if (el.btnCopyCaption) {
+        el.btnCopyCaption.addEventListener("click", () => {
+          el.socialCaption.select();
+          document.execCommand("copy");
+          showToast("Caption copied! 📋");
+        });
+      }
+
+      document.querySelectorAll(".pace-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pace = parseFloat(btn.dataset.pace) || 3.0;
+          scenes.forEach((s) => { s.duration = pace; });
+          renderScenesEditor();
+          saveProductDetails(false);
+          showToast(`Scenes set to ${pace}s!`);
+        });
+      });
+
+      // ============================================================
+      // BOX 13: PLAY/PAUSE & .WEBM EXPORT WITH VOICE + BEAT AUDIO
+      // ============================================================
+      if (el.btnPlayPause) {
+        el.btnPlayPause.addEventListener("click", async () => {
+          const nextPlaying = !isPlaying;
+          setPlaybackState(nextPlaying, false);
+          if (isPlaying) {
+            ensureAudioMixer();
+            startBeatLoop();
+            if (currentTtsAudio && currentTtsAudio.src && currentTtsAudio.paused) {
+              await currentTtsAudio.play().catch(() => {});
+            }
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(renderReelFrame);
+          } else {
+            stopBeatLoop();
+            if (currentTtsAudio) currentTtsAudio.pause();
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          }
+        });
+      }
+
+      if (el.btnExportVideo) {
+        el.btnExportVideo.addEventListener("click", async () => {
+          try {
+            saveSettings();
+            saveProductDetails(false);
+            ensureAudioMixer();
+            const canvasStream = el.canvas.captureStream(30);
+            const tracks = [...canvasStream.getVideoTracks()];
+            if (audioDest && audioDest.stream) {
+              tracks.push(...audioDest.stream.getAudioTracks());
+            }
+            const combinedStream = new MediaStream(tracks);
+            const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
+              ? "video/webm;codecs=vp9,opus"
+              : "video/webm";
+            const recorder = new MediaRecorder(combinedStream, { mimeType });
+            const chunks = [];
+
+            recorder.ondataavailable = (e) => {
+              if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+
+            recorder.onstop = () => {
+              stopBeatLoop();
+              if (currentTtsAudio) currentTtsAudio.pause();
+              const blob = new Blob(chunks, { type: "video/webm" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              const slug = (el.productName.value || "choice-editor-reel")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "");
+              a.download = `${slug || "choice-editor-reel"}.webm`;
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 4000);
+              el.exportStatus.textContent = "Export complete with Voice & Beat Audio! Downloaded .webm ✅";
+              setTimeout(() => el.exportStatus.classList.add("hidden"), 4500);
+            };
+
+            setPlaybackState(true, true);
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(renderReelFrame);
+            startBeatLoop();
+
+            let recordSec = Math.min(60, Math.max(6, Math.ceil(getTotalDuration())));
+            const voiceAudio = await speakVoiceover(true, false);
+            if (voiceAudio && voiceAudio.duration && isFinite(voiceAudio.duration)) {
+              recordSec = Math.min(60, Math.max(recordSec, Math.ceil(voiceAudio.duration)));
+            }
+
+            recorder.start(250);
+            el.exportStatus.textContent = `Recording ${recordSec}s reel with audio... 🎬`;
+            el.exportStatus.classList.remove("hidden");
+            if (el.exportProgressWrap) el.exportProgressWrap.classList.remove("hidden");
+            const recStartedAt = Date.now();
+            const progTimer = setInterval(() => {
+              const secDone = Math.min(recordSec, (Date.now() - recStartedAt) / 1000);
+              const pct = Math.min(100, Math.round((secDone / recordSec) * 100));
+              if (el.exportProgressBar) el.exportProgressBar.style.width = `${pct}%`;
+              if (el.exportProgressLabel) el.exportProgressLabel.textContent = `${secDone.toFixed(1)}s / ${recordSec}s`;
+              if (recorder.state === "inactive") {
+                clearInterval(progTimer);
+                setTimeout(() => el.exportProgressWrap && el.exportProgressWrap.classList.add("hidden"), 2500);
+              }
+            }, 250);
+
+            setTimeout(() => {
+              if (recorder.state !== "inactive") recorder.stop();
+            }, recordSec * 1000);
+          } catch (err) {
+            showToast("Export Error: " + err.message, "⚠️");
+          }
+        });
+      }
+
+      // ============================================================
+      // BOX 14: APP INITIALIZATION
+      // ============================================================
+      window.addEventListener("load", () => {
+        loadSettings();
+        loadInventory();
+        loadProductDetails();
+        setMode("manual");
+        setPlaybackState(true, true);
+        rafId = requestAnimationFrame(renderReelFrame);
+      });
+    })();
+  </script>
+</body>
+</html>
