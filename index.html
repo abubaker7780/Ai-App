@@ -100,6 +100,22 @@
         </div>
       </div>
 
+      <!-- Gemini Photos API Key (Uploaded Image Examine & AI Photo Generation) -->
+      <div class="space-y-2 rounded-2xl border border-cyan-500/30 bg-[#111520] p-4">
+        <label for="geminiPhotosApiKey" class="block text-xs font-extrabold uppercase tracking-wider text-cyan-400">
+          🖼️ Gemini Photos API Key (Examine &amp; Generate AI Photo)
+        </label>
+        <input
+          id="geminiPhotosApiKey"
+          type="password"
+          placeholder="AIzaSy... (Paste Gemini Photos API Key)"
+          class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs text-white outline-none focus:border-cyan-400"
+        />
+        <p class="text-[11px] text-slate-400">
+          Uploaded photo ko analyze karke improve/generate karne ke liye link hota hai (Auto-saved in browser)
+        </p>
+      </div>
+
       <!-- Layout Visibility Toggles -->
       <div class="space-y-2">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">🎛️ Reel Layout On / Off &amp; Live Preview</h3>
@@ -3278,5 +3294,78 @@
       });
     })();
   </script>
+  <!-- ... all your existing HTML boxes and <script> code above ... -->
+
+  <script>
+    // 1. Load & save Gemini Photos key with your existing settings logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const photosInput = document.getElementById('geminiPhotosApiKey');
+      const savedPhotosKey = localStorage.getItem('choice_gemini_photos_key');
+      if (photosInput && savedPhotosKey) {
+        photosInput.value = savedPhotosKey;
+      }
+    });
+
+    function saveGeminiPhotosSetting() {
+      const photosInput = document.getElementById('geminiPhotosApiKey');
+      if (photosInput) {
+        localStorage.setItem('choice_gemini_photos_key', photosInput.value.trim());
+      }
+    }
+
+    // Hook saveGeminiPhotosSetting() into your existing Save / Done / Close Settings button click
+
+    // 2. Examine uploaded image & generate improved AI photo
+    function getGeminiPhotosKey() {
+      return (
+        document.getElementById('geminiPhotosApiKey')?.value?.trim() ||
+        localStorage.getItem('choice_gemini_photos_key')?.trim() ||
+        document.getElementById('geminiApiKey')?.value?.trim() ||
+        localStorage.getItem('choice_gemini_key')?.trim() ||
+        ''
+      );
+    }
+
+    async function examineAndGenerateAiPhoto(file, userPrompt = '') {
+      const apiKey = getGeminiPhotosKey();
+      if (!apiKey) throw new Error('Please enter your Gemini Photos API Key in Settings.');
+
+      const base64Data = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+      const prompt =
+        `Examine this uploaded image carefully (lighting, background, framing, sharpness, and details) and generate an improved high-quality AI version keeping the subject consistent. ${userPrompt}`.trim();
+
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType: file.type || 'image/jpeg', data: base64Data } }
+              ]
+            }],
+            generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+          })
+        }
+      );
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || 'Gemini Photos request failed');
+
+      const imgPart = (data?.candidates?.[0]?.content?.parts || []).find(p => p.inlineData?.data);
+      if (!imgPart) throw new Error('No image was returned by Gemini.');
+
+      return `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+    }
+  </script>
+</body>
 </body>
 </html>
