@@ -69,6 +69,35 @@
           <label for="settingShopTagline" class="mb-1 block text-xs font-semibold text-slate-300">Store Address / Phone (Optional)</label>
           <input id="settingShopTagline" type="text" value="Main Road • WhatsApp: 9876543210" placeholder="Address or Phone number" class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs text-white outline-none focus:border-rose-500" />
         </div>
+        <div>
+          <label for="settingPreviewSize" class="mb-1 block text-xs font-semibold text-slate-300">📱 Preview Frame Size</label>
+          <select id="settingPreviewSize" class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs font-bold text-amber-300 outline-none focus:border-rose-500">
+            <option value="compact">Compact (320px)</option>
+            <option value="standard" selected>Standard (360px)</option>
+            <option value="wide">Wide (410px)</option>
+            <option value="full">Full Width (100%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="settingMediaScale" class="mb-1 block text-xs font-semibold text-slate-300">🖼️ Uploaded Image Size on Screen</label>
+          <select id="settingMediaScale" class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs font-bold text-emerald-300 outline-none focus:border-emerald-400">
+            <option value="0.65">Small (65%)</option>
+            <option value="0.8">Medium (80%)</option>
+            <option value="0.92">Large (92%)</option>
+            <option value="1" selected>Full Screen (100%)</option>
+            <option value="1.15">Extra Zoom (115%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="settingMediaBorderStyle" class="mb-1 block text-xs font-semibold text-slate-300">✨ Image Border &amp; Frame Style</label>
+          <select id="settingMediaBorderStyle" class="w-full rounded-xl border border-slate-700 bg-[#0a0d16] px-3 py-2 text-xs font-bold text-fuchsia-300 outline-none focus:border-fuchsia-400">
+            <option value="rounded_glow" selected>Rounded Card + Soft Glow</option>
+            <option value="gold_frame">Gold Luxury Frame</option>
+            <option value="neon_frame">Neon Accent Frame</option>
+            <option value="soft_fade">Soft Shadow Card</option>
+            <option value="full_bleed">Full Screen Bleed (No Box)</option>
+          </select>
+        </div>
       </div>
 
       <!-- Gemini API Key -->
@@ -184,10 +213,10 @@
         </div>
         <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
           <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
-            <span class="text-xs font-bold text-slate-200">🎉 Sparkle Particles</span>
-            <input id="togParticles" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
+            <span class="text-xs font-bold text-slate-200">🛒 Order Now Button</span>
+            <input id="togOrderNowBtn" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
           </label>
-          <button type="button" data-layout-preview="togParticles" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+          <button type="button" data-layout-preview="togOrderNowBtn" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
         </div>
         <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
           <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
@@ -216,6 +245,13 @@
             <input id="togSafeZone" type="checkbox" class="h-4 w-4 accent-rose-500" />
           </label>
           <button type="button" data-layout-preview="togSafeZone" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-[#111520] p-3">
+          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
+            <span class="text-xs font-bold text-amber-200">🎉 Indian Festivals &amp; FX (Templates + Animations)</span>
+            <input id="togFestivals" type="checkbox" checked class="h-4 w-4 accent-amber-400" />
+          </label>
+          <button type="button" data-layout-preview="togFestivals" class="layout-preview-btn rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-extrabold text-amber-300 hover:bg-amber-500 hover:text-slate-950">▶ Preview</button>
         </div>
       </div>
     </div>
@@ -298,7 +334,13 @@
         <!-- 1. Image / Video Upload -->
         <div class="space-y-2">
           <label for="easyMediaInput" class="block text-xs font-bold text-slate-300">1. Upload Product Photos &amp; Videos</label>
-          <input id="easyMediaInput" type="file" accept="image/*,video/*" multiple class="block w-full cursor-pointer rounded-xl border border-dashed border-emerald-500/40 bg-[#080b13] px-3 py-2.5 text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-500 file:px-3 file:py-1.5 file:text-xs file:font-black file:text-slate-950 hover:border-emerald-400" />
+          <div class="flex flex-wrap gap-2">
+            <input id="easyMediaInput" type="file" accept="image/*,video/*" multiple class="min-w-0 flex-1 cursor-pointer rounded-xl border border-dashed border-emerald-500/40 bg-[#080b13] px-3 py-2.5 text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-500 file:px-3 file:py-1.5 file:text-xs file:font-black file:text-slate-950 hover:border-emerald-400" />
+            <label for="easyCameraInput" class="flex cursor-pointer items-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-3.5 py-2.5 text-xs font-extrabold text-sky-200 transition hover:bg-sky-500/25">
+              📷 Camera
+            </label>
+            <input id="easyCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+          </div>
           <div id="easyMediaPreviewGrid" class="flex flex-wrap gap-2"></div>
         </div>
 
@@ -454,17 +496,46 @@
               </div>
             </div>
             <p class="text-[10px] text-slate-400">Supported: <span class="font-bold text-emerald-300">Excel (.xlsx, .xls)</span> • JSON • XML • TSV • TXT • CSV</p>
+            <!-- Dedicated Barcode Box (Type or Scan -> Exact Match Auto-Fill) -->
+            <div class="flex gap-2">
+              <input
+                id="barcodeInput"
+                type="text"
+                placeholder="🏷️ Barcode Number (exact match auto-fill)..."
+                autocomplete="off"
+                class="flex-1 rounded-xl border border-sky-500/40 bg-[#080b13] px-3.5 py-2 text-xs font-bold text-sky-200 outline-none focus:border-sky-400"
+              />
+              <button id="btnScanBarcode" type="button" title="Scan Barcode with Camera" class="rounded-xl bg-sky-500 px-3 py-2 text-xs font-black text-slate-950 transition hover:bg-sky-400">
+                📷 Scan
+              </button>
+            </div>
+            <!-- Product Name Search Box -->
             <div class="relative flex gap-2">
               <input
                 id="inventorySearchInput"
                 type="text"
-                placeholder="🔍 Product Name ya Barcode type/scan karein (auto-fill ke liye)..."
+                placeholder="🔍 Product Name type karein (click karke auto-fill karein)..."
                 autocomplete="off"
                 class="flex-1 rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-semibold text-white outline-none focus:border-emerald-400"
               />
               <button id="btnInventoryClear" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700">✕</button>
             </div>
             <div id="inventorySuggestions" class="hidden max-h-44 space-y-1 overflow-y-auto rounded-xl border border-slate-700 bg-[#080b13] p-1.5"></div>
+          </div>
+
+          <!-- Barcode Scanner Modal -->
+          <div id="barcodeScannerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+            <div class="w-full max-w-sm space-y-3 rounded-3xl border border-sky-500/40 bg-[#0d111d] p-4 shadow-2xl">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black text-sky-300">📷 Scan Product Barcode</h3>
+                <button id="btnCloseBarcodeScanner" type="button" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-200 hover:bg-slate-700">✕</button>
+              </div>
+              <div class="relative overflow-hidden rounded-2xl border border-slate-700 bg-black">
+                <video id="barcodeVideo" autoplay playsinline muted class="h-60 w-full object-cover"></video>
+                <div class="pointer-events-none absolute inset-x-6 top-1/2 h-0.5 -translate-y-1/2 bg-rose-500 shadow-[0_0_12px_#f43f5e]"></div>
+              </div>
+              <p id="barcodeScanStatus" class="text-center text-[11px] font-semibold text-slate-300">Camera ke saamne barcode rakhein...</p>
+            </div>
           </div>
 
           <div class="space-y-2.5 rounded-2xl border border-indigo-500/30 bg-[#111625] p-3.5">
@@ -483,12 +554,19 @@
               class="w-full rounded-xl border border-slate-700 bg-[#080b13] p-2.5 text-xs text-white outline-none focus:border-indigo-400"
             ></textarea>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-              <label for="researchMediaInput" class="cursor-pointer rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-[11px] font-bold text-indigo-200 transition hover:bg-indigo-500/25">
-                📤 Upload Product Photos &amp; Videos
-              </label>
-              <input id="researchMediaInput" type="file" accept="image/*,video/*" multiple class="hidden" />
+              <div class="flex flex-wrap items-center gap-1.5">
+                <label for="researchMediaInput" class="cursor-pointer rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-[11px] font-bold text-indigo-200 transition hover:bg-indigo-500/25">
+                  📤 Upload Product Photos &amp; Videos
+                </label>
+                <input id="researchMediaInput" type="file" accept="image/*,video/*" multiple class="hidden" />
+                <label for="researchCameraInput" class="cursor-pointer rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">
+                  📷 Capture Photo
+                </label>
+                <input id="researchCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              </div>
               <span class="text-[10px] text-slate-400">AI description + media samajh kar scenes &amp; features banayega</span>
             </div>
+            <div id="researchMediaPreviewGrid" class="flex flex-wrap gap-2 pt-1"></div>
           </div>
 
           <div id="categoryFieldWrap" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
@@ -497,10 +575,10 @@
               <select id="categoryPreset" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-rose-500">
                 <option value="electronics">🎧 Electronics</option>
                 <option value="fashion">👗 Fashion</option>
-                <option value="beauty">✨ Beauty</option>
-                <option value="home">🏠 Home &amp; Kitchen</option>
-                <option value="footwear">👟 Footwear</option>
-              </select>
+          <div id="categoryFieldWrap" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="sm:col-span-3">
+              <label for="productName" class="mb-1 block text-xs font-bold text-slate-300">Product Name (Auto CAPS)</label>
+              <input id="productName" type="text" value="AIRBUDZ PRO ANC" placeholder="e.g., AirBudz Pro ANC" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-bold text-white outline-none focus:border-rose-500" />
             </div>
             <div>
               <label for="mrpPrice" class="mb-1 block text-xs font-bold text-slate-300">MRP (₹)</label>
@@ -561,8 +639,38 @@
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label for="mediaInput" class="mb-1 block text-xs font-bold text-slate-300">Upload Product Photos &amp; Videos</label>
-              <input id="mediaInput" type="file" accept="image/*,video/*" multiple class="block w-full cursor-pointer rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-700 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white" />
+              <div class="flex gap-1.5">
+                <input id="mediaInput" type="file" accept="image/*,video/*" multiple class="min-w-0 flex-1 cursor-pointer rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-700 file:px-2.5 file:py-1 file:text-xs file:font-bold file:text-white" />
+                <label for="manualCameraInput" title="Capture with Camera" class="flex cursor-pointer items-center rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-2 text-xs font-extrabold text-sky-200 hover:bg-sky-500/25">
+                  📷
+                </label>
+                <input id="manualCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              </div>
             </div>
+            <div class="flex flex-col justify-end gap-1.5">
+              <button id="btnGenerateAiImage" type="button" class="w-full rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3.5 py-2 text-xs font-extrabold text-indigo-200 transition hover:bg-indigo-500/25">
+                🎨 Generate AI Product Photo
+              </button>
+              <button id="btnImproveImageAi" type="button" class="w-full rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-extrabold text-emerald-200 transition hover:bg-emerald-500/25">
+                ✨ Examine &amp; Improve Uploaded Photo
+              </button>
+            </div>
+          </div>
+
+          <!-- Gemini-Style Multi-Image AI Prompt Studio (4-5 Variations) -->
+          <div class="space-y-2 rounded-2xl border border-fuchsia-500/30 bg-[#111625] p-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">🪄 AI Multi-Photo Studio (4 Variations)</span>
+              <span class="text-[10px] text-slate-400">Prompt daal kar 4 photos banayein</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="aiBatchPrompt" type="text" placeholder="e.g., studio marble background, lifestyle hand shot, festival lights, luxury dark podium..." class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs text-white outline-none focus:border-fuchsia-400" />
+              <button id="btnGenerateAiBatch" type="button" class="rounded-xl bg-gradient-to-r from-fuchsia-500 to-rose-500 px-3.5 py-2 text-xs font-black text-white shadow hover:brightness-110">
+                ✨ Create 4 Photos
+              </button>
+            </div>
+            <div id="aiBatchResultsGrid" class="flex flex-wrap gap-2"></div>
+          </div>
             <div class="flex flex-col justify-end gap-1.5">
               <button id="btnGenerateAiImage" type="button" class="w-full rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3.5 py-2 text-xs font-extrabold text-indigo-200 transition hover:bg-indigo-500/25">
                 🎨 Generate AI Product Photo
@@ -708,12 +816,26 @@
           <!-- Custom Background Music Upload (.mp3/.wav) + Auto Ducking -->
           <div class="space-y-2.5 rounded-2xl border border-fuchsia-500/25 bg-[#111625] p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="bgMusicInput" class="text-xs font-extrabold text-fuchsia-300">🎵 Custom Music (.mp3 / .wav)</label>
-              <button id="btnClearBgMusic" type="button" class="hidden rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300 hover:bg-slate-700">Remove</button>
+              <label for="bgMusicPreset" class="text-xs font-extrabold text-fuchsia-300">🎵 12 Built-in Background Music Tracks</label>
+              <button id="btnClearBgMusic" type="button" class="hidden rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300 hover:bg-slate-700">Remove Custom</button>
             </div>
+            <select id="bgMusicPreset" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-fuchsia-400">
+              <option value="reel_punch">1. 🔥 High Energy Reel Beat</option>
+              <option value="lofi_chill">2. ☕ Lo-Fi Chill Aesthetic</option>
+              <option value="festive_dhol">3. 🎉 Festive Sale Groove</option>
+              <option value="luxury_pulse">4. 💎 Luxury Brand Pulse</option>
+              <option value="deep_bass">5. 🔊 Deep Bass Drop</option>
+              <option value="upbeat_pop">6. ✨ Upbeat Pop Spark</option>
+              <option value="soft_acoustic">7. 🌿 Soft Acoustic Warmth</option>
+              <option value="cyber_synth">8. ⚡ Cyber Tech Synth</option>
+              <option value="desi_bounce">9. 🥁 Desi Modern Bounce</option>
+              <option value="minimal_tick">10. ⌚ Minimal Watch Tick</option>
+              <option value="morning_fresh">11. ☀️ Morning Fresh Breeze</option>
+              <option value="dramatic_reveal">12. 🎬 Dramatic Reveal Boom</option>
+            </select>
             <input id="bgMusicInput" type="file" accept="audio/*" class="block w-full cursor-pointer rounded-xl border border-slate-700 bg-[#080b13] px-3 py-1.5 text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-fuchsia-600 file:px-2.5 file:py-1 file:text-[11px] file:font-bold file:text-white" />
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <span id="bgMusicName" class="truncate text-slate-400">Built-in synth beat active</span>
+              <span id="bgMusicName" class="truncate text-slate-400">Built-in synth track active</span>
               <label class="flex cursor-pointer items-center gap-1.5 font-bold text-emerald-300">
                 <input id="togAutoDuck" type="checkbox" checked class="h-3.5 w-3.5 accent-emerald-400" />
                 <span>Auto-Ducking</span>
@@ -771,23 +893,53 @@
 
     <!-- RIGHT COLUMN: LIVE 9:16 REEL PREVIEW & EXPORT (5 cols) -->
     <aside class="flex flex-col items-center lg:col-span-5">
-      <div class="w-full max-w-[360px] space-y-3.5 rounded-3xl border border-slate-800/90 bg-[#0e1320] p-4 shadow-2xl">
+      <div id="previewFrameContainer" class="w-full max-w-[360px] space-y-3.5 rounded-3xl border border-slate-800/90 bg-[#0e1320] p-4 shadow-2xl transition-all duration-200">
         <div class="flex items-center justify-between px-1">
           <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">📱 Live 9:16 Preview</span>
-          <span id="activeSceneBadge" class="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-rose-400">Scene 1</span>
+          <div class="flex items-center gap-1.5">
+            <span id="reelTimerBadge" class="rounded-full border border-slate-700 bg-[#111625] px-2.5 py-0.5 text-[11px] font-bold text-amber-300">0.0s / 15.0s</span>
+            <span id="activeSceneBadge" class="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-rose-400">Scene 1</span>
+          </div>
         </div>
 
         <div class="reel-aspect relative w-full overflow-hidden rounded-2xl border border-slate-800 bg-black shadow-inner">
           <canvas id="reelCanvas" width="720" height="1280" class="h-full w-full object-cover"></canvas>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="btnPlayPause" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-xs font-extrabold text-white transition hover:bg-slate-700">
-            ⏸ Pause Reel
-          </button>
-          <button id="btnExportVideo" type="button" class="rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 px-3.5 py-2.5 text-xs font-black text-white shadow-lg shadow-rose-500/20 transition hover:brightness-110">
-            ⬇ Export Video
-          </button>
+        <!-- 12 One-Click Reel Templates -->
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1 px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span>🎨 Reel &amp; 365 Festival Templates</span>
+              <select id="festivalMonthFilter" class="rounded-lg border border-slate-700 bg-[#111625] px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300 outline-none">
+                <option value="auto_month" selected>✨ Auto Current Month</option>
+                <option value="jan">Jan (Sankranti, 26 Jan, Lohri)</option>
+                <option value="feb">Feb (Vasant Panchami, Shivratri)</option>
+                <option value="mar">Mar (Holi, Eid-ul-Fitr, Ram Navami)</option>
+                <option value="apr">Apr (Baisakhi, Ugadi, Ambedkar Jayanti)</option>
+                <option value="may">May (Akshaya Tritiya, Bakrid, Buddha Purnima)</option>
+                <option value="jun">Jun (Rath Yatra, Yoga Day)</option>
+                <option value="jul">Jul (Guru Purnima, Sawan)</option>
+                <option value="aug">Aug (15 Aug, Rakhi, Janmashtami)</option>
+                <option value="sep">Sep (Ganesh Chaturthi, Onam, Navratri)</option>
+                <option value="oct">Oct (Dussehra, Karwa Chauth, Diwali)</option>
+                <option value="nov">Nov (Chhath, Guru Nanak Jayanti)</option>
+                <option value="dec">Dec (Christmas, New Year Eve)</option>
+                <option value="all">All Templates</option>
+              </select>
+            </div>
+            <span id="activeTemplateName" class="text-amber-300">Sankranti Kites</span>
+          </div>
+          <div id="templateStrip" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- Store Header Templates -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <span>🏪 Store Header Style</span>
+            <span id="activeStoreHeaderName" class="text-emerald-300">Gold Shield</span>
+          </div>
+          <div id="storeHeaderStrip" class="flex gap-1.5 overflow-x-auto pb-1"></div>
         </div>
 
         <p id="exportStatus" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-center text-xs font-bold text-emerald-300"></p>
@@ -796,6 +948,14 @@
             <div id="exportProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 transition-all duration-200"></div>
           </div>
           <div id="exportProgressLabel" class="text-center text-[10px] font-bold text-slate-400">0s / 15s</div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button id="btnPlayPause" type="button" class="flex-1 rounded-2xl border border-slate-700 bg-slate-800 px-3 py-3 text-xs font-extrabold text-white transition hover:bg-slate-700">
+            ⏸ Pause Reel
+          </button>
+          <button id="btnExportVideo" type="button" class="flex-1 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 px-3 py-3 text-xs font-black text-slate-950 shadow-lg transition hover:brightness-110">
+            ⬇ Export Video
+          </button>
         </div>
       </div>
     </aside>
@@ -818,6 +978,10 @@
         btnSettingsReset: document.getElementById("btnSettingsReset"),
         settingShopName: document.getElementById("settingShopName"),
         settingShopTagline: document.getElementById("settingShopTagline"),
+        settingPreviewSize: document.getElementById("settingPreviewSize"),
+        settingMediaScale: document.getElementById("settingMediaScale"),
+        settingMediaBorderStyle: document.getElementById("settingMediaBorderStyle"),
+        previewFrameContainer: document.getElementById("previewFrameContainer"),
         geminiApiKey: document.getElementById("geminiApiKey"),
         geminiImageApiKey: document.getElementById("geminiImageApiKey"),
         elevenLabsApiKey: document.getElementById("elevenLabsApiKey"),
@@ -828,16 +992,21 @@
         btnModeEasy: document.getElementById("btnModeEasy"),
         easyModePanel: document.getElementById("easyModePanel"),
         easyMediaInput: document.getElementById("easyMediaInput"),
+        easyCameraInput: document.getElementById("easyCameraInput"),
+        manualCameraInput: document.getElementById("manualCameraInput"),
         easyMediaPreviewGrid: document.getElementById("easyMediaPreviewGrid"),
-        easyDescribeInput: document.getElementById("easyDescribeInput"),
-        easyProductName: document.getElementById("easyProductName"),
-        easyMrp: document.getElementById("easyMrp"),
-        easyPrice: document.getElementById("easyPrice"),
-        easyDiscountBox: document.getElementById("easyDiscountBox"),
-        easyManualDuration: document.getElementById("easyManualDuration"),
-        btnEasyGenerate: document.getElementById("btnEasyGenerate"),
-        btnEasyToManual: document.getElementById("btnEasyToManual"),
+        aiBatchPrompt: document.getElementById("aiBatchPrompt"),
+        btnGenerateAiBatch: document.getElementById("btnGenerateAiBatch"),
+        aiBatchResultsGrid: document.getElementById("aiBatchResultsGrid"),
+        bgMusicPreset: document.getElementById("bgMusicPreset"),
+        templateStrip: document.getElementById("templateStrip"),
+        festivalMonthFilter: document.getElementById("festivalMonthFilter"),
+        activeTemplateName: document.getElementById("activeTemplateName"),
+        storeHeaderStrip: document.getElementById("storeHeaderStrip"),
+        activeStoreHeaderName: document.getElementById("activeStoreHeaderName"),
         researchMediaInput: document.getElementById("researchMediaInput"),
+        researchCameraInput: document.getElementById("researchCameraInput"),
+        researchMediaPreviewGrid: document.getElementById("researchMediaPreviewGrid"),
         autoModePanel: document.getElementById("autoModePanel"),
         manualModePanel: document.getElementById("manualModePanel"),
         btnAutoToManual: document.getElementById("btnAutoToManual"),
@@ -863,7 +1032,13 @@
         inventoryFileInput: document.getElementById("inventoryFileInput"),
         btnLoadSampleInventory: document.getElementById("btnLoadSampleInventory"),
         inventoryCountBadge: document.getElementById("inventoryCountBadge"),
+        barcodeInput: document.getElementById("barcodeInput"),
         inventorySearchInput: document.getElementById("inventorySearchInput"),
+        btnScanBarcode: document.getElementById("btnScanBarcode"),
+        barcodeScannerModal: document.getElementById("barcodeScannerModal"),
+        btnCloseBarcodeScanner: document.getElementById("btnCloseBarcodeScanner"),
+        barcodeVideo: document.getElementById("barcodeVideo"),
+        barcodeScanStatus: document.getElementById("barcodeScanStatus"),
         btnInventoryClear: document.getElementById("btnInventoryClear"),
         inventorySuggestions: document.getElementById("inventorySuggestions"),
         manualMediaPreviewGrid: document.getElementById("manualMediaPreviewGrid"),
@@ -909,6 +1084,7 @@
         scenesContainer: document.getElementById("scenesContainer"),
         sceneCountBadge: document.getElementById("sceneCountBadge"),
         activeSceneBadge: document.getElementById("activeSceneBadge"),
+        reelTimerBadge: document.getElementById("reelTimerBadge"),
         canvas: document.getElementById("reelCanvas"),
         btnPlayPause: document.getElementById("btnPlayPause"),
         btnExportVideo: document.getElementById("btnExportVideo"),
@@ -921,8 +1097,8 @@
       const TOGGLE_IDS = [
         "togShopHeader", "togStoreAddress", "togCategoryField",
         "togDiscountRibbon", "togMrp", "togSellingPrice",
-        "togHighlightPill", "togHookOverlay", "togCtaBanner", "togParticles", "togBeatRing",
-        "togSubtitles", "togSceneOverlay", "togSafeZone"
+        "togHighlightPill", "togHookOverlay", "togCtaBanner", "togOrderNowBtn", "togParticles", "togBeatRing",
+        "togSubtitles", "togSceneOverlay", "togSafeZone", "togFestivals"
       ];
 
       // Storage Keys
@@ -977,40 +1153,159 @@
       let startTime = performance.now();
       let pausedElapsedSec = 0;
       let rafId = 0;
+      let audioCtx = null;
+      let audioDest = null;
+      let beatTimer = null;
+      let customBgAudio = null;
+      let customBgUrl = "";
       let currentTtsAudio = null;
       let lastTtsCacheKey = "";
       let lastGeneratedWavUrl = "";
-      let customBgAudio = null;
-      let customBgUrl = "";
-      let beatTimer = null;
-      let audioCtx = null;
-      let audioDest = null;
       let isVoiceSpeakingNow = false;
+      let aiImageHistory = [];
       let starredVoices = [];
       let showOnlyStarredVoices = false;
-      let aiImageHistory = [];
       const mediaSourceMap = new WeakMap();
-
       const particles = Array.from({ length: 28 }, () => ({
         x: Math.random() * 720,
         y: Math.random() * 1280,
-        r: 1.5 + Math.random() * 2.5,
-        speed: 0.4 + Math.random() * 0.9,
-        alpha: 0.15 + Math.random() * 0.45
+        r: 1 + Math.random() * 2.6,
+        speed: 0.35 + Math.random() * 0.9,
+        alpha: 0.15 + Math.random() * 0.55
       }));
 
-      // Utility Helpers
+      let toastTimer = null;
       function showToast(msg, icon = "✨") {
         if (!el.toastBanner || !el.toastMessage || !el.toastIcon) return;
         el.toastIcon.textContent = icon;
         el.toastMessage.textContent = msg;
-        el.toastBanner.classList.remove("opacity-0");
+        el.toastBanner.classList.remove("opacity-0", "pointer-events-none");
         el.toastBanner.classList.add("opacity-100");
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => {
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
           el.toastBanner.classList.remove("opacity-100");
-          el.toastBanner.classList.add("opacity-0");
-        }, 3000);
+          el.toastBanner.classList.add("opacity-0", "pointer-events-none");
+        }, 3200);
+      }
+
+      const REEL_TEMPLATES = [
+        // January (2027)
+        { id: "jan_new_year", name: "✨ Jan New Year (1 Jan)", month: "jan", festFx: "sparks", layout: "poster", bg1: "#090d1a", bg2: "#312e81", accent: "#38bdf8", cta: "#facc15", swatch: "from-indigo-900 to-sky-400" },
+        { id: "lohri_pongal", name: "🔥 Lohri & Pongal (13–14 Jan)", month: "jan", festFx: "sparks", layout: "burst", bg1: "#2a090d", bg2: "#7c2d12", accent: "#fde047", cta: "#f43f5e", swatch: "from-red-900 to-amber-400" },
+        { id: "sankranti_kites", name: "🪁 Sankranti Kites (14–15 Jan)", month: "jan", festFx: "kites", layout: "burst", bg1: "#0c2d48", bg2: "#145da0", accent: "#facc15", cta: "#f97316", swatch: "from-sky-800 via-amber-500 to-orange-500" },
+        { id: "republic_26jan", name: "🇮🇳 26 Jan Republic Day", month: "jan", festFx: "tiranga", layout: "classic", bg1: "#0b132b", bg2: "#1c2541", accent: "#fb923c", cta: "#22c55e", swatch: "from-orange-500 via-slate-100 to-emerald-600" },
+
+        // February (2027)
+        { id: "vasant_panchami", name: "🌼 Vasant Panchami (11 Feb)", month: "feb", festFx: "sparks", layout: "classic", bg1: "#241b04", bg2: "#854d0e", accent: "#fde047", cta: "#eab308", swatch: "from-yellow-950 to-yellow-400" },
+        { id: "shivratri_feb", name: "🔱 Shivratri & Feb Deals", month: "feb", festFx: "sparks", layout: "poster", bg1: "#090b18", bg2: "#311042", accent: "#c084fc", cta: "#f43f5e", swatch: "from-slate-950 to-purple-500" },
+
+        // March (2027)
+        { id: "holi_gulal", name: "🌈 Holi Gulal Blast (22 Mar)", month: "mar", festFx: "gulal", layout: "burst", bg1: "#1b0b2e", bg2: "#9d174d", accent: "#f472b6", cta: "#facc15", swatch: "from-pink-600 via-purple-500 to-amber-400" },
+        { id: "eid_mubarak_mar", name: "🌙 Eid-ul-Fitr Fest (10 Mar)", month: "mar", festFx: "sparks", layout: "classic", bg1: "#052e16", bg2: "#065f46", accent: "#fde047", cta: "#10b981", swatch: "from-emerald-950 to-amber-300" },
+
+        // April (2027)
+        { id: "baisakhi_ugadi", name: "🌾 Baisakhi & Ugadi (Apr)", month: "apr", festFx: "sparks", layout: "burst", bg1: "#1e1b05", bg2: "#713f12", accent: "#facc15", cta: "#22c55e", swatch: "from-amber-900 to-lime-400" },
+        { id: "ram_navami_apr", name: "🏹 Ram Navami & Navratri", month: "apr", festFx: "sparks", layout: "poster", bg1: "#2b0d06", bg2: "#9a3412", accent: "#fdba74", cta: "#f97316", swatch: "from-orange-950 to-orange-400" },
+
+        // May (2027)
+        { id: "akshaya_tritiya", name: "🪙 Akshaya Tritiya (9 May)", month: "may", festFx: "sparks", layout: "classic", bg1: "#1f1503", bg2: "#854d0e", accent: "#fde047", cta: "#f59e0b", swatch: "from-amber-950 to-yellow-300" },
+        { id: "summer_bakrid_may", name: "☀️ Summer & Bakrid Sale", month: "may", festFx: "sparks", layout: "card", bg1: "#071e26", bg2: "#0e7490", accent: "#67e8f9", cta: "#f97316", swatch: "from-cyan-950 to-cyan-400" },
+
+        // June (2027)
+        { id: "yoga_summer_jun", name: "🧘 Yoga Day & Summer Vibe", month: "jun", festFx: "sparks", layout: "card", bg1: "#06211c", bg2: "#0f766e", accent: "#5eead4", cta: "#14b8a6", swatch: "from-teal-950 to-teal-300" },
+
+        // July (2027)
+        { id: "sawan_guru_purnima", name: "🌧️ Sawan & Guru Purnima", month: "jul", festFx: "sparks", layout: "classic", bg1: "#071926", bg2: "#1d4ed8", accent: "#93c5fd", cta: "#38bdf8", swatch: "from-sky-950 to-blue-400" },
+
+        // August (2027)
+        { id: "independence_15aug", name: "🇮🇳 15 Aug Independence Day", month: "aug", festFx: "tiranga", layout: "classic", bg1: "#0b132b", bg2: "#14532d", accent: "#fb923c", cta: "#22c55e", swatch: "from-orange-500 via-white to-green-600" },
+        { id: "rakhi_janmashtami", name: "🦚 Rakhi & Janmashtami (Aug)", month: "aug", festFx: "sparks", layout: "burst", bg1: "#091534", bg2: "#1e40af", accent: "#facc15", cta: "#eab308", swatch: "from-blue-950 to-amber-300" },
+
+        // September (2027)
+        { id: "ganesh_utsav_sep", name: "🐘 Ganesh Chaturthi (4 Sep)", month: "sep", festFx: "sparks", layout: "burst", bg1: "#290808", bg2: "#991b1b", accent: "#fde047", cta: "#f97316", swatch: "from-red-950 to-amber-400" },
+        { id: "onam_sep", name: "🌺 Onam & Festive Sep", month: "sep", festFx: "gulal", layout: "card", bg1: "#1f1305", bg2: "#92400e", accent: "#fde047", cta: "#ec4899", swatch: "from-amber-900 to-pink-400" },
+
+        // October (2027)
+        { id: "dussehra_oct", name: "🏹 Dussehra Vijayadashami", month: "oct", festFx: "sparks", layout: "poster", bg1: "#280909", bg2: "#9a3412", accent: "#fde047", cta: "#f97316", swatch: "from-red-950 to-amber-400" },
+        { id: "diwali_dhanteras", name: "🪔 Diwali & Dhanteras (Oct)", month: "oct", festFx: "diyas", layout: "burst", bg1: "#1c0b04", bg2: "#78350f", accent: "#fde047", cta: "#f59e0b", swatch: "from-amber-950 via-orange-600 to-yellow-300" },
+
+        // November (2027)
+        { id: "chhath_guru_nanak", name: "🌅 Chhath & Guru Nanak Jayanti", month: "nov", festFx: "diyas", layout: "classic", bg1: "#1e1205", bg2: "#9a3412", accent: "#fde047", cta: "#f97316", swatch: "from-amber-950 to-orange-400" },
+
+        // December (2027)
+        { id: "christmas_new_year", name: "🎄 Christmas & Year-End Sale", month: "dec", festFx: "snow", layout: "poster", bg1: "#071b14", bg2: "#7f1d1d", accent: "#fef08a", cta: "#22c55e", swatch: "from-emerald-950 to-red-600" },
+
+        // General Studio Presets
+        { id: "gold_luxe", name: "Gold Luxe", month: "all", festFx: "sparks", layout: "classic", bg1: "#090d1a", bg2: "#1d1b4b", accent: "#facc15", cta: "#38bdf8", swatch: "from-slate-900 to-amber-400" },
+        { id: "cyber_neon", name: "Cyber Neon", month: "all", festFx: "sparks", layout: "poster", bg1: "#050714", bg2: "#3b0764", accent: "#22d3ee", cta: "#ec4899", swatch: "from-purple-900 to-cyan-400" },
+        { id: "mint_fresh", name: "Mint Fresh", month: "all", festFx: "sparks", layout: "card", bg1: "#041614", bg2: "#065f46", accent: "#6ee7b7", cta: "#10b981", swatch: "from-emerald-950 to-emerald-400" },
+        { id: "midnight_blue", name: "Midnight Blue", month: "all", festFx: "sparks", layout: "classic", bg1: "#020617", bg2: "#1e3a8a", accent: "#60a5fa", cta: "#3b82f6", swatch: "from-slate-950 to-blue-500" },
+        { id: "sunset_glow", name: "Sunset Glow", month: "all", festFx: "sparks", layout: "card", bg1: "#1a0914", bg2: "#9a3412", accent: "#fb923c", cta: "#f43f5e", swatch: "from-orange-900 to-rose-400" },
+        { id: "royal_purple", name: "Royal Purple", month: "all", festFx: "sparks", layout: "poster", bg1: "#12071f", bg2: "#581c87", accent: "#e879f9", cta: "#a855f7", swatch: "from-purple-950 to-fuchsia-400" },
+        { id: "clean_dark", name: "Clean Studio", month: "all", festFx: "none", layout: "minimal", bg1: "#09090b", bg2: "#27272a", accent: "#f4f4f5", cta: "#e4e4e7", swatch: "from-zinc-900 to-zinc-400" },
+        { id: "street_fire", name: "Street Fire", month: "all", festFx: "sparks", layout: "poster", bg1: "#140c04", bg2: "#7c2d12", accent: "#fbbf24", cta: "#ef4444", swatch: "from-amber-950 to-red-500" }
+      ];
+      let activeTemplate = REEL_TEMPLATES.find((t) => t.id === "sankranti_kites") || REEL_TEMPLATES[0];
+
+      const STORE_HEADER_TEMPLATES = [
+        { id: "gold_shield", name: "Gold Shield", badge: "★ Store Shield" },
+        { id: "gold_pill", name: "Gold Pill", badge: "★ Gold Pill" },
+        { id: "royal_ribbon", name: "Royal Ribbon", badge: "✦ Royal Ribbon" },
+        { id: "neon_tech", name: "Neon Tech", badge: "⚡ Neon Tech" },
+        { id: "minimal_glass", name: "Minimal Glass", badge: "◉ Glass Pill" },
+        { id: "royal_crest", name: "Royal Crest", badge: "♛ Royal Crest" },
+        { id: "kite_fest", name: "Sankranti Tag", badge: "🪁 Kite Tag" },
+        { id: "tiranga_badge", name: "Tiranga Pride", badge: "🇮🇳 Tiranga" },
+        { id: "vintage_stamp", name: "Studio Seal", badge: "🏷️ Studio Seal" }
+      ];
+      let activeStoreHeader = STORE_HEADER_TEMPLATES[0];
+
+      function renderStoreHeaderStrip() {
+        if (!el.storeHeaderStrip) return;
+        el.storeHeaderStrip.innerHTML = STORE_HEADER_TEMPLATES.map((sh) => {
+          const isAct = sh.id === activeStoreHeader.id;
+          return `<button type="button" data-sh-id="${sh.id}" title="${sh.name}" class="sh-chip shrink-0 rounded-xl border ${isAct ? "border-emerald-400 bg-emerald-500/20 text-emerald-200 scale-105" : "border-slate-700 bg-[#111625] text-slate-300 hover:bg-slate-800"} px-2.5 py-1.5 text-[10px] font-extrabold shadow transition">${sh.badge}</button>`;
+        }).join("");
+        if (el.activeStoreHeaderName) {
+          el.activeStoreHeaderName.textContent = activeStoreHeader.name;
+        }
+      }
+
+      function getCurrentMonthCode() {
+        const codes = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+        return codes[new Date().getMonth()] || "jan";
+      }
+
+      function renderTemplateStrip() {
+        if (!el.templateStrip) return;
+        const festivalsEnabled = getToggle("togFestivals");
+        if (el.festivalMonthFilter) {
+          el.festivalMonthFilter.classList.toggle("hidden", !festivalsEnabled);
+        }
+
+        const baseTemplates = festivalsEnabled
+          ? REEL_TEMPLATES
+          : REEL_TEMPLATES.filter((t) => t.month === "all");
+
+        if (!festivalsEnabled && activeTemplate && activeTemplate.month !== "all") {
+          activeTemplate = baseTemplates[0] || REEL_TEMPLATES[0];
+        }
+
+        const rawFilter = el.festivalMonthFilter ? el.festivalMonthFilter.value : "auto_month";
+        const targetMonth = rawFilter === "auto_month" ? getCurrentMonthCode() : rawFilter;
+
+        const visibleTemplates = (!festivalsEnabled || targetMonth === "all")
+          ? baseTemplates
+          : [
+              ...baseTemplates.filter((t) => t.month === targetMonth),
+              ...baseTemplates.filter((t) => t.month !== targetMonth)
+            ];
+
+        el.templateStrip.innerHTML = visibleTemplates.map((tpl) => {
+          const isAct = tpl.id === activeTemplate.id;
+          return `<button type="button" data-tpl-id="${tpl.id}" title="${tpl.name}" class="tpl-chip shrink-0 rounded-xl border ${isAct ? "border-amber-400 scale-105" : "border-slate-700"} bg-gradient-to-br ${tpl.swatch} px-2.5 py-1.5 text-[10px] font-black text-white shadow transition">${tpl.name}</button>`;
+        }).join("");
+        if (el.activeTemplateName) el.activeTemplateName.textContent = activeTemplate.name;
       }
 
       function toUpperSafe(v) {
@@ -1039,6 +1334,124 @@
         el.inventoryCountBadge.textContent = `${count} Item${count === 1 ? "" : "s"}`;
       }
 
+      function normalizeBarcode(val) {
+        return String(val ?? "")
+          .trim()
+          .replace(/\.0+$/, "")
+          .replace(/\s+/g, "")
+          .toLowerCase();
+      }
+
+      function findByBarcode(rawCode) {
+        const q = normalizeBarcode(rawCode);
+        if (!q) return null;
+        return inventoryItems.find((it) => {
+          const b = normalizeBarcode(it.barcode);
+          if (!b) return false;
+          return b === q || b.replace(/^0+/, "") === q.replace(/^0+/, "");
+        }) || null;
+      }
+
+      function mapCategoryName() {
+        return "electronics";
+      }
+
+      function parseCsvLine(line, delimiter = ",") {
+        const result = [];
+        let current = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === delimiter && !inQuotes) {
+            result.push(current.trim());
+            current = "";
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current.trim());
+        return result;
+      }
+
+      let barcodeStream = null;
+      let barcodeScanRaf = 0;
+
+      function stopBarcodeScanner() {
+        if (barcodeScanRaf) {
+          cancelAnimationFrame(barcodeScanRaf);
+          barcodeScanRaf = 0;
+        }
+        if (barcodeStream) {
+          barcodeStream.getTracks().forEach((t) => t.stop());
+          barcodeStream = null;
+        }
+        if (el.barcodeVideo) el.barcodeVideo.srcObject = null;
+        if (el.barcodeScannerModal) {
+          el.barcodeScannerModal.classList.add("hidden");
+          el.barcodeScannerModal.classList.remove("flex");
+        }
+      }
+
+      async function startBarcodeScanner() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("Camera barcode scanning is browser mein supported nahi hai.", "⚠️");
+          return;
+        }
+        if (el.barcodeScannerModal) {
+          el.barcodeScannerModal.classList.remove("hidden");
+          el.barcodeScannerModal.classList.add("flex");
+        }
+        if (el.barcodeScanStatus) {
+          el.barcodeScanStatus.textContent = "Camera ke saamne barcode rakhein...";
+        }
+        try {
+          barcodeStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+          });
+          if (el.barcodeVideo) {
+            el.barcodeVideo.srcObject = barcodeStream;
+            await el.barcodeVideo.play().catch(() => {});
+          }
+          if (typeof BarcodeDetector === "undefined") {
+            if (el.barcodeScanStatus) {
+              el.barcodeScanStatus.textContent = "Is browser mein auto BarcodeDetector nahi hai — barcode number manually search box mein dalein.";
+            }
+            return;
+          }
+          const detector = new BarcodeDetector({
+            formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "qr_code"]
+          });
+          const scanLoop = async () => {
+            if (!barcodeStream || !el.barcodeVideo) return;
+            try {
+              const codes = await detector.detect(el.barcodeVideo);
+              if (codes && codes.length) {
+                const rawCode = String(codes[0].rawValue || "").trim();
+                if (rawCode) {
+                  stopBarcodeScanner();
+                  if (el.barcodeInput) el.barcodeInput.value = rawCode;
+                  const exact = findByBarcode(rawCode);
+                  if (exact) {
+                    applyInventoryItem(exact);
+                  } else {
+                    showToast(`Barcode ${rawCode} inventory mein nahi mila.`, "⚠️");
+                  }
+                  return;
+                }
+              }
+            } catch (e) {}
+            barcodeScanRaf = requestAnimationFrame(scanLoop);
+          };
+          barcodeScanRaf = requestAnimationFrame(scanLoop);
+        } catch (err) {
+          stopBarcodeScanner();
+          showToast("Camera access error: " + err.message, "⚠️");
+        }
+      }
+
       function getToggle(id) {
         const node = document.getElementById(id);
         return node ? Boolean(node.checked) : false;
@@ -1048,6 +1461,21 @@
         if (el.categoryFieldWrap) {
           el.categoryFieldWrap.classList.toggle("hidden", !getToggle("togCategoryField"));
         }
+        applyPreviewSize(el.settingPreviewSize ? el.settingPreviewSize.value : "standard");
+        renderTemplateStrip();
+      }
+
+      function applyPreviewSize(sizeKey) {
+        if (!el.previewFrameContainer) return;
+        const sizeMap = {
+          compact: "max-w-[320px]",
+          standard: "max-w-[360px]",
+          wide: "max-w-[410px]",
+          full: "max-w-full"
+        };
+        const targetClass = sizeMap[sizeKey] || sizeMap.standard;
+        el.previewFrameContainer.classList.remove("max-w-[320px]", "max-w-[360px]", "max-w-[410px]", "max-w-full");
+        el.previewFrameContainer.classList.add(targetClass);
       }
 
       function attachSceneImages(list) {
@@ -1060,6 +1488,8 @@
             vid.playsInline = true;
             vid.loop = true;
             vid.preload = "auto";
+            vid.load();
+            vid.play().catch(() => {});
             sc.videoObj = vid;
           } else if (sc.imgSrc && !sc.imgObj) {
             const im = new Image();
@@ -1279,6 +1709,9 @@
         const data = {
           shopName: el.settingShopName ? el.settingShopName.value : "Choice Bazar",
           shopTagline: el.settingShopTagline ? el.settingShopTagline.value : "",
+          previewSize: el.settingPreviewSize ? el.settingPreviewSize.value : "standard",
+          mediaScale: el.settingMediaScale ? el.settingMediaScale.value : "1",
+          mediaBorderStyle: el.settingMediaBorderStyle ? el.settingMediaBorderStyle.value : "rounded_glow",
           toggles: {}
         };
         TOGGLE_IDS.forEach((id) => {
@@ -1328,6 +1761,9 @@
           const parsed = JSON.parse(raw);
           if (parsed.shopName && el.settingShopName) el.settingShopName.value = parsed.shopName;
           if (typeof parsed.shopTagline === "string" && el.settingShopTagline) el.settingShopTagline.value = parsed.shopTagline;
+          if (parsed.previewSize && el.settingPreviewSize) el.settingPreviewSize.value = parsed.previewSize;
+          if (parsed.mediaScale && el.settingMediaScale) el.settingMediaScale.value = parsed.mediaScale;
+          if (parsed.mediaBorderStyle && el.settingMediaBorderStyle) el.settingMediaBorderStyle.value = parsed.mediaBorderStyle;
           if (parsed.toggles) {
             TOGGLE_IDS.forEach((id) => {
               const node = document.getElementById(id);
@@ -1469,215 +1905,8 @@
         if (el.easyMediaPreviewGrid) {
           el.easyMediaPreviewGrid.innerHTML = buildGridHtml();
         }
-      }
-
-      function getGeminiImageApiKey() {
-        return (
-          (el.geminiImageApiKey && el.geminiImageApiKey.value) ||
-          localStorage.getItem(STORAGE_KEY_IMAGE_API) ||
-          (el.geminiApiKey && el.geminiApiKey.value) ||
-          localStorage.getItem(STORAGE_KEY_API) ||
-          ""
-        ).trim();
-      }
-
-      function buildDurationAlignedScenes(prodTitle, featuresArr, targetSec, existingMedia = []) {
-        const cleanSec = Math.max(9, Math.min(60, Number(targetSec) || 15));
-        const sceneCount = cleanSec >= 28 ? 5 : cleanSec >= 18 ? 4 : 3;
-        const perSceneDur = Number((cleanSec / sceneCount).toFixed(1));
-        const pill = toTitleCase(el.highlightPill?.value || "Special Offer");
-        const cta = toTitleCase(el.ctaText?.value || "Order Now");
-        const fList = Array.isArray(featuresArr) && featuresArr.length
-          ? featuresArr
-          : ["Premium Build", "Top Performance", "Great Value", "Fast Delivery"];
-
-        const templates = [
-          { title: "Hook & Reveal", text: `${prodTitle} — ${toTitleCase(fList[0])}` },
-          { title: "Core Feature", text: `${toTitleCase(fList[1 % fList.length])} • ${pill}` },
-          { title: "Daily Benefit", text: `${toTitleCase(fList[2 % fList.length])} • Built For Everyday` },
-          { title: "Extra Value", text: `${toTitleCase(fList[3 % fList.length])} • ${prodTitle}` },
-          { title: "Final Offer & CTA", text: `${pill} — ${cta}` }
-        ];
-
-        const chosen = sceneCount === 3
-          ? [templates[0], templates[1], templates[4]]
-          : sceneCount === 4
-          ? [templates[0], templates[1], templates[3], templates[4]]
-          : templates;
-
-        return chosen.map((tpl, idx) => {
-          const media = existingMedia.length ? existingMedia[idx % existingMedia.length] : null;
-          return {
-            title: tpl.title,
-            overlayText: tpl.text,
-            duration: perSceneDur,
-            filter: idx % 2 === 0 ? "vivid" : "warm",
-            textAnim: idx % 3 === 0 ? "pop" : idx % 3 === 1 ? "slide" : "pulse",
-            mediaType: media?.mediaType || (media?.videoSrc ? "video" : "image"),
-            imgSrc: media?.imgSrc || null,
-            videoSrc: media?.videoSrc || null,
-            imgObj: null,
-            videoObj: null
-          };
-        });
-      }
-
-      function renderScenesEditor() {
-        if (!el.scenesContainer) return;
-        if (el.sceneCountBadge) el.sceneCountBadge.textContent = String(scenes.length);
-        el.scenesContainer.innerHTML = scenes.map((sc, idx) => `
-          <div class="space-y-2 rounded-2xl border border-slate-800 bg-[#111625] p-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-300">
-              <span>Scene ${idx + 1}: ${escapeAttr(sc.title || "Scene")}</span>
-              <div class="flex items-center gap-1">
-                <button type="button" data-idx="${idx}" data-scene-act="up" class="scene-act-btn rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] hover:bg-slate-700">▲</button>
-                <button type="button" data-idx="${idx}" data-scene-act="down" class="scene-act-btn rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] hover:bg-slate-700">▼</button>
-                <button type="button" data-idx="${idx}" data-scene-act="del" class="scene-act-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-[10px] text-rose-300 hover:bg-rose-500 hover:text-white">🗑️</button>
-              </div>
-            </div>
-            <input data-idx="${idx}" data-field="overlayText" type="text" value="${escapeAttr(sc.overlayText || "")}" placeholder="Scene caption text..." class="scene-input w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-1.5 text-xs text-white outline-none focus:border-rose-500" />
-            <div class="grid grid-cols-3 gap-2">
-              <label class="text-[10px] font-bold text-slate-400">
-                Sec
-                <input data-idx="${idx}" data-field="duration" type="number" min="1" max="30" step="0.5" value="${Number(sc.duration) || 3}" class="scene-input mt-0.5 w-full rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs font-bold text-amber-300 outline-none focus:border-amber-400" />
-              </label>
-              <label class="text-[10px] font-bold text-slate-400">
-                Filter
-                <select data-idx="${idx}" data-field="filter" class="scene-input mt-0.5 w-full rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white outline-none focus:border-rose-500">
-                  <option value="vivid"${sc.filter === "vivid" ? " selected" : ""}>Vivid</option>
-                  <option value="warm"${sc.filter === "warm" ? " selected" : ""}>Warm</option>
-                  <option value="none"${sc.filter === "none" ? " selected" : ""}>Normal</option>
-                </select>
-              </label>
-              <label class="text-[10px] font-bold text-slate-400">
-                Anim
-                <select data-idx="${idx}" data-field="textAnim" class="scene-input mt-0.5 w-full rounded-lg border border-slate-700 bg-[#080b13] px-2 py-1 text-xs text-white outline-none focus:border-rose-500">
-                  <option value="pop"${sc.textAnim === "pop" ? " selected" : ""}>Pop</option>
-                  <option value="slide"${sc.textAnim === "slide" ? " selected" : ""}>Slide</option>
-                  <option value="pulse"${sc.textAnim === "pulse" ? " selected" : ""}>Pulse</option>
-                </select>
-              </label>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      function enhanceImageLocally(dataUrl) {
-        return new Promise((resolve, reject) => {
-          const im = new Image();
-          im.onload = () => {
-            const c = document.createElement("canvas");
-            c.width = im.naturalWidth || im.width || 720;
-            c.height = im.naturalHeight || im.height || 1280;
-            const cctx = c.getContext("2d");
-            cctx.filter = "contrast(1.14) saturate(1.22) brightness(1.06)";
-            cctx.drawImage(im, 0, 0, c.width, c.height);
-            cctx.filter = "none";
-            const g = cctx.createRadialGradient(
-              c.width / 2, c.height / 2, Math.min(c.width, c.height) * 0.25,
-              c.width / 2, c.height / 2, Math.max(c.width, c.height) * 0.72
-            );
-            g.addColorStop(0, "rgba(0,0,0,0)");
-            g.addColorStop(1, "rgba(0,0,0,0.28)");
-            cctx.fillStyle = g;
-            cctx.fillRect(0, 0, c.width, c.height);
-            resolve(c.toDataURL("image/jpeg", 0.92));
-          };
-          im.onerror = reject;
-          im.src = dataUrl;
-        });
-      }
-
-      async function improveUploadedPhotoWithAi() {
-        const targetScene = scenes.find((s) => s.imgSrc && s.mediaType !== "video");
-        if (!targetScene || !targetScene.imgSrc) {
-          showToast("Pehle koi product photo upload karein!", "📸");
-          return;
-        }
-        const match = String(targetScene.imgSrc).match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-        if (!match) {
-          showToast("Uploaded image base64 format mein nahi hai!", "⚠️");
-          return;
-        }
-        const apiKey = getGeminiImageApiKey();
-        if (!apiKey) {
-          try {
-            const localUrl = await enhanceImageLocally(targetScene.imgSrc);
-            const im = new Image();
-            im.onload = () => {
-              targetScene.imgSrc = localUrl;
-              targetScene.imgObj = im;
-              renderScenesEditor();
-              renderUploadedProductThumbnails();
-              saveProductDetails(false);
-              showToast("Studio Enhance applied locally! ✨");
-            };
-            im.src = localUrl;
-          } catch (e) {
-            showToast("Settings ⚙️ mein Gemini Image API Key dalein!", "🔑");
-          }
-          return;
-        }
-        const mimeType = match[1];
-        const base64Data = match[2];
-        const prod = toUpperSafe(el.productName.value) || "PRODUCT";
-
-        try {
-          showToast("AI examining & enhancing your photo... ✨");
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{
-                role: "user",
-                parts: [
-                  {
-                    text: `Examine this uploaded photo of ${prod} and enhance it into a clean, professional commercial studio e-commerce photograph. Keep the exact same product shape, colors, logo, and details intact, but upgrade lighting, sharpness, background aesthetics, and contrast for a high-converting 9:16 Instagram Reel. No text overlays or watermarks.`
-                  },
-                  { inlineData: { mimeType, data: base64Data } }
-                ]
-              }],
-              generationConfig: {
-                responseModalities: ["IMAGE"],
-                imageConfig: { aspectRatio: "9:16" }
-              }
-            })
-          });
-          if (!res.ok) {
-            const errJson = await res.json().catch(() => ({}));
-            const msg = errJson?.error?.message || `HTTP ${res.status}`;
-            if (res.status === 429 || /quota|limit:\s*0/i.test(msg)) {
-              const localUrl = await enhanceImageLocally(targetScene.imgSrc);
-              const im = new Image();
-              im.onload = () => {
-                targetScene.imgSrc = localUrl;
-                targetScene.imgObj = im;
-                renderScenesEditor();
-                renderUploadedProductThumbnails();
-                saveProductDetails(false);
-                showToast("AI Image quota full — Local Studio Enhance applied! ✨");
-              };
-              im.src = localUrl;
-              return;
-            }
-            throw new Error(msg);
-          }
-          const data = await res.json();
-          const part = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
-          if (!part) throw new Error("No enhanced image returned");
-          const enhancedUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
-          const im = new Image();
-          im.onload = () => {
-            targetScene.imgSrc = enhancedUrl;
-            targetScene.imgObj = im;
-            renderScenesEditor();
-            renderUploadedProductThumbnails();
-            saveProductDetails(false);
-            showToast("Photo examined & improved with AI! ✨");
-          };
-          im.src = enhancedUrl;
-        } catch (err) {
-          showToast("Enhance Error: " + err.message, "⚠️");
+        if (el.researchMediaPreviewGrid) {
+          el.researchMediaPreviewGrid.innerHTML = buildGridHtml();
         }
       }
 
@@ -1819,6 +2048,116 @@
         if (el.brandName) el.brandName.value = toUpperSafe(el.brandName.value);
         if (el.autoProductName) el.autoProductName.value = toUpperSafe(el.autoProductName.value);
         if (el.autoBrandName) el.autoBrandName.value = toUpperSafe(el.autoBrandName.value);
+      }
+
+      function buildDurationAlignedScenes(prodTitle, featuresArr, targetSec, existingMedia = []) {
+        const cleanSec = Math.max(9, Math.min(60, Number(targetSec) || 15));
+        const sceneCount = cleanSec >= 28 ? 5 : cleanSec >= 18 ? 4 : 3;
+        const perSceneDur = Number((cleanSec / sceneCount).toFixed(1));
+        const pill = toTitleCase(el.highlightPill?.value || "Special Offer");
+        const cta = toTitleCase(el.ctaText?.value || "Order Now");
+        const fList = Array.isArray(featuresArr) && featuresArr.length
+          ? featuresArr
+          : ["Premium Build", "Top Performance", "Great Value", "Fast Delivery"];
+
+        const templates = [
+          { title: "Hook & Reveal", text: `${prodTitle} — ${toTitleCase(fList[0])}` },
+          { title: "Core Feature", text: `${toTitleCase(fList[1 % fList.length])} • ${pill}` },
+          { title: "Daily Benefit", text: `${toTitleCase(fList[2 % fList.length])} • Built For Everyday` },
+          { title: "Extra Value", text: `${toTitleCase(fList[3 % fList.length])} • ${prodTitle}` },
+          { title: "Final Offer & CTA", text: `${pill} — ${cta}` }
+        ];
+
+        const chosen = sceneCount === 3
+          ? [templates[0], templates[1], templates[4]]
+          : sceneCount === 4
+          ? [templates[0], templates[1], templates[3], templates[4]]
+          : templates;
+
+        return chosen.map((tpl, idx) => {
+          const media = existingMedia.length ? existingMedia[idx % existingMedia.length] : null;
+          return {
+            title: tpl.title,
+            overlayText: tpl.text,
+            duration: perSceneDur,
+            filter: idx % 2 === 0 ? "vivid" : "warm",
+            textAnim: idx % 3 === 0 ? "pop" : idx % 3 === 1 ? "slide" : "pulse",
+            mediaType: media?.mediaType || (media?.videoSrc ? "video" : "image"),
+            imgSrc: media?.imgSrc || null,
+            videoSrc: media?.videoSrc || null,
+            imgObj: null,
+            videoObj: null
+          };
+        });
+      }
+
+      function renderScenesEditor() {
+        if (el.sceneCountBadge) {
+          el.sceneCountBadge.textContent = String(scenes.length || 0);
+        }
+        if (!el.scenesContainer) return;
+        if (!scenes.length) {
+          el.scenesContainer.innerHTML = `<div class="rounded-2xl border border-slate-800 bg-[#111625] p-4 text-center text-xs text-slate-400">No scenes yet. Click "Generate AI Hook, Auto-Scenes &amp; Script" or "+ Add Scene".</div>`;
+          return;
+        }
+
+        el.scenesContainer.innerHTML = scenes.map((sc, idx) => {
+          const durVal = Number(sc.duration) || 3;
+          const filterVal = sc.filter || "vivid";
+          const animVal = sc.textAnim || "pop";
+          const thumbHtml = sc.videoSrc
+            ? `<video src="${escapeAttr(sc.videoSrc)}" muted playsinline class="h-14 w-11 rounded-lg border border-slate-700 object-cover bg-black"></video>`
+            : sc.imgSrc
+            ? `<img src="${escapeAttr(sc.imgSrc)}" alt="Scene ${idx + 1}" class="h-14 w-11 rounded-lg border border-slate-700 object-cover bg-black" />`
+            : `<div class="flex h-14 w-11 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-[10px] font-bold text-slate-400">9:16</div>`;
+
+          return `
+            <div class="space-y-2.5 rounded-2xl border border-slate-800 bg-[#111625] p-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${thumbHtml}
+                  <div class="min-w-0">
+                    <div class="truncate text-xs font-extrabold text-white">Scene ${idx + 1}: ${escapeAttr(sc.title || "Clip")}</div>
+                    <div class="text-[10px] font-semibold text-amber-300">${durVal}s • ${escapeAttr(filterVal)} • ${escapeAttr(animVal)}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-idx="${idx}" data-scene-act="up" title="Move Up" class="scene-act-btn rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-700">↑</button>
+                  <button type="button" data-idx="${idx}" data-scene-act="down" title="Move Down" class="scene-act-btn rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-700">↓</button>
+                  <button type="button" data-idx="${idx}" data-scene-act="del" title="Delete Scene" class="scene-act-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2 py-1 text-[11px] font-bold text-rose-300 hover:bg-rose-500 hover:text-white">✕</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Overlay Text</label>
+                <input type="text" data-idx="${idx}" data-field="overlayText" value="${escapeAttr(sc.overlayText || "")}" class="scene-input w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-1.5 text-xs font-semibold text-white outline-none focus:border-rose-500" />
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="mb-1 block text-[10px] font-bold text-slate-400">Duration (s)</label>
+                  <input type="number" min="1" max="30" step="0.5" data-idx="${idx}" data-field="duration" value="${durVal}" class="scene-input w-full rounded-xl border border-slate-700 bg-[#080b13] px-2.5 py-1.5 text-xs font-bold text-amber-300 outline-none focus:border-amber-400" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-[10px] font-bold text-slate-400">Filter</label>
+                  <select data-idx="${idx}" data-field="filter" class="scene-input w-full rounded-xl border border-slate-700 bg-[#080b13] px-2 py-1.5 text-xs font-semibold text-white outline-none focus:border-rose-500">
+                    <option value="vivid" ${filterVal === "vivid" ? "selected" : ""}>Vivid</option>
+                    <option value="warm" ${filterVal === "warm" ? "selected" : ""}>Warm</option>
+                    <option value="none" ${filterVal === "none" ? "selected" : ""}>Normal</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-1 block text-[10px] font-bold text-slate-400">Animation</label>
+                  <select data-idx="${idx}" data-field="textAnim" class="scene-input w-full rounded-xl border border-slate-700 bg-[#080b13] px-2 py-1.5 text-xs font-semibold text-white outline-none focus:border-rose-500">
+                    <option value="pop" ${animVal === "pop" ? "selected" : ""}>Pop</option>
+                    <option value="slide" ${animVal === "slide" ? "selected" : ""}>Slide</option>
+                    <option value="pulse" ${animVal === "pulse" ? "selected" : ""}>Pulse</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
       }
 
       function generateScriptAndScenes(shuffleHook = false) {
@@ -2109,21 +2448,25 @@
               vid.loop = true;
               vid.preload = "auto";
               let committed = false;
-              const finishVideo = () => {
+              const commitVideoScene = () => {
                 if (committed) return;
                 committed = true;
+                const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? Math.min(20, Number(vid.duration.toFixed(1))) : 3;
                 newMediaItems[idx] = {
                   isVideo: true,
                   mediaType: "video",
                   videoSrc: dataUrl,
-                  imgSrc: null
+                  videoObj: vid,
+                  imgSrc: null,
+                  imgObj: null,
+                  duration: dur
                 };
                 finalizeBatch();
               };
-              vid.onloadedmetadata = finishVideo;
-              vid.onerror = finishVideo;
+              vid.onloadedmetadata = commitVideoScene;
+              vid.onerror = commitVideoScene;
               vid.src = dataUrl;
-              if (vid.readyState >= 1) finishVideo();
+              if (vid.readyState >= 1) commitVideoScene();
             } else {
               const im = new Image();
               im.onload = () => {
@@ -2131,16 +2474,9 @@
                   isVideo: false,
                   mediaType: "image",
                   imgSrc: dataUrl,
-                  videoSrc: null
-                };
-                finalizeBatch();
-              };
-              im.onerror = () => {
-                newMediaItems[idx] = {
-                  isVideo: false,
-                  mediaType: "image",
-                  imgSrc: dataUrl,
-                  videoSrc: null
+                  imgObj: im,
+                  videoSrc: null,
+                  videoObj: null
                 };
                 finalizeBatch();
               };
@@ -2151,8 +2487,168 @@
         });
       }
 
+      // Selected media delete click handler (works in Manual, Easy & Research boxes)
+      [el.manualMediaPreviewGrid, el.easyMediaPreviewGrid, el.researchMediaPreviewGrid].forEach((grid) => {
+        if (!grid) return;
+        grid.addEventListener("click", (e) => {
+          const btn = e.target.closest(".del-media-btn");
+          if (!btn) return;
+          deleteMediaBySrc(btn.dataset.delSrc);
+        });
+      });
+
+      // Settings Drawer Event Listeners
+      if (el.btnOpenSettings) el.btnOpenSettings.addEventListener("click", openSettings);
+      if (el.btnCloseSettings) el.btnCloseSettings.addEventListener("click", closeSettings);
+      if (el.btnSettingsDone) el.btnSettingsDone.addEventListener("click", closeSettings);
+      if (el.settingsBackdrop) el.settingsBackdrop.addEventListener("click", closeSettings);
+      if (el.btnSettingsReset) {
+        el.btnSettingsReset.addEventListener("click", () => {
+          TOGGLE_IDS.forEach((id) => {
+            const node = document.getElementById(id);
+            if (node) node.checked = id !== "togSafeZone";
+          });
+          if (el.settingShopName) el.settingShopName.value = "Choice Bazar";
+          if (el.settingShopTagline) el.settingShopTagline.value = "Main Road • WhatsApp: 9876543210";
+          saveSettings();
+          showToast("Settings reset to default! ⚙️");
+        });
+      }
+
+      // Mode & Studio Tab Switching
+      if (el.btnModeEasy) el.btnModeEasy.addEventListener("click", () => setMode("easy"));
+      if (el.btnModeAuto) el.btnModeAuto.addEventListener("click", () => setMode("auto"));
+      if (el.btnModeManual) el.btnModeManual.addEventListener("click", () => setMode("manual"));
+      if (el.btnAutoToManual) el.btnAutoToManual.addEventListener("click", () => setMode("manual"));
+      if (el.btnBackToAuto) el.btnBackToAuto.addEventListener("click", () => setMode("auto"));
+      document.querySelectorAll(".studio-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchStudioTab(btn.dataset.tab));
+      });
+      if (el.btnNextToScenes) el.btnNextToScenes.addEventListener("click", () => switchStudioTab("tabScenes"));
+      if (el.btnNextToAudio) el.btnNextToAudio.addEventListener("click", () => switchStudioTab("tabAudio"));
+      if (el.btnFinalSubmitReel) el.btnFinalSubmitReel.addEventListener("click", () => triggerFullPreviewWithAudio(false));
+      if (el.btnPreviewMode) el.btnPreviewMode.addEventListener("click", () => triggerFullPreviewWithAudio(false));
+      if (el.btnGenerateScript) el.btnGenerateScript.addEventListener("click", () => generateScriptAndScenes(false));
+      if (el.btnShuffleHook) el.btnShuffleHook.addEventListener("click", () => generateScriptAndScenes(true));
+      if (el.btnGenerateAiImage) el.btnGenerateAiImage.addEventListener("click", () => generateAiProductImage());
+      if (el.btnImproveImageAi) el.btnImproveImageAi.addEventListener("click", improveUploadedPhotoWithAi);
+      if (el.btnSaveProductDetails) el.btnSaveProductDetails.addEventListener("click", () => saveProductDetails(true));
+      function getGeminiImageApiKey() {
+        return (
+          (el.geminiImageApiKey && el.geminiImageApiKey.value.trim()) ||
+          localStorage.getItem(STORAGE_KEY_IMAGE_API) ||
+          (el.geminiApiKey && el.geminiApiKey.value.trim()) ||
+          localStorage.getItem(STORAGE_KEY_API) ||
+          ""
+        ).trim();
+      }
+
+      async function improveUploadedPhotoWithAi() {
+        const sourceScene = scenes.find((s) => s.imgSrc) || scenes[0];
+        if (!sourceScene || !sourceScene.imgSrc) {
+          showToast("Pehle koi product photo upload ya generate karein!", "📸");
+          return;
+        }
+
+        const apiKey = getGeminiImageApiKey();
+        const prod = toUpperSafe(el.productName?.value || el.easyProductName?.value || el.autoProductName?.value) || "PRODUCT";
+
+        if (!apiKey) {
+          // Canvas-based crisp contrast/brightness boost fallback when no API key is configured
+          try {
+            const baseImg = sourceScene.imgObj || new Image();
+            const applyBoost = () => {
+              const c = document.createElement("canvas");
+              c.width = baseImg.naturalWidth || 720;
+              c.height = baseImg.naturalHeight || 960;
+              const cctx = c.getContext("2d");
+              cctx.filter = "contrast(1.12) saturate(1.18) brightness(1.04)";
+              cctx.drawImage(baseImg, 0, 0, c.width, c.height);
+              const boostedUrl = c.toDataURL("image/jpeg", 0.92);
+              const im = new Image();
+              im.onload = () => {
+                sourceScene.mediaType = "image";
+                sourceScene.imgSrc = boostedUrl;
+                sourceScene.imgObj = im;
+                sourceScene.videoSrc = null;
+                sourceScene.videoObj = null;
+                renderScenesEditor();
+                renderUploadedProductThumbnails();
+                saveProductDetails(false);
+                showToast("Photo lighting & contrast enhanced! ✨");
+              };
+              im.src = boostedUrl;
+            };
+            if (baseImg.complete && baseImg.naturalWidth > 0) {
+              applyBoost();
+            } else {
+              baseImg.onload = applyBoost;
+              baseImg.src = sourceScene.imgSrc;
+            }
+          } catch (err) {
+            showToast("Photo boost error: " + err.message, "⚠️");
+          }
+          return;
+        }
+
+        try {
+          showToast("AI examining & enhancing product photo... ✨");
+          const match = String(sourceScene.imgSrc).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+          const parts = [];
+          if (match) {
+            parts.push({
+              inlineData: {
+                mimeType: match[1],
+                data: match[2]
+              }
+            });
+          }
+          parts.push({
+            text: `Examine this ${prod} product photo and enhance it into a clean, high-clarity commercial e-commerce product shot with balanced studio lighting, sharp focus, clean background, and no watermarks.`
+          });
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts }],
+              generationConfig: {
+                responseModalities: ["IMAGE"],
+                imageConfig: { aspectRatio: "9:16" }
+              }
+            })
+          });
+
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            throw new Error(errJson?.error?.message || `HTTP ${res.status}`);
+          }
+
+          const data = await res.json();
+          const imgPart = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+          if (!imgPart) throw new Error("No enhanced image returned");
+
+          const enhancedUrl = `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}`;
+          const im = new Image();
+          im.onload = () => {
+            sourceScene.mediaType = "image";
+            sourceScene.imgSrc = enhancedUrl;
+            sourceScene.imgObj = im;
+            sourceScene.videoSrc = null;
+            sourceScene.videoObj = null;
+            renderScenesEditor();
+            renderUploadedProductThumbnails();
+            saveProductDetails(false);
+            showToast("Uploaded product photo improved with AI! ✨");
+          };
+          im.src = enhancedUrl;
+        } catch (err) {
+          showToast("Photo AI Error: " + err.message, "⚠️");
+        }
+      }
+
       async function generateAiProductImage(customPrompt = "") {
-        const apiKey = (el.geminiApiKey.value || localStorage.getItem(STORAGE_KEY_API) || "").trim();
+        const apiKey = getGeminiImageApiKey();
         if (!apiKey) {
           showToast("Settings ⚙️ mein Gemini API Key dalein!", "🔑");
           return;
@@ -2238,11 +2734,13 @@
 
         try {
           const now = mixer.currentTime;
+          const presetKey = el.bgMusicPreset ? el.bgMusicPreset.value : "reel_punch";
+          const cfg = MUSIC_PRESET_CONFIG[presetKey] || MUSIC_PRESET_CONFIG.reel_punch;
           const osc = mixer.createOscillator();
           const gain = mixer.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(128, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+          osc.type = cfg.type;
+          osc.frequency.setValueAtTime(cfg.freq, now);
+          osc.frequency.exponentialRampToValueAtTime(cfg.endFreq, now + 0.14);
 
           const peak = Math.min(0.45, vol * 0.45);
           gain.gain.setValueAtTime(0.001, now);
@@ -2252,9 +2750,8 @@
           osc.connect(gain);
           gain.connect(mixer.destination);
           if (audioDest) gain.connect(audioDest);
-
           osc.start(now);
-          osc.stop(now + 0.17);
+          osc.stop(now + 0.18);
         } catch (err) {}
       }
 
@@ -2268,9 +2765,11 @@
         } else {
           triggerBeatPulse();
         }
+        const presetKey = el.bgMusicPreset ? el.bgMusicPreset.value : "reel_punch";
+        const cfg = MUSIC_PRESET_CONFIG[presetKey] || MUSIC_PRESET_CONFIG.reel_punch;
         beatTimer = setInterval(() => {
           if (isPlaying) triggerBeatPulse();
-        }, 500);
+        }, cfg.ms);
       }
 
       function stopBeatLoop() {
@@ -2642,12 +3141,19 @@
       function renderReelFrame(now) {
         if (!ctx) return;
         const elapsed = getCurrentElapsedSec(now);
+        const totalReelDur = Math.max(1, getTotalDuration());
+        const loopSec = elapsed % totalReelDur;
         const cat = el.categoryPreset?.value || "electronics";
-        const [bg1, bg2, accent] = CATEGORY_PALETTES[cat] || CATEGORY_PALETTES.electronics;
+        const [bg1, bg2, accent] = activeTemplate
+          ? [activeTemplate.bg1, activeTemplate.bg2, activeTemplate.cta || activeTemplate.accent]
+          : (CATEGORY_PALETTES[cat] || CATEGORY_PALETTES.electronics);
         const { idx, scene, localT } = getActiveSceneAt(elapsed);
 
         if (el.activeSceneBadge) {
           el.activeSceneBadge.textContent = `Scene ${idx + 1}/${Math.max(1, scenes.length)}`;
+        }
+        if (el.reelTimerBadge) {
+          el.reelTimerBadge.textContent = `${loopSec.toFixed(1)}s / ${totalReelDur.toFixed(1)}s`;
         }
 
         // Background Gradient
@@ -2657,358 +3163,645 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, 720, 1280);
 
-        // Scene Media (Video or Image) with Ken Burns Zoom
-        const zoom = 1.02 + 0.06 * Math.min(1, localT / Math.max(1, scene?.duration || 3));
+        // Full-Screen 9:16 Edge-to-Edge Product Visual (Blurred Backdrop + Smart Fit)
+        const mediaSizeMult = parseFloat(el.settingMediaScale?.value || "1") || 1;
+        const borderStyle = el.settingMediaBorderStyle?.value || "rounded_glow";
+        const zoom = (1.0 + 0.045 * Math.min(1, localT / Math.max(1, scene?.duration || 3))) * mediaSizeMult;
+        ctx.save();
         if (scene && scene.mediaType === "video" && scene.videoSrc) {
           if (!scene.videoObj) attachSceneImages([scene]);
           const vid = scene.videoObj;
           if (vid && vid.readyState >= 2) {
             if (isPlaying && vid.paused) vid.play().catch(() => {});
             else if (!isPlaying && !vid.paused) vid.pause();
-            ctx.save();
-            if (scene.filter === "vivid") ctx.filter = "contrast(1.12) saturate(1.22)";
-            else if (scene.filter === "warm") ctx.filter = "sepia(0.18) saturate(1.25)";
             const vw = vid.videoWidth || 720;
             const vh = vid.videoHeight || 1280;
-            const scale = Math.max(620 / vw, 560 / vh) * zoom;
-            const dw = vw * scale;
-            const dh = vh * scale;
-            ctx.drawImage(vid, 360 - dw / 2, 620 - dh / 2, dw, dh);
+            const bgScale = Math.max(720 / vw, 1280 / vh);
+            ctx.save();
+            ctx.filter = "blur(22px) brightness(0.42)";
+            ctx.drawImage(vid, 360 - (vw * bgScale) / 2, 640 - (vh * bgScale) / 2, vw * bgScale, vh * bgScale);
             ctx.restore();
-          }
-        } else if (scene && scene.imgObj) {
-          ctx.save();
-          if (scene.filter === "vivid") ctx.filter = "contrast(1.12) saturate(1.22)";
-          else if (scene.filter === "warm") ctx.filter = "sepia(0.18) saturate(1.25)";
-          const iw = scene.imgObj.width || 720;
-          const ih = scene.imgObj.height || 1280;
-          const scale = Math.max(620 / iw, 560 / ih) * zoom;
-          const dw = iw * scale;
-          const dh = ih * scale;
-          ctx.drawImage(scene.imgObj, 360 - dw / 2, 620 - dh / 2, dw, dh);
-          ctx.restore();
-        } else {
-          ctx.save();
-          ctx.fillStyle = "rgba(255,255,255,0.04)";
-          drawRoundedRect(90, 340, 540, 520, 36);
-          ctx.fill();
-          ctx.fillStyle = "rgba(255,255,255,0.22)";
-          ctx.font = "800 32px Inter, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("UPLOAD OR AI PHOTO", 360, 610);
-          ctx.restore();
-        }
-
-        // Top & Bottom Dark Vignette
-        const topGrad = ctx.createLinearGradient(0, 0, 0, 360);
-        topGrad.addColorStop(0, "rgba(0,0,0,0.78)");
-        topGrad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = topGrad;
-        ctx.fillRect(0, 0, 720, 360);
-
-        const botGrad = ctx.createLinearGradient(0, 820, 0, 1280);
-        botGrad.addColorStop(0, "rgba(0,0,0,0)");
-        botGrad.addColorStop(1, "rgba(0,0,0,0.88)");
-        ctx.fillStyle = botGrad;
-        ctx.fillRect(0, 820, 720, 460);
-
-        if (getToggle("togParticles")) {
-          particles.forEach((p) => {
-            p.y = (p.y - p.speed + 1280) % 1280;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
-            ctx.fill();
-          });
-        }
-
-        // Store Name + Address Header Card (Premium Styled Single Location)
-        if (getToggle("togShopHeader")) {
-          const shop = toUpperSafe(el.settingShopName?.value || "Choice Bazar");
-          const addrLine = getToggle("togStoreAddress") ? (el.settingShopTagline?.value || "").trim() : "";
-          ctx.save();
-          ctx.font = "900 28px Inter, sans-serif";
-          const shopW = ctx.measureText(shop).width;
-          ctx.font = "600 18px Inter, sans-serif";
-          const addrW = addrLine ? ctx.measureText(addrLine).width : 0;
-          const tw = Math.min(650, Math.max(290, Math.max(shopW, addrW) + 84));
-          const cardH = addrLine ? 84 : 56;
-          const cardX = 360 - tw / 2;
-          const cardY = 40;
-
-          // Soft shadow & dark glass pill
-          ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
-          ctx.shadowBlur = 18;
-          ctx.shadowOffsetY = 6;
-          const pillGrad = ctx.createLinearGradient(cardX, cardY, cardX + tw, cardY + cardH);
-          pillGrad.addColorStop(0, "rgba(15, 23, 42, 0.94)");
-          pillGrad.addColorStop(1, "rgba(30, 41, 59, 0.92)");
-          ctx.fillStyle = pillGrad;
-          drawRoundedRect(cardX, cardY, tw, cardH, 28);
-          ctx.fill();
-
-          ctx.shadowColor = "transparent";
-          ctx.strokeStyle = "#facc15";
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-
-          ctx.textAlign = "center";
-          ctx.font = "900 28px Inter, sans-serif";
-          ctx.fillStyle = "#fde047";
-          ctx.fillText(`★ ${shop} ★`, 360, addrLine ? 76 : 77);
-          if (addrLine) {
-            ctx.font = "600 18px Inter, sans-serif";
-            ctx.fillStyle = "#e2e8f0";
-            ctx.fillText(addrLine, 360, 108);
-          }
-          ctx.restore();
-        }
-
-        // Top Hook Headline
-        if (getToggle("togHookOverlay")) {
-          const hook = toTitleCase(el.hookText?.value || "");
-          const lines = wrapText(hook, 620, "900 36px Inter, sans-serif");
-          ctx.save();
-          ctx.font = "900 36px Inter, sans-serif";
-          ctx.textAlign = "center";
-          const hookStartY = getToggle("togShopHeader") ? 172 : 138;
-          lines.slice(0, 2).forEach((ln, i) => {
-            const y = hookStartY + i * 44;
-            ctx.fillStyle = "rgba(0,0,0,0.65)";
-            ctx.fillText(ln, 362, y + 2);
-            ctx.fillStyle = "#fde047";
-            ctx.fillText(ln, 360, y);
-          });
-          ctx.restore();
-        }
-
-        // Animated Bouncing Discount Ribbon Badge
-        const mrp = Number(el.mrpPrice?.value) || 0;
-        const price = Number(el.sellingPrice?.value) || 0;
-        const disc = computeDiscountPercent(mrp, price);
-        if (getToggle("togDiscountRibbon") && disc > 0) {
-          const bounceY = Math.abs(Math.sin(elapsed * 4.5)) * 12;
-          const badgeScale = 0.96 + 0.06 * Math.abs(Math.sin(elapsed * 4.5));
-          ctx.save();
-          ctx.translate(568, 282 - bounceY);
-          ctx.scale(badgeScale, badgeScale);
-          ctx.fillStyle = "#f43f5e";
-          drawRoundedRect(-102, -30, 204, 60, 20);
-          ctx.fill();
-          ctx.strokeStyle = "#fde047";
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "900 25px Inter, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(`🔥 ${disc}% OFF`, 0, 9);
-          ctx.restore();
-        }
-
-        // Scene Overlay Caption with Animation
-        if (getToggle("togSceneOverlay") && scene && scene.overlayText) {
-          ctx.save();
-          const anim = scene.textAnim || "pop";
-          let offsetY = 0;
-          let scaleX = 1;
-          if (anim === "slide") offsetY = (1 - Math.min(1, localT * 3)) * 30;
-          else if (anim === "pop") scaleX = 0.92 + 0.08 * Math.min(1, localT * 4);
-          else if (anim === "pulse") scaleX = 1 + 0.03 * Math.sin(elapsed * Math.PI * 3);
-
-          ctx.translate(360, 895 + offsetY);
-          ctx.scale(scaleX, scaleX);
-          const lines = wrapText(toTitleCase(scene.overlayText), 600, "800 30px Inter, sans-serif");
-          const boxH = lines.length * 38 + 26;
-          ctx.fillStyle = "rgba(10, 15, 28, 0.82)";
-          drawRoundedRect(-320, -boxH / 2, 640, boxH, 20);
-          ctx.fill();
-          ctx.font = "800 30px Inter, sans-serif";
-          ctx.fillStyle = "#ffffff";
-          ctx.textAlign = "center";
-          lines.slice(0, 2).forEach((ln, i) => {
-            ctx.fillText(ln, 0, -boxH / 2 + 34 + i * 38);
-          });
-          ctx.restore();
-        }
-
-        // Product Name (AUTO CAPS) & Brand Name (AUTO CAPS)
-        const prodCaps = toUpperSafe(
-          el.productName?.value ||
-          el.easyProductName?.value ||
-          el.autoProductName?.value ||
-          ""
-        );
-        const brandCaps = toUpperSafe(
-          el.brandName?.value ||
-          el.autoBrandName?.value ||
-          ""
-        );
-        ctx.save();
-        ctx.textAlign = "center";
-        if (prodCaps) {
-          ctx.font = "900 42px Inter, sans-serif";
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(prodCaps, 360, 995);
-        }
-        if (brandCaps) {
-          ctx.font = "800 22px Inter, sans-serif";
-          ctx.fillStyle = "#cbd5e1";
-          ctx.fillText(`(${brandCaps})`, 360, 1028);
-        }
-        ctx.restore();
-
-        // Pricing Row (MRP with Strikethrough Cut Mark & Large Bold Sale Price)
-        ctx.save();
-        ctx.textAlign = "center";
-        const showMrp = getToggle("togMrp") && mrp > 0;
-        const showSale = getToggle("togSellingPrice") && price > 0;
-        if (showMrp && showSale) {
-          const mrpStr = `MRP ₹${mrp}`;
-          const saleStr = `₹${price}`;
-          ctx.font = "700 25px Inter, sans-serif";
-          const mrpWidth = ctx.measureText(mrpStr).width;
-          ctx.font = "900 44px Inter, sans-serif";
-          const saleWidth = ctx.measureText(saleStr).width;
-          const gap = 22;
-          const totalW = mrpWidth + gap + saleWidth;
-          const startX = 360 - totalW / 2;
-
-          ctx.font = "700 25px Inter, sans-serif";
-          ctx.fillStyle = "#94a3b8";
-          ctx.textAlign = "left";
-          ctx.fillText(mrpStr, startX, 1074);
-          ctx.strokeStyle = "#fb7185";
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(startX - 3, 1066);
-          ctx.lineTo(startX + mrpWidth + 3, 1066);
-          ctx.stroke();
-
-          ctx.font = "900 44px Inter, sans-serif";
-          ctx.fillStyle = "#34d399";
-          ctx.fillText(saleStr, startX + mrpWidth + gap, 1078);
-        } else if (showSale) {
-          ctx.font = "900 44px Inter, sans-serif";
-          ctx.fillStyle = "#34d399";
-          ctx.fillText(`₹${price}`, 360, 1078);
-        } else if (showMrp) {
-          ctx.font = "800 28px Inter, sans-serif";
-          ctx.fillStyle = "#cbd5e1";
-          ctx.fillText(`MRP ₹${mrp}`, 360, 1074);
-        }
-        ctx.restore();
-
-        // CapCut-style Live Popping Subtitles
-        if (getToggle("togSubtitles")) {
-          const fullScript = (el.voiceScript?.value || "").trim();
-          if (fullScript) {
-            const words = fullScript.split(/\s+/);
-            const totalDur = Math.max(1, getTotalDuration());
-            const progress = (elapsed % totalDur) / totalDur;
-            const chunkSize = 3;
-            const chunkCount = Math.max(1, Math.ceil(words.length / chunkSize));
-            const activeChunk = Math.min(chunkCount - 1, Math.floor(progress * chunkCount));
-            const chunkText = words.slice(activeChunk * chunkSize, activeChunk * chunkSize + chunkSize).join(" ").toUpperCase();
-            if (chunkText) {
+            if (scene.filter === "vivid") ctx.filter = "contrast(1.1) saturate(1.18)";
+            else if (scene.filter === "warm") ctx.filter = "sepia(0.14) saturate(1.2)";
+            const fitScale = Math.max(720 / vw, 1280 / vh) * zoom;
+            const dw = vw * fitScale;
+            const dh = vh * fitScale;
+            const dx = 360 - dw / 2;
+            const dy = 640 - dh / 2;
+            if (borderStyle !== "full_bleed") {
               ctx.save();
-              ctx.font = "900 28px Inter, sans-serif";
-              const cw = Math.min(620, ctx.measureText(chunkText).width + 38);
-              ctx.fillStyle = "rgba(0,0,0,0.72)";
-              drawRoundedRect(360 - cw / 2, 785, cw, 48, 14);
-              ctx.fill();
-              ctx.fillStyle = "#fde047";
-              ctx.textAlign = "center";
-              ctx.fillText(chunkText, 360, 819);
+              ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+              ctx.shadowBlur = 28;
+              drawRoundedRect(dx, dy, dw, dh, 26);
+              ctx.clip();
+              ctx.drawImage(vid, dx, dy, dw, dh);
               ctx.restore();
+              if (borderStyle === "gold_frame" || borderStyle === "neon_frame" || borderStyle === "rounded_glow") {
+                ctx.save();
+                ctx.strokeStyle = borderStyle === "gold_frame" ? "rgba(250, 204, 21, 0.85)" : borderStyle === "neon_frame" ? accent : "rgba(255, 255, 255, 0.25)";
+                ctx.lineWidth = 3;
+                drawRoundedRect(dx, dy, dw, dh, 26);
+                ctx.stroke();
+                ctx.restore();
+              }
+            } else {
+              ctx.drawImage(vid, dx, dy, dw, dh);
+            }
+          }
+        } else if (scene && scene.imgSrc) {
+          if (!scene.imgObj) attachSceneImages([scene]);
+          const im = scene.imgObj;
+          if (im && im.complete && im.naturalWidth > 0) {
+            const iw = im.naturalWidth || im.width || 720;
+            const ih = im.naturalHeight || im.height || 1280;
+            const bgScale = Math.max(720 / iw, 1280 / ih);
+            ctx.save();
+            ctx.filter = "blur(24px) brightness(0.4)";
+            ctx.drawImage(im, 360 - (iw * bgScale) / 2, 640 - (ih * bgScale) / 2, iw * bgScale, ih * bgScale);
+            ctx.restore();
+            if (scene.filter === "vivid") ctx.filter = "contrast(1.1) saturate(1.18)";
+            else if (scene.filter === "warm") ctx.filter = "sepia(0.14) saturate(1.2)";
+            const safeTop = 295;
+            const safeBottom = 945;
+            const maxW = 660;
+            const maxH = safeBottom - safeTop;
+            const centerY = (safeTop + safeBottom) / 2;
+            const fitScale = Math.min(maxW / iw, maxH / ih) * zoom;
+            const dw = iw * fitScale;
+            const dh = ih * fitScale;
+            const dx = 360 - dw / 2;
+            const dy = centerY - dh / 2;
+            if (borderStyle !== "full_bleed") {
+              ctx.save();
+              ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+              ctx.shadowBlur = 28;
+              drawRoundedRect(dx, dy, dw, dh, 26);
+              ctx.clip();
+              ctx.drawImage(im, dx, dy, dw, dh);
+              ctx.restore();
+              if (borderStyle === "gold_frame" || borderStyle === "neon_frame" || borderStyle === "rounded_glow") {
+                ctx.save();
+                ctx.strokeStyle = borderStyle === "gold_frame" ? "rgba(250, 204, 21, 0.85)" : borderStyle === "neon_frame" ? accent : "rgba(255, 255, 255, 0.25)";
+                ctx.lineWidth = 3;
+                drawRoundedRect(dx, dy, dw, dh, 26);
+                ctx.stroke();
+                ctx.restore();
+              }
+            } else {
+              ctx.drawImage(im, dx, dy, dw, dh);
             }
           }
         }
+        ctx.restore();
 
-        // Instagram Reels Safe Zone Guide Overlay (when toggled ON)
-        if (getToggle("togSafeZone")) {
+        // Top & Bottom Cinematic Vignettes for Crisp Text Readability
+        const topVig = ctx.createLinearGradient(0, 0, 0, 420);
+        topVig.addColorStop(0, "rgba(6, 9, 18, 0.92)");
+        topVig.addColorStop(0.55, "rgba(6, 9, 18, 0.52)");
+        topVig.addColorStop(1, "rgba(6, 9, 18, 0)");
+        ctx.fillStyle = topVig;
+        ctx.fillRect(0, 0, 720, 420);
+
+        const botVig = ctx.createLinearGradient(0, 840, 0, 1280);
+        botVig.addColorStop(0, "rgba(6, 9, 18, 0)");
+        botVig.addColorStop(0.48, "rgba(6, 9, 18, 0.72)");
+        botVig.addColorStop(1, "rgba(6, 9, 18, 0.96)");
+        ctx.fillStyle = botVig;
+        ctx.fillRect(0, 840, 720, 440);
+
+        // Store Header Badge (Switchable Templates)
+        if (getToggle("togShopHeader")) {
+          const shopName = toUpperSafe(el.settingShopName?.value || "CHOICE BAZAR");
+          const tagline = getToggle("togStoreAddress") ? (el.settingShopTagline?.value || "") : "";
+          const hId = activeStoreHeader?.id || "gold_shield";
+
           ctx.save();
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.7)";
-          ctx.lineWidth = 2;
-          ctx.setLineDash([8, 6]);
-          ctx.strokeRect(24, 100, 560, 960);
-          ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
-          ctx.fillRect(600, 520, 110, 520);
-          ctx.fillStyle = "rgba(56, 189, 248, 0.9)";
-          ctx.font = "700 16px Inter, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("IG UI", 655, 780);
+          if (hId === "gold_shield") {
+            // Sweeping Gold Banner Wings + Tapered Shield
+            ctx.strokeStyle = "rgba(250, 204, 21, 0.75)";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, 68);
+            ctx.quadraticCurveTo(95, 118, 165, 102);
+            ctx.moveTo(720, 68);
+            ctx.quadraticCurveTo(625, 118, 555, 102);
+            ctx.stroke();
+
+            ctx.fillStyle = "rgba(10, 14, 24, 0.9)";
+            ctx.strokeStyle = "#facc15";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(100, 38);
+            ctx.lineTo(620, 38);
+            ctx.lineTo(598, 136);
+            ctx.quadraticCurveTo(360, 152, 122, 136);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#fde047";
+            ctx.font = "900 33px Inter, sans-serif";
+            ctx.fillText(`★  ${shopName}  ★`, 360, 86);
+            if (tagline) {
+              ctx.fillStyle = "#e2e8f0";
+              ctx.font = "600 17px Inter, sans-serif";
+              ctx.fillText(tagline.slice(0, 44), 360, 118);
+            }
+          } else if (hId === "royal_ribbon") {
+            ctx.fillStyle = "rgba(12, 18, 32, 0.92)";
+            ctx.strokeStyle = "#e2c07d";
+            ctx.lineWidth = 2.5;
+            drawRoundedRect(108, 42, 504, 92, 16);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#f3d58d";
+            ctx.font = "800 30px Inter, sans-serif";
+            ctx.fillText(`✦ ${shopName} ✦`, 360, 86);
+            if (tagline) {
+              ctx.fillStyle = "#cbd5e1";
+              ctx.font = "600 16px Inter, sans-serif";
+              ctx.fillText(tagline.slice(0, 42), 360, 116);
+            }
+          } else if (hId === "neon_tech") {
+            const nGrad = ctx.createLinearGradient(110, 42, 610, 130);
+            nGrad.addColorStop(0, "#22d3ee");
+            nGrad.addColorStop(1, "#e879f9");
+            ctx.fillStyle = "rgba(7, 11, 22, 0.88)";
+            ctx.strokeStyle = nGrad;
+            ctx.lineWidth = 3;
+            drawRoundedRect(112, 42, 496, 88, 20);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#67e8f9";
+            ctx.font = "900 31px Inter, sans-serif";
+            ctx.fillText(`⚡ ${shopName} ⚡`, 360, 84);
+            if (tagline) {
+              ctx.fillStyle = "#e2e8f0";
+              ctx.font = "600 16px Inter, sans-serif";
+              ctx.fillText(tagline.slice(0, 42), 360, 114);
+            }
+          } else if (hId === "minimal_glass") {
+            ctx.fillStyle = "rgba(15, 23, 42, 0.58)";
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+            ctx.lineWidth = 2;
+            drawRoundedRect(140, 42, 440, 84, 42);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "800 28px Inter, sans-serif";
+            ctx.fillText(shopName, 360, 82);
+            if (tagline) {
+              ctx.fillStyle = "#cbd5e1";
+              ctx.font = "500 15px Inter, sans-serif";
+              ctx.fillText(tagline.slice(0, 42), 360, 110);
+            }
+          } else if (hId === "royal_crest") {
+            ctx.fillStyle = "rgba(18, 12, 28, 0.92)";
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 2.5;
+            drawRoundedRect(104, 40, 512, 92, 22);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#fbbf24";
+            ctx.font = "900 29px Inter, sans-serif";
+            ctx.fillText(`♛  ${shopName}  ♛`, 360, 84);
+            if (tagline) {
+              ctx.fillStyle = "#fde68a";
+              ctx.font = "600 16px Inter, sans-serif";
+              ctx.fillText(tagline.slice(0, 42), 360, 114);
+            }
+          } else if (hId === "kite_fest") {
+            const kGrad = ctx.createLinearGradient(100, 40, 620, 130);
+            kGrad.addColorStop(0, "#f97316");
+            kGrad.addColorStop(0.5, "#facc15");
+            kGrad.addColorStop(1, "#0ea5e9");
+            ctx.fillStyle = "rgba(9, 17, 34, 0.9)";
+            ctx.strokeStyle = kGrad;
+            ctx.lineWidth = 3;
+            drawRoundedRect(104, 40, 512, 92, 20);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#fde047";
+            ctx.font = "900 29px Inter, sans-serif";
+            ctx.fillText(`🪁 ${shopName} 🪁`, 360, 84);
+            if (tagline) {
+              ctx.fillStyle = "#bae6fd";
+              ctx.font = "600 16px Inter, sans-serif";
+              ctx.fillText(tagline.slice(0, 42), 360, 114);
+            }
+          } else if (hId === "tiranga_badge") {
+            ctx.fillStyle = "rgba(8, 14, 28, 0.92)";
+            ctx.strokeStyle = "#fb923c";
+            ctx.lineWidth = 2.5;
+            drawRoundedRect(104, 40, 512, 92, 20);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 29px Inter, sans-serif";
+            ctx.fillText(`🇮🇳 ${shopName} 🇮🇳`, 360, 84);
+            if (tagline) {
+              ctx.fillStyle = "#4ade80";
+              ctx.font = "600 16px Inter, sans-serif";
+              ctx.fillText(tagline.slice(0, 42), 360, 114);
+            }
+          } else if (hId === "vintage_stamp") {
+            ctx.fillStyle = "rgba(24, 18, 12, 0.92)";
+            ctx.strokeStyle = "#eab308";
+            ctx.lineWidth = 2.5;
+            drawRoundedRect(108, 40, 504, 92, 14);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#fde68a";
+            ctx.font = "900 28px Inter, sans-serif";
+            ctx.fillText(`🏷️ ${shopName} 🏷️`, 360, 84);
+            if (tagline) {
+              ctx.fillStyle = "#cbd5e1";
+              ctx.font = "600 16px Inter, sans-serif";
+              ctx.fillText(tagline.slice(0, 42), 360, 114);
+            }
+          } else {
+            ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+            ctx.lineWidth = 2;
+            drawRoundedRect(120, 42, 480, 86, 22);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#fde047";
+            ctx.font = "900 29px Inter, sans-serif";
+            ctx.fillText(`★ ${shopName} ★`, 360, 84);
+            if (tagline) {
+              ctx.fillStyle = "#cbd5e1";
+              ctx.font = "600 16px Inter, sans-serif";
+              ctx.fillText(tagline.slice(0, 42), 360, 114);
+            }
+          }
           ctx.restore();
         }
 
-        // Highlight Pill Badge
-        if (getToggle("togHighlightPill")) {
-          const pill = toTitleCase(el.highlightPill?.value || "");
-          if (pill) {
-            ctx.save();
-            ctx.font = "800 22px Inter, sans-serif";
-            const pw = Math.min(540, ctx.measureText(pill).width + 44);
-            ctx.fillStyle = "rgba(255,255,255,0.14)";
-            drawRoundedRect(360 - pw / 2, 1094, pw, 40, 20);
+        // Festival & Sparkle Overlay Effects (Kites, Gulal, Diyas, Tiranga, Snow, Sparkles)
+        const fxMode = getToggle("togFestivals") ? (activeTemplate?.festFx || "sparks") : "none";
+        ctx.save();
+        if (fxMode === "kites") {
+          const kiteColors = [
+            ["#f97316", "#facc15"],
+            ["#ef4444", "#fde047"],
+            ["#22c55e", "#38bdf8"],
+            ["#e879f9", "#fb923c"]
+          ];
+          for (let k = 0; k < 5; k++) {
+            const sway = Math.sin(elapsed * 2.1 + k * 1.7) * 28;
+            const driftX = ((k * 155 + elapsed * 24 + sway) % 780) - 30;
+            const driftY = 165 + ((k * 130 + Math.cos(elapsed * 1.4 + k) * 32) % 680);
+            const size = 18 + (k % 2) * 5;
+            const [c1, c2] = kiteColors[k % kiteColors.length];
+
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(driftX, driftY + size);
+            ctx.quadraticCurveTo(driftX - 12, driftY + size + 24, driftX + 8, driftY + size + 44);
+            ctx.stroke();
+
+            ctx.fillStyle = c1;
+            ctx.strokeStyle = c2;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(driftX, driftY - size);
+            ctx.lineTo(driftX + size, driftY);
+            ctx.lineTo(driftX, driftY + size);
+            ctx.lineTo(driftX - size, driftY);
+            ctx.closePath();
             ctx.fill();
-            ctx.fillStyle = "#f8fafc";
+            ctx.stroke();
+          }
+        } else if (fxMode === "gulal") {
+          const gulalPalette = ["#f472b6", "#facc15", "#38bdf8", "#4ade80", "#c084fc", "#fb7185"];
+          for (let g = 0; g < 16; g++) {
+            const gx = ((g * 61 + Math.sin(elapsed * 1.8 + g) * 34 + elapsed * 14) % 680) + 20;
+            const gy = 175 + ((g * 79 + Math.cos(elapsed * 1.5 + g) * 28) % 740);
+            const rad = 8 + (g % 4) * 5 + Math.sin(elapsed * 3 + g) * 2;
+            ctx.globalAlpha = 0.24 + 0.16 * Math.abs(Math.sin(elapsed * 2.2 + g));
+            ctx.fillStyle = gulalPalette[g % gulalPalette.length];
+            ctx.beginPath();
+            ctx.arc(gx, gy, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (fxMode === "diyas") {
+          for (let d = 0; d < 6; d++) {
+            const dx = 90 + d * 108;
+            const dy = 918 + Math.sin(elapsed * 2.4 + d) * 6;
+            const flicker = 0.75 + 0.25 * Math.sin(elapsed * 9 + d * 2);
+            // Warm glow halo
+            ctx.globalAlpha = 0.28 * flicker;
+            ctx.fillStyle = "#f59e0b";
+            ctx.beginPath();
+            ctx.arc(dx, dy - 10, 26, 0, Math.PI * 2);
+            ctx.fill();
+            // Flame
+            ctx.globalAlpha = 0.95;
+            ctx.fillStyle = "#fde047";
+            ctx.beginPath();
+            ctx.ellipse(dx, dy - 12, 5, 11 * flicker, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Clay diya bowl
+            ctx.fillStyle = "#b45309";
+            ctx.beginPath();
+            ctx.ellipse(dx, dy, 18, 7, 0, 0, Math.PI);
+            ctx.fill();
+          }
+        } else if (fxMode === "snow") {
+          for (let n = 0; n < 20; n++) {
+            const nx = ((n * 53 + Math.sin(elapsed * 1.6 + n) * 22) % 690) + 15;
+            const ny = 155 + ((n * 67 + elapsed * 38) % 820);
+            ctx.globalAlpha = 0.55;
+            ctx.fillStyle = n % 4 === 0 ? "#fde047" : "#ffffff";
+            ctx.beginPath();
+            ctx.arc(nx, ny, 2.5 + (n % 2) * 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (fxMode === "tiranga") {
+          for (let s = 0; s < 14; s++) {
+            const sx = ((s * 67 + elapsed * 35) % 700) + 10;
+            const sy = 155 + ((s * 83 + Math.sin(elapsed * 2 + s) * 25) % 780);
+            const col = s % 3 === 0 ? "#fb923c" : s % 3 === 1 ? "#ffffff" : "#4ade80";
+            const pulse = 0.45 + 0.55 * Math.abs(Math.sin(elapsed * 3.5 + s));
+            ctx.globalAlpha = pulse;
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (fxMode === "sparks") {
+          for (let p = 0; p < 12; p++) {
+            const px = ((p * 73 + elapsed * 20) % 690) + 15;
+            const py = 160 + ((p * 91 + Math.cos(elapsed * 2.2 + p) * 20) % 760);
+            const alpha = 0.25 + 0.65 * Math.abs(Math.sin(elapsed * 3 + p));
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = accent || "#fde047";
+            ctx.beginPath();
+            ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        // Top AI Hook Headline
+        if (getToggle("togHookOverlay")) {
+          const hook = toUpperSafe(el.hookText?.value || "");
+          if (hook) {
+            ctx.save();
             ctx.textAlign = "center";
-            ctx.fillText(pill, 360, 1121);
+            const hookLines = wrapText(hook, 620, "900 40px Inter, sans-serif").slice(0, 3);
+            hookLines.forEach((ln, i) => {
+              ctx.fillStyle = i === 0 ? "#fde047" : "#ffffff";
+              ctx.font = "900 40px Inter, sans-serif";
+              ctx.shadowColor = "rgba(0,0,0,0.85)";
+              ctx.shadowBlur = 12;
+              ctx.fillText(ln, 360, 212 + i * 48);
+            });
             ctx.restore();
           }
         }
 
-        // Bottom CTA Banner
-        if (getToggle("togCtaBanner")) {
-          const cta = toTitleCase(el.ctaText?.value || "Order Now");
+        // Highlight Pill Badge (above Product Name)
+        if (getToggle("togHighlightPill")) {
+          const pillTxt = toTitleCase(el.highlightPill?.value || "");
+          if (pillTxt) {
+            ctx.save();
+            ctx.font = "700 22px Inter, sans-serif";
+            const pw = Math.min(560, Math.max(220, ctx.measureText(`🔥 ${pillTxt}`).width + 52));
+            ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+            ctx.lineWidth = 1.5;
+            drawRoundedRect(360 - pw / 2, 956, pw, 44, 22);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#f8fafc";
+            ctx.textAlign = "center";
+            ctx.fillText(`🔥 ${pillTxt}`, 360, 986);
+            ctx.restore();
+          }
+        }
+
+        // Product Name (Auto CAPS) above Pricing Row
+        const activeProdTitle = toUpperSafe(
+          el.productName?.value || el.easyProductName?.value || el.autoProductName?.value || ""
+        );
+        if (activeProdTitle) {
           ctx.save();
-          ctx.fillStyle = accent;
-          drawRoundedRect(90, 1158, 540, 66, 22);
-          ctx.fill();
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "900 28px Inter, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText(cta, 360, 1200);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 42px Inter, sans-serif";
+          ctx.shadowColor = "rgba(0,0,0,0.75)";
+          ctx.shadowBlur = 10;
+          ctx.fillText(activeProdTitle.slice(0, 24), 360, 1052);
           ctx.restore();
         }
 
+        // Pricing Row (MRP Strikethrough + Bold Sale Price + Glowing % OFF Badge)
+        const mrp = Number(el.mrpPrice?.value || el.easyMrp?.value || el.autoMrp?.value) || 0;
+        const price = Number(el.sellingPrice?.value || el.easyPrice?.value || el.autoPrice?.value) || 0;
+        const discPct = computeDiscountPercent(mrp, price);
+        const showMrp = getToggle("togMrp") && mrp > 0;
+        const showSale = getToggle("togSellingPrice") && price > 0;
+        const showDisc = getToggle("togDiscountRibbon") && discPct > 0;
+
+        ctx.save();
+        const mrpStr = `MRP ₹${mrp}`;
+        const saleStr = `₹${price}`;
+        const discStr = `🔥 ${discPct}% OFF`;
+
+        ctx.font = "700 26px Inter, sans-serif";
+        const mrpW = showMrp ? ctx.measureText(mrpStr).width : 0;
+        ctx.font = "900 48px Inter, sans-serif";
+        const saleW = showSale ? ctx.measureText(saleStr).width : 0;
+        ctx.font = "800 22px Inter, sans-serif";
+        const discW = showDisc ? Math.max(152, ctx.measureText(discStr).width + 38) : 0;
+
+        const gap = 18;
+        const partsCount = (showMrp ? 1 : 0) + (showSale ? 1 : 0) + (showDisc ? 1 : 0);
+        const totalW = mrpW + saleW + discW + Math.max(0, partsCount - 1) * gap;
+        let curX = 360 - totalW / 2;
+        const priceY = getToggle("togCtaBanner") ? 1126 : 1148;
+
+        ctx.textAlign = "left";
+        if (showMrp) {
+          ctx.font = "700 26px Inter, sans-serif";
+          ctx.fillStyle = "#f87171";
+          ctx.fillText(mrpStr, curX, priceY - 6);
+          ctx.strokeStyle = "#f87171";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(curX - 3, priceY - 14);
+          ctx.lineTo(curX + mrpW + 3, priceY - 14);
+          ctx.stroke();
+          curX += mrpW + gap;
+        }
+        if (showSale) {
+          ctx.font = "900 48px Inter, sans-serif";
+          ctx.fillStyle = "#4ade80";
+          ctx.fillText(saleStr, curX, priceY);
+          curX += saleW + gap;
+        }
+        if (showDisc) {
+          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 2.5;
+          drawRoundedRect(curX, priceY - 40, discW, 48, 12);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = "800 22px Inter, sans-serif";
+          ctx.fillStyle = "#fde047";
+          ctx.textAlign = "center";
+          ctx.fillText(discStr, curX + discW / 2, priceY - 8);
+        }
+        ctx.restore();
+
+        // Bottom CTA / Order Now Banner (Hideable from Settings)
+        if (getToggle("togCtaBanner") && getToggle("togOrderNowBtn")) {
+          const cta = toUpperSafe(el.ctaText?.value || "ORDER NOW");
+          ctx.save();
+          const ctaGrad = ctx.createLinearGradient(110, 1170, 610, 1236);
+          ctaGrad.addColorStop(0, accent);
+          ctaGrad.addColorStop(1, "#0284c7");
+          ctx.fillStyle = ctaGrad;
+          drawRoundedRect(110, 1170, 500, 66, 20);
+          ctx.fill();
+          ctx.font = "900 28px Inter, sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.fillText(`🛒 ${cta}`, 360, 1213);
+          ctx.restore();
+        }
+
+        // Schedule next animation frame
         if (isPlaying) {
           rafId = requestAnimationFrame(renderReelFrame);
         }
       }
 
-      // ============================================================
-      // BOX 12: EVENT LISTENERS (SETTINGS, AUTO, MANUAL & AUDIO)
-      // ============================================================
-      if (el.btnOpenSettings) el.btnOpenSettings.addEventListener("click", openSettings);
-      if (el.btnCloseSettings) el.btnCloseSettings.addEventListener("click", closeSettings);
-      if (el.settingsBackdrop) el.settingsBackdrop.addEventListener("click", closeSettings);
-      if (el.btnSettingsDone) el.btnSettingsDone.addEventListener("click", closeSettings);
-      if (el.btnSettingsReset) {
-        el.btnSettingsReset.addEventListener("click", () => {
-          localStorage.removeItem(STORAGE_KEY_SETTINGS);
-          TOGGLE_IDS.forEach((id) => {
-            const node = document.getElementById(id);
-            if (node) node.checked = true;
-          });
-          if (el.settingShopName) el.settingShopName.value = "Choice Bazar";
-          if (el.settingShopTagline) el.settingShopTagline.value = "Main Road • WhatsApp: 9876543210";
-          applyLayoutToggles();
-          showToast("Settings reset to default!");
-        });
+      async function generateAiBatchPhotos() {
+        const apiKey = getGeminiImageApiKey();
+        if (!apiKey) {
+          showToast("Settings ⚙️ mein Gemini Image API Key dalein!", "🔑");
+          return;
+        }
+        const prod = toUpperSafe(el.productName?.value || el.easyProductName?.value || el.autoProductName?.value) || "PRODUCT";
+        const userPrompt = (el.aiBatchPrompt?.value || "").trim() || `commercial studio shots of ${prod}`;
+        const angles = [
+          `${userPrompt}, hero front studio shot, soft rim lighting`,
+          `${userPrompt}, dramatic dark luxury podium, commercial ad`,
+          `${userPrompt}, clean white & marble minimalist lifestyle shot`,
+          `${userPrompt}, vibrant festive Instagram reel aesthetic`
+        ];
+        if (el.aiBatchResultsGrid) {
+          el.aiBatchResultsGrid.innerHTML = `<span class="text-[11px] text-fuchsia-300">Generating 4 AI variations... please wait ⏳</span>`;
+        }
+        const created = [];
+        for (let i = 0; i < angles.length; i++) {
+          try {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ role: "user", parts: [{ text: angles[i] }] }],
+                generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "9:16" } }
+              })
+            });
+            if (!res.ok) continue;
+            const data = await res.json();
+            const part = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+            if (part) {
+              created.push(`data:${part.inlineData.mimeType};base64,${part.inlineData.data}`);
+            }
+          } catch (e) {}
+        }
+        if (!created.length) {
+          if (el.aiBatchResultsGrid) {
+            el.aiBatchResultsGrid.innerHTML = `<span class="text-[11px] text-rose-300">Quota full ya error — billing-enabled Image API Key check karein.</span>`;
+          }
+          showToast("AI Batch quota limit!", "⚠️");
+          return;
+        }
+        if (el.aiBatchResultsGrid) {
+          el.aiBatchResultsGrid.innerHTML = created.map((url, idx) => `
+            <div class="relative h-20 w-14 overflow-hidden rounded-xl border border-fuchsia-500/40 bg-black">
+              <img src="${url}" class="h-full w-full object-cover" />
+              <button type="button" data-add-ai-src="${escapeAttr(url)}" class="add-ai-batch-btn absolute inset-x-0 bottom-0 bg-fuchsia-600/90 py-0.5 text-[9px] font-black text-white hover:bg-fuchsia-500">+ Add</button>
+            </div>
+          `).join("");
+        }
+        showToast(`${created.length} AI photos ready! '+ Add' dabakar reel mein jodein ✨`);
       }
 
-      document.querySelectorAll(".studio-tab").forEach((btn) => {
-        btn.addEventListener("click", () => switchStudioTab(btn.dataset.tab));
-      });
-
-      if (el.mrpPrice) el.mrpPrice.addEventListener("input", updateDiscountBox);
-      if (el.sellingPrice) el.sellingPrice.addEventListener("input", updateDiscountBox);
-      if (el.manualDuration) {
-        el.manualDuration.addEventListener("change", () => {
-          if (el.easyManualDuration) el.easyManualDuration.value = el.manualDuration.value;
-          generateScriptAndScenes(false);
-          saveProductDetails(false);
-          showToast(`Duration ${el.manualDuration.value}s ke hisaab se script & scenes sync hue! ⏱️`);
+      if (el.easyCameraInput) {
+        el.easyCameraInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, false));
+      }
+      if (el.manualCameraInput) {
+        el.manualCameraInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, false));
+      }
+      if (el.btnGenerateAiBatch) {
+        el.btnGenerateAiBatch.addEventListener("click", generateAiBatchPhotos);
+      }
+      if (el.aiBatchResultsGrid) {
+        el.aiBatchResultsGrid.addEventListener("click", (e) => {
+          const btn = e.target.closest(".add-ai-batch-btn");
+          if (!btn) return;
+          const src = btn.dataset.addAiSrc;
+          if (!src) return;
+          const im = new Image();
+          im.onload = () => {
+            scenes.push({
+              title: `AI Shot ${scenes.length + 1}`,
+              overlayText: toUpperSafe(el.productName?.value || "CHOICE PRODUCT"),
+              duration: 3,
+              filter: "vivid",
+              textAnim: "pop",
+              mediaType: "image",
+              imgSrc: src,
+              imgObj: im,
+              videoSrc: null,
+              videoObj: null
+            });
+            renderScenesEditor();
+            renderUploadedProductThumbnails();
+            saveProductDetails(false);
+            showToast("AI photo reel mein add ho gayi! ✅");
+          };
+          im.src = src;
+        });
+      }
+      if (el.festivalMonthFilter) {
+        el.festivalMonthFilter.addEventListener("change", () => {
+          renderTemplateStrip();
+          const val = el.festivalMonthFilter.value;
+          const label = val === "auto_month"
+            ? `Auto Current Month (${getCurrentMonthCode().toUpperCase()})`
+            : val.toUpperCase();
+          showToast(`Festivals filtered for ${label}! 🎉`);
+        });
+      }
+      if (el.templateStrip) {
+        el.templateStrip.addEventListener("click", (e) => {
+          const btn = e.target.closest(".tpl-chip");
+          if (!btn) return;
+          const found = REEL_TEMPLATES.find((t) => t.id === btn.dataset.tplId);
+          if (!found) return;
+          activeTemplate = found;
+          renderTemplateStrip();
+          showToast(`Template applied: ${found.name} 🎨`);
+        });
+      }
+      if (el.storeHeaderStrip) {
+        el.storeHeaderStrip.addEventListener("click", (e) => {
+          const btn = e.target.closest(".sh-chip");
+          if (!btn) return;
+          const found = STORE_HEADER_TEMPLATES.find((t) => t.id === btn.dataset.shId);
+          if (!found) return;
+          activeStoreHeader = found;
+          renderStoreHeaderStrip();
+          showToast(`Store header: ${found.name} 🏪`);
         });
       }
       if (el.easyManualDuration) {
@@ -3025,6 +3818,41 @@
       TOGGLE_IDS.forEach((id) => {
         const node = document.getElementById(id);
         if (node) node.addEventListener("change", saveSettings);
+      });
+      if (el.settingPreviewSize) {
+        el.settingPreviewSize.addEventListener("change", () => {
+          applyPreviewSize(el.settingPreviewSize.value);
+          saveSettings();
+          showToast(`Preview size: ${el.settingPreviewSize.options[el.settingPreviewSize.selectedIndex].text} 📱`);
+        });
+      }
+      if (el.settingMediaScale) {
+        el.settingMediaScale.addEventListener("change", () => {
+          saveSettings();
+          showToast(`Image size: ${el.settingMediaScale.options[el.settingMediaScale.selectedIndex].text} 🖼️`);
+        });
+      }
+      if (el.settingMediaBorderStyle) {
+        el.settingMediaBorderStyle.addEventListener("change", () => {
+          saveSettings();
+          showToast(`Border style: ${el.settingMediaBorderStyle.options[el.settingMediaBorderStyle.selectedIndex].text} ✨`);
+        });
+      }
+
+      // Live Preview buttons inside Settings -> Reel Layout On / Off
+      document.querySelectorAll(".layout-preview-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetTogId = btn.dataset.layoutPreview;
+          const checkbox = targetTogId ? document.getElementById(targetTogId) : null;
+          if (checkbox) {
+            checkbox.checked = true;
+          }
+          saveSettings();
+          setPlaybackState(true, false);
+          cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(renderReelFrame);
+          showToast("Live preview updated! ▶");
+        });
       });
 
       // Pro keyboard shortcuts: Space = Play/Pause, Ctrl/Cmd+S = Save
@@ -3076,163 +3904,54 @@
           }
         });
       }
-      if (el.btnInventoryClear) {
-        el.btnInventoryClear.addEventListener("click", () => {
-          if (el.inventorySearchInput) el.inventorySearchInput.value = "";
-          if (el.inventorySuggestions) el.inventorySuggestions.classList.add("hidden");
-        });
-      }
       if (el.inventorySuggestions) {
         el.inventorySuggestions.addEventListener("click", (e) => {
           const btn = e.target.closest(".inv-pick-btn");
           if (!btn) return;
           const idx = Number(btn.dataset.invIdx);
-          if (inventoryItems[idx]) applyInventoryItem(inventoryItems[idx]);
-        });
-      }
-
-      if (el.btnAddScene) {
-        el.btnAddScene.addEventListener("click", () => {
-          const prod = toUpperSafe(el.productName?.value) || "CHOICE PRODUCT";
-          const lastMedia = scenes.find((s) => s.imgSrc || s.videoSrc);
-          scenes.push({
-            title: `Scene ${scenes.length + 1}`,
-            overlayText: `${prod} — Highlight`,
-            duration: 3,
-            filter: "vivid",
-            textAnim: "pop",
-            mediaType: lastMedia?.mediaType || "image",
-            imgSrc: lastMedia?.imgSrc || null,
-            videoSrc: lastMedia?.videoSrc || null,
-            imgObj: lastMedia?.imgObj || null,
-            videoObj: lastMedia?.videoObj || null
-          });
-          renderScenesEditor();
-          saveProductDetails(false);
-          showToast("New scene added! +");
-        });
-      }
-
-      if (el.btnClearAllMedia) {
-        el.btnClearAllMedia.addEventListener("click", () => {
-          scenes.forEach((sc) => {
-            sc.imgSrc = null;
-            sc.videoSrc = null;
-            sc.imgObj = null;
-            sc.videoObj = null;
-            sc.mediaType = "image";
-          });
-          renderUploadedProductThumbnails();
-          renderScenesEditor();
-          saveProductDetails(false);
-          showToast("Saari uploaded media clear ho gayi! 🧹");
-        });
-      }
-
-      if (el.btnAutoSyncScenesToVoice) {
-        el.btnAutoSyncScenesToVoice.addEventListener("click", () => {
-          const script = (el.voiceScript?.value || "").trim();
-          if (!script) {
-            showToast("Pehle Audio tab mein Voiceover Script likhein ya generate karein!", "🎙️");
-            return;
+          if (!Number.isNaN(idx) && inventoryItems[idx]) {
+            applyInventoryItem(inventoryItems[idx]);
           }
-
-          // Split script into natural voiceover sentences/clauses
-          const parts = script
-            .split(/(?<=[.!?।])\s+|\s*[—–]\s*/)
-            .map((p) => p.trim())
-            .filter((p) => p.length > 2);
-
-          if (!parts.length) {
-            showToast("Script se scenes nahi ban paaye!", "⚠️");
-            return;
-          }
-
-          const existingMedia = scenes
-            .map((s) => ({
-              mediaType: s.mediaType || (s.videoSrc ? "video" : "image"),
-              imgSrc: s.imgSrc || null,
-              videoSrc: s.videoSrc || null
-            }))
-            .filter((m) => m.imgSrc || m.videoSrc);
-
-          const totalWords = parts.reduce((sum, p) => sum + p.split(/\s+/).filter(Boolean).length, 0) || 1;
-          const targetTotalSec = Math.max(9, Math.min(60, Number(el.manualDuration?.value) || Math.round(totalWords / 2.6)));
-
-          scenes = parts.map((chunk, idx) => {
-            const wordsInChunk = chunk.split(/\s+/).filter(Boolean).length || 1;
-            const estDur = Math.max(1.8, Number(((wordsInChunk / totalWords) * targetTotalSec).toFixed(1)));
-            const media = existingMedia.length ? existingMedia[idx % existingMedia.length] : null;
-            const shortCaption = chunk.split(/\s+/).slice(0, 7).join(" ");
-            return {
-              title: `VO Scene ${idx + 1}`,
-              overlayText: shortCaption,
-              duration: estDur,
-              filter: idx % 2 === 0 ? "vivid" : "warm",
-              textAnim: idx % 3 === 0 ? "pop" : idx % 3 === 1 ? "slide" : "pulse",
-              mediaType: media?.mediaType || "image",
-              imgSrc: media?.imgSrc || null,
-              videoSrc: media?.videoSrc || null,
-              imgObj: null,
-              videoObj: null
-            };
-          });
-
-          attachSceneMedia(scenes);
-          renderScenesEditor();
-          renderUploadedProductThumbnails();
-          saveProductDetails(false);
-          setPlaybackState(true, true);
-          showToast(`${scenes.length} scenes voiceover script ke hisaab se auto-sync ho gaye! 🎙️✨`);
         });
       }
-
-      if (el.bgMusicInput) {
-        el.bgMusicInput.addEventListener("change", (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          if (customBgUrl) URL.revokeObjectURL(customBgUrl);
-          customBgUrl = URL.createObjectURL(file);
-          customBgAudio = new Audio(customBgUrl);
-          customBgAudio.loop = true;
-          attachAudioToMixer(customBgAudio);
-          updateCustomBgVolume();
-          if (el.bgMusicName) el.bgMusicName.textContent = `Custom: ${file.name}`;
-          if (el.btnClearBgMusic) el.btnClearBgMusic.classList.remove("hidden");
-          if (isPlaying && el.togBgBeat?.checked) customBgAudio.play().catch(() => {});
-          showToast("Custom background music loaded! 🎵");
+      if (el.barcodeInput) {
+        const matchExactBarcode = (val, showMissToast = false) => {
+          const code = normalizeBarcode(val);
+          if (!code) return;
+          const exact = findByBarcode(code);
+          if (exact) {
+            applyInventoryItem(exact);
+            if (el.barcodeInput) el.barcodeInput.value = exact.barcode || val;
+          } else if (showMissToast) {
+            showToast(`Barcode "${val}" inventory mein nahi mila.`, "⚠️");
+          }
+        };
+        el.barcodeInput.addEventListener("input", (e) => matchExactBarcode(e.target.value, false));
+        el.barcodeInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            matchExactBarcode(el.barcodeInput.value, true);
+          }
         });
       }
-      if (el.btnClearBgMusic) {
-        el.btnClearBgMusic.addEventListener("click", () => {
-          if (customBgAudio) {
-            customBgAudio.pause();
-            customBgAudio = null;
-          }
-          if (customBgUrl) {
-            URL.revokeObjectURL(customBgUrl);
-            customBgUrl = "";
-          }
-          if (el.bgMusicInput) el.bgMusicInput.value = "";
-          if (el.bgMusicName) el.bgMusicName.textContent = "Built-in synth beat active";
-          el.btnClearBgMusic.classList.add("hidden");
-          showToast("Reverted to built-in beat");
+      if (el.btnInventoryClear) {
+        el.btnInventoryClear.addEventListener("click", () => {
+          if (el.barcodeInput) el.barcodeInput.value = "";
+          if (el.inventorySearchInput) el.inventorySearchInput.value = "";
+          if (el.inventorySuggestions) el.inventorySuggestions.classList.add("hidden");
         });
       }
-
-      if (el.btnModeAuto) el.btnModeAuto.addEventListener("click", () => setMode("auto"));
-      if (el.btnModeManual) el.btnModeManual.addEventListener("click", () => setMode("manual"));
-      if (el.btnModeEasy) el.btnModeEasy.addEventListener("click", () => setMode("easy"));
-      if (el.btnEasyToManual) el.btnEasyToManual.addEventListener("click", () => setMode("manual"));
-      if (el.btnAutoToManual) el.btnAutoToManual.addEventListener("click", () => setMode("manual"));
-      if (el.btnBackToAuto) el.btnBackToAuto.addEventListener("click", () => setMode("auto"));
-
-      // Easy Mode two-way sync with main (hidden) fields
-      if (el.easyProductName) {
-        el.easyProductName.addEventListener("input", () => {
-          const v = toUpperSafe(el.easyProductName.value);
-          el.easyProductName.value = v;
-          if (el.productName) el.productName.value = v;
+      if (el.btnScanBarcode) {
+        el.btnScanBarcode.addEventListener("click", startBarcodeScanner);
+      }
+      if (el.btnCloseBarcodeScanner) {
+        el.btnCloseBarcodeScanner.addEventListener("click", stopBarcodeScanner);
+      }
+      if (el.productName) {
+        el.productName.addEventListener("input", () => {
+          const v = toUpperSafe(el.productName.value);
+          el.productName.value = v;
+          if (el.easyProductName) el.easyProductName.value = v;
           if (el.autoProductName) el.autoProductName.value = v;
         });
       }
@@ -3260,6 +3979,9 @@
       }
       if (el.researchMediaInput) {
         el.researchMediaInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, false));
+      }
+      if (el.researchCameraInput) {
+        el.researchCameraInput.addEventListener("change", (e) => handleFilesToScenes(e.target.files, false));
       }
       if (el.btnEasyGenerate) {
         el.btnEasyGenerate.addEventListener("click", async () => {
@@ -3466,10 +4188,12 @@
               { mime: "video/webm;codecs=vp8,opus", ext: "webm" },
               { mime: "video/webm", ext: "webm" }
             ];
-            const chosen = preferredFormats.find((f) => typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(f.mime))
-              || { mime: "video/webm", ext: "webm" };
-
-            const recorder = new MediaRecorder(combinedStream, { mimeType: chosen.mime });
+            const chosen = preferredFormats.find((f) => MediaRecorder.isTypeSupported(f.mime)) || { mime: "video/webm", ext: "webm" };
+            const recorder = new MediaRecorder(combinedStream, {
+              mimeType: chosen.mime,
+              videoBitsPerSecond: 8000000,
+              audioBitsPerSecond: 128000
+            });
             const chunks = [];
 
             recorder.ondataavailable = (e) => {
@@ -3522,7 +4246,8 @@
               recordSec = Math.min(60, Math.max(recordSec, Math.ceil(voiceAudio.duration)));
             }
 
-            recorder.start(250);
+            // Use single contiguous recording chunk on mobile so gallery players see full duration
+            recorder.start();
             el.exportStatus.textContent = `Recording ${recordSec}s (.${chosen.ext}) — complete hone par auto-download hoga 🎬`;
             el.exportStatus.classList.remove("hidden");
             if (el.exportProgressWrap) el.exportProgressWrap.classList.remove("hidden");
@@ -3539,7 +4264,12 @@
             }, 250);
 
             setTimeout(() => {
-              if (recorder.state !== "inactive") recorder.stop();
+              if (recorder.state !== "inactive") {
+                try {
+                  if (typeof recorder.requestData === "function") recorder.requestData();
+                } catch (e) {}
+                recorder.stop();
+              }
             }, recordSec * 1000);
           } catch (err) {
             if (el.btnExportVideo) {
@@ -3558,6 +4288,8 @@
         loadSettings();
         loadInventory();
         loadProductDetails();
+        renderTemplateStrip();
+        renderStoreHeaderStrip();
         setMode("manual");
         setPlaybackState(true, true);
         rafId = requestAnimationFrame(renderReelFrame);
