@@ -164,13 +164,6 @@
         </div>
         <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
           <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
-            <span class="text-xs font-bold text-slate-200">🗂️ Show Category Preset in Editor</span>
-            <input id="togCategoryField" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
-          </label>
-          <button type="button" data-layout-preview="togCategoryField" class="layout-preview-btn rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-extrabold text-rose-300 hover:bg-rose-500 hover:text-white">▶ Preview</button>
-        </div>
-        <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#111520] p-3">
-          <label class="flex flex-1 cursor-pointer items-center justify-between pr-2">
             <span class="text-xs font-bold text-slate-200">🎀 Discount / Savings Ribbon Badge</span>
             <input id="togDiscountRibbon" type="checkbox" checked class="h-4 w-4 accent-rose-500" />
           </label>
@@ -416,27 +409,6 @@
 
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label for="autoProductName" class="mb-1 block text-xs font-bold text-slate-300">Product Name (Auto CAPS)</label>
-            <input id="autoProductName" type="text" value="AIRBUDZ PRO ANC" placeholder="e.g., AirBudz Pro ANC" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-rose-500" />
-          </div>
-          <div>
-            <label for="autoBrandName" class="mb-1 block text-xs font-bold text-slate-300">Brand Name (Auto CAPS)</label>
-            <input id="autoBrandName" type="text" value="CHOICE SOUND" placeholder="e.g., Choice Sound" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2.5 text-sm font-bold text-white outline-none focus:border-rose-500" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div>
-            <label for="autoCategory" class="mb-1 block text-xs font-bold text-slate-300">Category</label>
-            <select id="autoCategory" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2.5 text-xs font-semibold text-white outline-none focus:border-rose-500">
-              <option value="electronics">🎧 Electronics &amp; Gadgets</option>
-              <option value="fashion">👗 Fashion &amp; Apparels</option>
-              <option value="beauty">✨ Beauty &amp; Skincare</option>
-              <option value="home">🏠 Home &amp; Kitchen</option>
-              <option value="footwear">👟 Footwear &amp; Lifestyle</option>
-            </select>
-          </div>
-          <div>
             <label for="autoMrp" class="mb-1 block text-xs font-bold text-slate-300">MRP (₹)</label>
             <input id="autoMrp" type="number" value="2499" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2.5 text-xs font-bold text-white outline-none focus:border-rose-500" />
           </div>
@@ -569,13 +541,7 @@
             <div id="researchMediaPreviewGrid" class="flex flex-wrap gap-2 pt-1"></div>
           </div>
 
-          <div id="categoryFieldWrap" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
-            <div>
-              <label for="categoryPreset" class="mb-1 block text-xs font-bold text-slate-300">Category Preset</label>
-              <select id="categoryPreset" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-rose-500">
-                <option value="electronics">🎧 Electronics</option>
-                <option value="fashion">👗 Fashion</option>
-          <div id="categoryFieldWrap" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div class="sm:col-span-3">
               <label for="productName" class="mb-1 block text-xs font-bold text-slate-300">Product Name (Auto CAPS)</label>
               <input id="productName" type="text" value="AIRBUDZ PRO ANC" placeholder="e.g., AirBudz Pro ANC" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-bold text-white outline-none focus:border-rose-500" />
@@ -1095,7 +1061,7 @@
       };
 
       const TOGGLE_IDS = [
-        "togShopHeader", "togStoreAddress", "togCategoryField",
+        "togShopHeader", "togStoreAddress",
         "togDiscountRibbon", "togMrp", "togSellingPrice",
         "togHighlightPill", "togHookOverlay", "togCtaBanner", "togOrderNowBtn", "togParticles", "togBeatRing",
         "togSubtitles", "togSceneOverlay", "togSafeZone", "togFestivals"
@@ -2171,15 +2137,15 @@
         const targetSec = Math.max(9, Math.min(60, Number(el.manualDuration?.value) || 15));
         if (el.manualDuration) el.manualDuration.value = String(targetSec);
         if (el.easyManualDuration) el.easyManualDuration.value = String(targetSec);
-        const feats = (el.keyFeatures.value || "best quality, fast delivery, value deal")
+        const feats = (el.keyFeatures?.value || "best quality, fast delivery, value deal")
           .split(",")
           .map((f) => f.trim())
           .filter(Boolean);
-        const pill = toTitleCase(el.highlightPill.value || "Special Offer");
-        const cta = toTitleCase(el.ctaText.value || "Order Now");
+        const pill = toTitleCase(el.highlightPill?.value || "Special Offer");
+        const cta = toTitleCase(el.ctaText?.value || "Order Now");
         const shop = el.settingShopName?.value || "Choice Bazar";
 
-        if (shuffleHook) {
+        if (shuffleHook && el.hookText) {
           currentHookIdx = (currentHookIdx + 1) % HOOK_STYLES.length;
           el.hookText.value = HOOK_STYLES[currentHookIdx];
         }
@@ -2197,96 +2163,24 @@
         renderScenesEditor();
         renderUploadedProductThumbnails();
 
+        const hook = el.hookText?.value || HOOK_STYLES[0];
         const f1 = toTitleCase(feats[0] || "premium build");
         const f2 = toTitleCase(feats[1] || "smooth performance");
         const f3 = toTitleCase(feats[2] || "long-lasting value");
         const offerLine = price > 0 ? `Sirf ₹${price} mein${disc > 0 ? ` (${disc}% off!)` : ""}` : "Aaj hi special offer chal raha hai!";
 
-        if (targetSec >= 25) {
-          el.voiceScript.value = `${el.hookText.value}! Aaj main aapko dikha raha hoon ${fullProd} — jo ${targetSec} seconds mein aapki soch badal dega. Sabse pehle iska ${f1} aur ${pill} dekhne layak hai. Rozmarra ke use mein iska ${f2} aur ${f3} kaam ko super easy bana deta hai. ${offerLine} — itni badi bachat roz-roz nahi milti! Der mat kijiye, abhi ${cta} ${shop} se aur apna order pakka kijiye!`;
-        } else if (targetSec >= 15) {
-          el.voiceScript.value = `${el.hookText.value}! ${fullProd} mein aapko milta hai ${f1}, ${f2}, aur ${pill}. ${offerLine} Abhi ${cta} ${shop} se!`;
-        } else {
-          el.voiceScript.value = `${el.hookText.value}! ${fullProd} — ${f1} aur ${pill}. ${offerLine} ${cta} ${shop} se!`;
+        if (el.voiceScript) {
+          if (targetSec >= 25) {
+            el.voiceScript.value = `${hook}! Aaj main aapko dikha raha hoon ${fullProd} — jo aapki soch badal dega. Sabse pehle iska ${f1} aur ${pill} dekhne layak hai. Rozmarra ke use mein iska ${f2} aur ${f3} kaam ko super easy bana deta hai. ${offerLine} — itni badi bachat roz-roz nahi milti! Der mat kijiye, abhi ${cta} ${shop} se aur apna order pakka kijiye!`;
+          } else if (targetSec >= 15) {
+            el.voiceScript.value = `${hook}! ${fullProd} mein aapko milta hai ${f1}, ${f2}, aur ${pill}. ${offerLine} Abhi ${cta} ${shop} se!`;
+          } else {
+            el.voiceScript.value = `${hook}! ${fullProd} — ${f1} aur ${pill}. ${offerLine} ${cta} ${shop} se!`;
+          }
         }
 
-        el.socialCaption.value = `🔥 ${fullProd} — ${el.hookText.value}\n✅ Highlights: ${feats.map(toTitleCase).join(" • ")}\n💰 Price: ₹${price}${mrp > price ? ` (MRP ₹${mrp} • ${disc}% OFF)` : ""}\n⏱️ Reel Length: ${targetSec}s\n👉 ${cta} at ${shop}!\n#ChoiceEditor #ReelDeal #TrendingOffers`;
-      }
-
-      async function researchAndAutoFillProduct() {
-        const desc = (el.productDescriptionInput?.value || el.easyDescribeInput?.value || "").trim();
-        if (!desc) {
-          showToast("Pehle Describe Product box mein details likhein!", "📝");
-          return;
-        }
-        const apiKey = ((el.geminiApiKey && el.geminiApiKey.value) || localStorage.getItem(STORAGE_KEY_API) || "").trim();
-
-        if (!apiKey) {
-          const words = desc.replace(/[^\w\s]/g, " ").split(/\s+/).filter(Boolean);
-          const guessName = toUpperSafe(words.slice(0, 3).join(" ")) || "SMART PRODUCT";
-          if (el.productName) el.productName.value = guessName;
-          if (el.easyProductName) el.easyProductName.value = guessName;
-          if (el.autoProductName) el.autoProductName.value = guessName;
-          const parts = desc.split(/,|•|\n/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
-          if (parts.length && el.keyFeatures) el.keyFeatures.value = parts.join(", ");
-          updateDiscountBox();
-          generateScriptAndScenes(false);
-          saveProductDetails(true);
-          showToast("Basic auto-fill complete! (Full AI research ke liye API key add karein)", "🔎");
-          return;
-        }
-
-        try {
-          showToast("AI researching product & auto-filling fields... 🔎");
-          const prompt = `Analyze this product description: "${desc}". Return ONLY valid JSON (no markdown) with keys: "productName" (short 2-4 words), "brandName" (brand if mentioned or empty string), "category" (one of: electronics, fashion, beauty, home, footwear), "hookText" (catchy scroll-stopping reel hook headline under 8 words), "highlightPill" (short 2-4 word badge), "keyFeatures" (comma-separated 3-4 short highlights), "imagePrompt" (studio product shot description).`;
-
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ role: "user", parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          });
-          if (!res.ok) {
-            const errJson = await res.json().catch(() => ({}));
-            throw new Error(errJson?.error?.message || `HTTP ${res.status}`);
-          }
-          const data = await res.json();
-          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-          const info = JSON.parse(rawText);
-
-          if (info.productName) {
-            const upperName = toUpperSafe(info.productName);
-            if (el.productName) el.productName.value = upperName;
-            if (el.easyProductName) el.easyProductName.value = upperName;
-            if (el.autoProductName) el.autoProductName.value = upperName;
-          }
-          if (info.brandName) {
-            const upperBrand = toUpperSafe(info.brandName);
-            if (el.brandName) el.brandName.value = upperBrand;
-            if (el.autoBrandName) el.autoBrandName.value = upperBrand;
-          }
-          if (info.category && CATEGORY_PALETTES[info.category]) {
-            if (el.categoryPreset) el.categoryPreset.value = info.category;
-            if (el.autoCategory) el.autoCategory.value = info.category;
-          }
-          if (info.hookText && el.hookText) {
-            el.hookText.value = toTitleCase(info.hookText);
-          }
-          if (info.highlightPill && el.highlightPill) el.highlightPill.value = toTitleCase(info.highlightPill);
-          if (info.keyFeatures && el.keyFeatures) el.keyFeatures.value = info.keyFeatures;
-
-          updateDiscountBox();
-          generateScriptAndScenes(false);
-          saveProductDetails(false);
-
-          if (info.imagePrompt) {
-            await generateAiProductImage(info.imagePrompt);
-          }
-          showToast("AI Research & Auto-Fill complete! ✅");
-        } catch (err) {
-          showToast("Research Error: " + err.message, "⚠️");
+        if (el.socialCaption) {
+          el.socialCaption.value = `🔥 ${fullProd} — ${hook}\n✅ Highlights: ${feats.map(toTitleCase).join(" • ")}\n💰 Price: ₹${price}${mrp > price ? ` (MRP ₹${mrp} • ${disc}% OFF)` : ""}\n⏱️ Reel Length: ${targetSec}s\n👉 ${cta} at ${shop}!\n#ChoiceEditor #ReelDeal #TrendingOffers`;
         }
       }
 
@@ -2707,6 +2601,21 @@
 
       // ============================================================
       // BOX 10: WEB AUDIO MIXER, BEAT SYNTH & AI VOICEOVER (TTS)
+      const MUSIC_PRESET_CONFIG = {
+        reel_punch:      { type: "triangle", freq: 110, endFreq: 42, ms: 460 },
+        lofi_chill:      { type: "sine",     freq: 82,  endFreq: 48, ms: 680 },
+        festive_dhol:    { type: "sawtooth", freq: 135, endFreq: 55, ms: 420 },
+        luxury_pulse:    { type: "sine",     freq: 92,  endFreq: 38, ms: 620 },
+        deep_bass:       { type: "triangle", freq: 72,  endFreq: 30, ms: 520 },
+        upbeat_pop:      { type: "triangle", freq: 124, endFreq: 52, ms: 440 },
+        soft_acoustic:   { type: "sine",     freq: 98,  endFreq: 60, ms: 700 },
+        cyber_synth:     { type: "square",   freq: 128, endFreq: 46, ms: 400 },
+        desi_bounce:     { type: "sawtooth", freq: 140, endFreq: 50, ms: 430 },
+        minimal_tick:    { type: "sine",     freq: 180, endFreq: 90, ms: 550 },
+        morning_fresh:   { type: "sine",     freq: 115, endFreq: 68, ms: 640 },
+        dramatic_reveal: { type: "triangle", freq: 68,  endFreq: 26, ms: 750 }
+      };
+
       function getEffectiveBeatVolume() {
         const base = el.beatVolume ? Number(el.beatVolume.value) / 100 : 0.25;
         if (el.togAutoDuck && el.togAutoDuck.checked && isVoiceSpeakingNow) {
@@ -3405,36 +3314,40 @@
               ctx.font = "600 16px Inter, sans-serif";
               ctx.fillText(tagline.slice(0, 42), 360, 114);
             }
-          } else if (hId === "vintage_stamp") {
-            ctx.fillStyle = "rgba(24, 18, 12, 0.92)";
-            ctx.strokeStyle = "#eab308";
-            ctx.lineWidth = 2.5;
-            drawRoundedRect(108, 40, 504, 92, 14);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = "#fde68a";
-            ctx.font = "900 28px Inter, sans-serif";
-            ctx.fillText(`🏷️ ${shopName} 🏷️`, 360, 84);
-            if (tagline) {
-              ctx.fillStyle = "#cbd5e1";
-              ctx.font = "600 16px Inter, sans-serif";
-              ctx.fillText(tagline.slice(0, 42), 360, 114);
-            }
+          }
+          ctx.restore();
+        }
+
+        // Product Name (Auto CAPS + Auto Font Size / Wrap so full name always fits)
+        const activeProdTitle = toUpperSafe(
+          el.productName?.value || el.easyProductName?.value || el.autoProductName?.value || ""
+        );
+        if (activeProdTitle) {
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#ffffff";
+          ctx.shadowColor = "rgba(0,0,0,0.75)";
+          ctx.shadowBlur = 10;
+
+          const maxTitleW = 640;
+          let fontSize = 42;
+          ctx.font = `900 ${fontSize}px Inter, sans-serif`;
+          while (fontSize > 26 && ctx.measureText(activeProdTitle).width > maxTitleW) {
+            fontSize -= 2;
+            ctx.font = `900 ${fontSize}px Inter, sans-serif`;
+          }
+
+          if (ctx.measureText(activeProdTitle).width <= maxTitleW) {
+            ctx.fillText(activeProdTitle, 360, 1052);
           } else {
-            ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
-            ctx.lineWidth = 2;
-            drawRoundedRect(120, 42, 480, 86, 22);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = "#fde047";
-            ctx.font = "900 29px Inter, sans-serif";
-            ctx.fillText(`★ ${shopName} ★`, 360, 84);
-            if (tagline) {
-              ctx.fillStyle = "#cbd5e1";
-              ctx.font = "600 16px Inter, sans-serif";
-              ctx.fillText(tagline.slice(0, 42), 360, 114);
-            }
+            fontSize = Math.min(fontSize, 32);
+            const titleLines = wrapText(activeProdTitle, maxTitleW, `900 ${fontSize}px Inter, sans-serif`).slice(0, 2);
+            const lineHeight = fontSize + 6;
+            const startY = titleLines.length === 2 ? 1052 - lineHeight + 12 : 1052;
+            ctx.font = `900 ${fontSize}px Inter, sans-serif`;
+            titleLines.forEach((ln, idxLine) => {
+              ctx.fillText(ln, 360, startY + idxLine * lineHeight);
+            });
           }
           ctx.restore();
         }
@@ -3582,21 +3495,6 @@
             ctx.fillText(`🔥 ${pillTxt}`, 360, 986);
             ctx.restore();
           }
-        }
-
-        // Product Name (Auto CAPS) above Pricing Row
-        const activeProdTitle = toUpperSafe(
-          el.productName?.value || el.easyProductName?.value || el.autoProductName?.value || ""
-        );
-        if (activeProdTitle) {
-          ctx.save();
-          ctx.textAlign = "center";
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "900 42px Inter, sans-serif";
-          ctx.shadowColor = "rgba(0,0,0,0.75)";
-          ctx.shadowBlur = 10;
-          ctx.fillText(activeProdTitle.slice(0, 24), 360, 1052);
-          ctx.restore();
         }
 
         // Pricing Row (MRP Strikethrough + Bold Sale Price + Glowing % OFF Badge)
@@ -3811,6 +3709,72 @@
           saveProductDetails(false);
           showToast(`Duration ${el.easyManualDuration.value}s ke hisaab se script & scenes sync hue! ⏱️`);
         });
+      }
+      async function researchAndAutoFillProduct() {
+        const desc = (el.productDescriptionInput?.value || el.easyDescribeInput?.value || "").trim();
+        if (!desc) {
+          showToast("Pehle Describe Product box mein details likhein!", "📝");
+          return;
+        }
+        const apiKey = (
+          (el.geminiApiKey && el.geminiApiKey.value.trim()) ||
+          localStorage.getItem(STORAGE_KEY_API) ||
+          ""
+        ).trim();
+
+        if (!apiKey) {
+          const words = desc.replace(/[^\w\s]/g, " ").split(/\s+/).filter(Boolean);
+          const guessName = toUpperSafe(words.slice(0, 3).join(" ")) || "SMART PRODUCT";
+          if (el.productName) el.productName.value = guessName;
+          if (el.easyProductName) el.easyProductName.value = guessName;
+          if (el.autoProductName) el.autoProductName.value = guessName;
+          const parts = desc.split(/,|•|\n/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
+          if (parts.length && el.keyFeatures) el.keyFeatures.value = parts.join(", ");
+          updateDiscountBox();
+          generateScriptAndScenes(false);
+          saveProductDetails(false);
+          showToast("Details auto-filled from description! ✨");
+          return;
+        }
+
+        try {
+          showToast("AI researching product... 🔎");
+          const prompt = `Analyze this product description: "${desc}". Return ONLY valid JSON with keys: "productName", "brandName", "category" (electronics|fashion|beauty|home|footwear), "highlightPill", "keyFeatures".`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const info = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+          if (info.productName) {
+            const pName = toUpperSafe(info.productName);
+            if (el.productName) el.productName.value = pName;
+            if (el.easyProductName) el.easyProductName.value = pName;
+            if (el.autoProductName) el.autoProductName.value = pName;
+          }
+          if (info.brandName) {
+            const bName = toUpperSafe(info.brandName);
+            if (el.brandName) el.brandName.value = bName;
+            if (el.autoBrandName) el.autoBrandName.value = bName;
+          }
+          if (info.category && CATEGORY_PALETTES[info.category]) {
+            if (el.categoryPreset) el.categoryPreset.value = info.category;
+            if (el.autoCategory) el.autoCategory.value = info.category;
+          }
+          if (info.highlightPill && el.highlightPill) el.highlightPill.value = toTitleCase(info.highlightPill);
+          if (info.keyFeatures && el.keyFeatures) el.keyFeatures.value = info.keyFeatures;
+          updateDiscountBox();
+          generateScriptAndScenes(false);
+          saveProductDetails(false);
+          showToast("AI Research complete! ✅");
+        } catch (err) {
+          showToast("Research note: " + (err?.message || err), "⚠️");
+        }
       }
       if (el.btnResearchProduct) el.btnResearchProduct.addEventListener("click", researchAndAutoFillProduct);
 
