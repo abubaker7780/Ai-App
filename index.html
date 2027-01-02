@@ -594,7 +594,7 @@
 
           <div>
             <label for="hookText" class="mb-1 block text-xs font-bold text-slate-300">Top Hook Headline</label>
-            <input id="hookText" type="text" value="Stop Overpaying! Bass & ANC at Half Price" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-semibold text-amber-300 outline-none focus:border-rose-500" />
+            <input id="hookText" type="text" value="Stop Overpaying! Best Deal Right Now" class="w-full rounded-xl border border-slate-700 bg-[#080b13] px-3.5 py-2 text-xs font-semibold text-amber-300 outline-none focus:border-rose-500" />
           </div>
 
           <div>
@@ -1087,7 +1087,7 @@
       };
 
       const HOOK_STYLES = [
-        "Stop Overpaying! Bass & ANC at Half Price",
+        "Stop Overpaying! Best Deal Right Now",
         "Ruk jao! Yeh deal miss mat karna",
         "Aaj ka sabse viral product dekho!",
         "5000+ buyers ka trust — ab aapki baari",
@@ -3684,38 +3684,72 @@
         el.templateStrip.addEventListener("click", (e) => {
           const btn = e.target.closest(".tpl-chip");
           if (!btn) return;
-          const found = REEL_TEMPLATES.find((t) => t.id === btn.dataset.tplId);
-          if (!found) return;
-          activeTemplate = found;
-          renderTemplateStrip();
-          showToast(`Template applied: ${found.name} 🎨`);
+          const tpl = REEL_TEMPLATES.find((t) => t.id === btn.dataset.tplId);
+          if (tpl) {
+            activeTemplate = tpl;
+            renderTemplateStrip();
+            showToast(`Template: ${tpl.name} 🎨`);
+          }
         });
       }
+
       if (el.storeHeaderStrip) {
         el.storeHeaderStrip.addEventListener("click", (e) => {
           const btn = e.target.closest(".sh-chip");
           if (!btn) return;
-          const found = STORE_HEADER_TEMPLATES.find((t) => t.id === btn.dataset.shId);
-          if (!found) return;
-          activeStoreHeader = found;
-          renderStoreHeaderStrip();
-          showToast(`Store header: ${found.name} 🏪`);
+          const sh = STORE_HEADER_TEMPLATES.find((s) => s.id === btn.dataset.shId);
+          if (sh) {
+            activeStoreHeader = sh;
+            renderStoreHeaderStrip();
+            showToast(`Store Header: ${sh.name} 🏪`);
+          }
         });
       }
-      if (el.easyManualDuration) {
-        el.easyManualDuration.addEventListener("change", () => {
-          if (el.manualDuration) el.manualDuration.value = el.easyManualDuration.value;
-          generateScriptAndScenes(false);
-          saveProductDetails(false);
-          showToast(`Duration ${el.easyManualDuration.value}s ke hisaab se script & scenes sync hue! ⏱️`);
+
+      function compressImageDataUrlForAi(dataUrl, maxDim = 800) {
+        return new Promise((resolve) => {
+          try {
+            const img = new Image();
+            img.onload = () => {
+              const scale = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
+              const c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(img.width * scale));
+              c.height = Math.max(1, Math.round(img.height * scale));
+              const cctx = c.getContext("2d");
+              cctx.drawImage(img, 0, 0, c.width, c.height);
+              resolve(c.toDataURL("image/jpeg", 0.8));
+            };
+            img.onerror = () => resolve(dataUrl);
+            img.src = dataUrl;
+          } catch (e) {
+            resolve(dataUrl);
+          }
         });
       }
+
       async function researchAndAutoFillProduct() {
         const desc = (el.productDescriptionInput?.value || el.easyDescribeInput?.value || "").trim();
-        if (!desc) {
-          showToast("Pehle Describe Product box mein details likhein!", "📝");
+        const mediaScene = scenes.find((s) => s.imgSrc);
+        if (!desc && !mediaScene) {
+          showToast("Product photo upload karein ya description likhein!", "📝");
           return;
         }
+        const applyLocalFallback = (noteMsg = "") => {
+          const words = (desc || mediaScene?.title || "SMART PRODUCT").replace(/[^\w\s]/g, " ").split(/\s+/).filter(Boolean);
+          const guessName = toUpperSafe(words.slice(0, 3).join(" ")) || "SMART PRODUCT";
+          if (el.productName) el.productName.value = guessName;
+          if (el.easyProductName) el.easyProductName.value = guessName;
+          if (el.autoProductName) el.autoProductName.value = guessName;
+          if (desc) {
+            const parts = desc.split(/,|•|\n/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
+            if (parts.length && el.keyFeatures) el.keyFeatures.value = parts.join(", ");
+          }
+          updateDiscountBox();
+          generateScriptAndScenes(false);
+          saveProductDetails(false);
+          showToast(noteMsg || "Details auto-filled! (API key dalne par photo analysis bhi chalegi) ✨");
+        };
+
         const apiKey = (
           (el.geminiApiKey && el.geminiApiKey.value.trim()) ||
           localStorage.getItem(STORAGE_KEY_API) ||
@@ -3723,28 +3757,34 @@
         ).trim();
 
         if (!apiKey) {
-          const words = desc.replace(/[^\w\s]/g, " ").split(/\s+/).filter(Boolean);
-          const guessName = toUpperSafe(words.slice(0, 3).join(" ")) || "SMART PRODUCT";
-          if (el.productName) el.productName.value = guessName;
-          if (el.easyProductName) el.easyProductName.value = guessName;
-          if (el.autoProductName) el.autoProductName.value = guessName;
-          const parts = desc.split(/,|•|\n/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
-          if (parts.length && el.keyFeatures) el.keyFeatures.value = parts.join(", ");
-          updateDiscountBox();
-          generateScriptAndScenes(false);
-          saveProductDetails(false);
-          showToast("Details auto-filled from description! ✨");
+          applyLocalFallback();
           return;
         }
 
         try {
-          showToast("AI researching product... 🔎");
-          const prompt = `Analyze this product description: "${desc}". Return ONLY valid JSON with keys: "productName", "brandName", "category" (electronics|fashion|beauty|home|footwear), "highlightPill", "keyFeatures".`;
+          showToast(mediaScene ? "AI analyzing uploaded photo & writing details... 🔎" : "AI researching product... 🔎");
+          const parts = [];
+          if (mediaScene && mediaScene.imgSrc) {
+            const compactUrl = await compressImageDataUrlForAi(mediaScene.imgSrc, 800);
+            const match = String(compactUrl).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+            if (match) {
+              parts.push({
+                inlineData: {
+                  mimeType: match[1],
+                  data: match[2]
+                }
+              });
+            }
+          }
+          parts.push({
+            text: `Analyze this product${desc ? ` and description: "${desc}"` : " from the uploaded image"}. Return ONLY valid JSON with keys: "productName", "brandName", "description" (1 concise Hinglish/English sales line), "highlightPill" (short 3-4 words), "keyFeatures" (comma separated 4 benefits).`
+          });
+
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{ role: "user", parts: [{ text: prompt }] }],
+              contents: [{ role: "user", parts }],
               generationConfig: { responseMimeType: "application/json" }
             })
           });
@@ -3762,18 +3802,18 @@
             if (el.brandName) el.brandName.value = bName;
             if (el.autoBrandName) el.autoBrandName.value = bName;
           }
-          if (info.category && CATEGORY_PALETTES[info.category]) {
-            if (el.categoryPreset) el.categoryPreset.value = info.category;
-            if (el.autoCategory) el.autoCategory.value = info.category;
+          if (info.description) {
+            if (el.productDescriptionInput) el.productDescriptionInput.value = info.description;
+            if (el.easyDescribeInput) el.easyDescribeInput.value = info.description;
           }
           if (info.highlightPill && el.highlightPill) el.highlightPill.value = toTitleCase(info.highlightPill);
           if (info.keyFeatures && el.keyFeatures) el.keyFeatures.value = info.keyFeatures;
           updateDiscountBox();
           generateScriptAndScenes(false);
           saveProductDetails(false);
-          showToast("AI Research complete! ✅");
+          showToast("Photo analysis & auto-fill complete! ✅");
         } catch (err) {
-          showToast("Research note: " + (err?.message || err), "⚠️");
+          applyLocalFallback("Network blocked (Failed to fetch) — Offline auto-fill applied! Check internet/API key.");
         }
       }
       if (el.btnResearchProduct) el.btnResearchProduct.addEventListener("click", researchAndAutoFillProduct);
